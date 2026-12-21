@@ -1,0 +1,76 @@
+<svg viewBox="0 0 780 440" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="780" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-dash" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">GPUI Entity Ownership &amp; Update Cycle</text>
+
+  <!-- App Entity Map -->
+  <rect x="235" y="55" width="310" height="145" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="390" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">App (Central Entity Store)</text>
+
+  <rect x="260" y="95" width="260" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="390" y="113" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Slot #1: CounterState { count: 42 }</text>
+  <text x="390" y="128" text-anchor="middle" font-size="10" fill="#475569">Strong RefCount = 2  |  Weak RefCount = 1</text>
+
+  <rect x="260" y="145" width="260" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="390" y="163" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Slot #2: MainView { counter: Entity }</text>
+  <text x="390" y="178" text-anchor="middle" font-size="10" fill="#475569">Strong RefCount = 1 (Window Root)</text>
+
+  <!-- Handles on Left -->
+  <rect x="30" y="90" width="150" height="55" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="105" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Entity&lt;T&gt;</text>
+  <text x="105" y="132" text-anchor="middle" font-size="10" fill="#166534">Strong handle (Clone)</text>
+
+  <rect x="30" y="175" width="150" height="55" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="105" y="199" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">WeakEntity&lt;T&gt;</text>
+  <text x="105" y="217" text-anchor="middle" font-size="10" fill="#475569">Non-owning (async/cycle)</text>
+
+  <line x1="180" y1="115" x2="258" y2="115" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="180" y1="202" x2="258" y2="128" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-dash)"/>
+
+  <!-- Access methods on Right -->
+  <rect x="600" y="85" width="150" height="55" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="675" y="109" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">.read(cx)</text>
+  <text x="675" y="126" text-anchor="middle" font-size="10" fill="#713f12">Immutable borrow &amp;T</text>
+
+  <rect x="600" y="160" width="150" height="60" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="675" y="183" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">.update(cx, |t, cx|)</text>
+  <text x="675" y="200" text-anchor="middle" font-size="10" fill="#9a3412">Exclusive lease &amp;mut T</text>
+  <text x="675" y="213" text-anchor="middle" font-size="10" fill="#9a3412">+ Context&lt;T&gt;</text>
+
+  <line x1="598" y1="112" x2="522" y2="112" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="598" y1="188" x2="522" y2="125" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Update & Notify Flow Bottom -->
+  <rect x="60" y="275" width="660" height="115" rx="10" fill="#fafafa" stroke="#334155" stroke-width="1.5"/>
+  <text x="80" y="298" font-size="13" font-weight="bold" fill="#0f172a">State Mutation -&gt; Re-render Cycle</text>
+
+  <rect x="85" y="315" width="140" height="54" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="155" y="338" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">1. Mutate State</text>
+  <text x="155" y="355" text-anchor="middle" font-size="10" fill="#475569">entity.update(cx, ...)</text>
+
+  <rect x="260" y="315" width="130" height="54" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="325" y="338" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">2. cx.notify()</text>
+  <text x="325" y="355" text-anchor="middle" font-size="10" fill="#475569">Notify observers</text>
+
+  <rect x="425" y="315" width="130" height="54" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="490" y="338" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">3. Mark Dirty</text>
+  <text x="490" y="355" text-anchor="middle" font-size="10" fill="#475569">Schedule window frame</text>
+
+  <rect x="590" y="315" width="110" height="54" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="645" y="338" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">4. render()</text>
+  <text x="645" y="355" text-anchor="middle" font-size="10" fill="#475569">Draw new frame</text>
+
+  <line x1="225" y1="342" x2="258" y2="342" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="390" y1="342" x2="423" y2="342" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="555" y1="342" x2="588" y2="342" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <text x="390" y="418" text-anchor="middle" font-size="11" fill="#475569">Because App owns all entities centrally, handles are Copy-like IDs without RefCell borrow panics across views.</text>
+</svg>

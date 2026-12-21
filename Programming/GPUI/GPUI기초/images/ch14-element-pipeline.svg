@@ -1,0 +1,67 @@
+<svg viewBox="0 0 780 430" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="780" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Custom Element 3-Phase Frame Pipeline</text>
+
+  <!-- Phase 1 -->
+  <rect x="35" y="65" width="215" height="230" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="142" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Phase 1</text>
+  <text x="142" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">request_layout()</text>
+  <line x1="55" y1="126" x2="230" y2="126" stroke="#93c5fd" stroke-width="1"/>
+  <text x="52" y="148" font-size="11" fill="#334155">- Build Style (width, height,</text>
+  <text x="52" y="164" font-size="11" fill="#334155">  padding, flex props)</text>
+  <text x="52" y="186" font-size="11" fill="#334155">- Call window.request_layout()</text>
+  <text x="52" y="202" font-size="11" fill="#334155">  with child LayoutIds</text>
+  <text x="52" y="226" font-size="11" font-weight="bold" fill="#1d4ed8">Returns:</text>
+  <text x="52" y="244" font-size="11" fill="#0f172a">(LayoutId,</text>
+  <text x="52" y="260" font-size="11" fill="#0f172a"> RequestLayoutState)</text>
+  <text x="142" y="284" text-anchor="middle" font-size="10" fill="#475569">No pixel bounds known yet</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="250" y1="180" x2="281" y2="180" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="266" y="168" text-anchor="middle" font-size="9" fill="#475569">Taffy</text>
+  <text x="266" y="196" text-anchor="middle" font-size="9" fill="#475569">solve</text>
+
+  <!-- Phase 2 -->
+  <rect x="285" y="65" width="215" height="230" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="392" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#a16207">Phase 2</text>
+  <text x="392" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">prepaint()</text>
+  <line x1="305" y1="126" x2="480" y2="126" stroke="#fde047" stroke-width="1"/>
+  <text x="302" y="148" font-size="11" fill="#334155">- Receives resolved</text>
+  <text x="302" y="164" font-size="11" font-weight="bold" fill="#0f172a">  bounds: Bounds&lt;Pixels&gt;</text>
+  <text x="302" y="186" font-size="11" fill="#334155">- Shape text / compute paths</text>
+  <text x="302" y="206" font-size="11" fill="#334155">- Register Hitbox via</text>
+  <text x="302" y="222" font-size="11" fill="#334155">  window.insert_hitbox()</text>
+  <text x="302" y="246" font-size="11" font-weight="bold" fill="#a16207">Returns:</text>
+  <text x="302" y="264" font-size="11" fill="#0f172a">PrepaintState</text>
+  <text x="392" y="284" text-anchor="middle" font-size="10" fill="#475569">Prepares hit-testing &amp; geometry</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="500" y1="180" x2="531" y2="180" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Phase 3 -->
+  <rect x="535" y="65" width="215" height="230" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="642" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">Phase 3</text>
+  <text x="642" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">paint()</text>
+  <line x1="555" y1="126" x2="730" y2="126" stroke="#86efac" stroke-width="1"/>
+  <text x="552" y="148" font-size="11" fill="#334155">- Emit GPU draw calls:</text>
+  <text x="552" y="166" font-size="11" fill="#0f172a">  paint_quad() / paint_path()</text>
+  <text x="552" y="182" font-size="11" fill="#0f172a">  paint_shadows() / text</text>
+  <text x="552" y="206" font-size="11" fill="#334155">- Attach mouse/key handlers</text>
+  <text x="552" y="222" font-size="11" fill="#334155">  via window.on_mouse_event()</text>
+  <text x="552" y="246" font-size="11" font-weight="bold" fill="#15803d">Output:</text>
+  <text x="552" y="264" font-size="11" fill="#0f172a">Scene primitives -&gt; GPU</text>
+  <text x="642" y="284" text-anchor="middle" font-size="10" fill="#475569">Element dropped after paint</text>
+
+  <!-- Bottom note -->
+  <rect x="35" y="325" width="715" height="65" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="55" y="349" font-size="12" font-weight="bold" fill="#0f172a">Shortcut for simple custom drawing: canvas(prepaint_fn, paint_fn)</text>
+  <text x="55" y="370" font-size="11" fill="#475569">When you only need custom 2D painting without manual child layout, GPUI's canvas() helper wraps these 3 phases cleanly.</text>
+
+  <text x="390" y="414" text-anchor="middle" font-size="11" fill="#475569">Splitting layout, prepaint, and paint guarantees accurate hit-testing and batched GPU rendering in a single frame.</text>
+</svg>

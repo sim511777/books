@@ -1,0 +1,56 @@
+<svg viewBox="0 0 780 430" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="780" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Entity Communication: cx.observe() vs EventEmitter + cx.subscribe()</text>
+
+  <!-- Top: cx.observe -->
+  <rect x="35" y="50" width="710" height="145" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="55" y="74" font-size="13" font-weight="bold" fill="#15803d">1. cx.observe(&amp;target, |this, target, cx| ...) — General State Change Notification</text>
+
+  <rect x="65" y="95" width="185" height="75" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="157" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Target Entity&lt;A&gt;</text>
+  <text x="157" y="139" text-anchor="middle" font-size="11" fill="#475569">Mutates any field</text>
+  <text x="157" y="156" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">calls cx.notify()</text>
+
+  <line x1="250" y1="132" x2="388" y2="132" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="320" y="122" text-anchor="middle" font-size="11" fill="#15803d">Broadcasts change</text>
+  <text x="320" y="148" text-anchor="middle" font-size="10" fill="#475569">(no payload)</text>
+
+  <rect x="392" y="95" width="320" height="75" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="552" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Observer Entity&lt;B&gt;</text>
+  <text x="552" y="139" text-anchor="middle" font-size="11" fill="#475569">Reads target.read(cx), updates UI</text>
+  <text x="552" y="156" text-anchor="middle" font-size="11" fill="#475569">Holds _sub: Subscription (RAII)</text>
+
+  <!-- Bottom: cx.subscribe -->
+  <rect x="35" y="215" width="710" height="165" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="55" y="239" font-size="13" font-weight="bold" fill="#6d28d9">2. EventEmitter&lt;E&gt; + cx.subscribe(&amp;target, |this, target, event, cx| ...) — Typed Events</text>
+
+  <rect x="65" y="262" width="185" height="90" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="157" y="286" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Emitter Entity&lt;A&gt;</text>
+  <text x="157" y="304" text-anchor="middle" font-size="10" fill="#475569">impl EventEmitter&lt;MyEvent&gt;</text>
+  <text x="157" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">calls cx.emit(MyEvent)</text>
+  <text x="157" y="341" text-anchor="middle" font-size="10" fill="#475569">Decoupled from consumers</text>
+
+  <line x1="250" y1="307" x2="388" y2="307" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <text x="320" y="295" text-anchor="middle" font-size="11" font-weight="bold" fill="#6d28d9">&amp;MyEvent</text>
+  <text x="320" y="324" text-anchor="middle" font-size="10" fill="#475569">(semantic payload)</text>
+
+  <rect x="392" y="262" width="320" height="90" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="552" y="286" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Subscriber Entity&lt;B&gt;</text>
+  <text x="552" y="305" text-anchor="middle" font-size="11" fill="#475569">Matches event variants &amp; reacts</text>
+  <text x="552" y="323" text-anchor="middle" font-size="11" fill="#475569">Stores Subscription in Vec&lt;Subscription&gt;</text>
+  <text x="552" y="341" text-anchor="middle" font-size="10" fill="#dc2626">Dropped Subscription = auto-unsubscribed!</text>
+
+  <text x="390" y="408" text-anchor="middle" font-size="11" fill="#475569">Use observe() for coarse state sync; use EventEmitter + subscribe() for semantic child-to-parent events.</text>
+</svg>
