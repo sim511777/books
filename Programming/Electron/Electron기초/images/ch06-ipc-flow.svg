@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">Electron 안전한 IPC 요청-응답 흐름 (invoke / handle)</text>
+
+  <rect x="34" y="72" width="180" height="84" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="124" y="102" text-anchor="middle" class="sub">Renderer (UI)</text>
+  <text x="124" y="122" text-anchor="middle" class="txt">await window.api</text>
+  <text x="124" y="138" text-anchor="middle" class="txt">.openFile()</text>
+
+  <rect x="290" y="72" width="180" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="380" y="102" text-anchor="middle" class="sub">Preload</text>
+  <text x="380" y="122" text-anchor="middle" class="txt">ipcRenderer.invoke(</text>
+  <text x="380" y="138" text-anchor="middle" class="txt">'file:open')</text>
+
+  <rect x="546" y="72" width="180" height="84" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="636" y="102" text-anchor="middle" class="sub">Main Process</text>
+  <text x="636" y="122" text-anchor="middle" class="txt">ipcMain.handle(</text>
+  <text x="636" y="138" text-anchor="middle" class="txt">'file:open', ...)</text>
+
+  <line x1="214" y1="100" x2="288" y2="100" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="470" y1="100" x2="544" y2="100" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <line x1="546" y1="138" x2="472" y2="138" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="290" y1="138" x2="216" y2="138" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <text x="380" y="190" text-anchor="middle" class="txt">Promise 기반 invoke/handle로 응답·에러를 명확히 전달하고, Main에서 발신자와 인자를 항상 검증합니다.</text>
+</svg>

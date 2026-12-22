@@ -71,6 +71,7 @@
 - **[PySide6 (Qt for Python)로 배우는 Python 데스크톱 GUI 프로그래밍](PySide6/PySide6기초/00-목차.md)** — 공식 Qt 6 Python 바인딩 PySide6로 시그널/슬롯, 레이아웃, `QMainWindow`, QSS 테마, `QAbstractTableModel` Model/View, Matplotlib·PyQtGraph 시각화, `QThread` 비동기 처리, Qt Designer, `pytest-qt` 테스트와 PyInstaller 패키징까지 다룹니다.
 - **[Fyne으로 배우는 Go 크로스플랫폼 GUI 프로그래밍](Fyne/Fyne기초/00-목차.md)** — 순수 Go 기반 GUI 툴킷 Fyne v2로 컨테이너·커스텀 레이아웃, 한글 폰트·`fyne bundle`, `List`/`Table`/`Tree` 가상화, `binding` 데이터 바인딩, 커스텀 위젯, 고루틴 동시성(`fyne.Do`), 헤드리스 테스트와 패키징까지 다룹니다.
 - **[Wails로 배우는 Go + TypeScript 데스크톱 앱 개발](Wails/Wails기초/00-목차.md)** — Go 백엔드와 TypeScript/웹 프론트엔드, OS 기본 웹뷰를 결합한 Wails v2로 자동 타입 바인딩(`wailsjs`), 런타임 창 제어, `EventsOn`/`EventsEmit` 이벤트 버스, 파일 대화상자, `AssetServer`, 보안·빌드·패키징, 실전 REST API 테스터까지 다룹니다.
+- **[Electron으로 배우는 TypeScript 크로스플랫폼 데스크톱 앱 개발](Electron/Electron기초/00-목차.md)** — Chromium + Node.js 기반 Electron(v30+)을 멀티 프로세스 아키텍처, `contextIsolation`/`contextBridge` 보안 원칙, 타입 안전한 IPC, 메뉴·트레이·대화상자, `UtilityProcess`, `electron-updater`, `electron-builder` 패키징·코드 서명, 실전 마크다운 노트 앱까지 다룹니다.
 
 ## 개발 도구와 환경
 
