@@ -1,0 +1,30 @@
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="230" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Recursive Variant AST: Add(Int 1, Mul(Int 2, Int 3))</text>
+
+  <rect x="315" y="52" width="130" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="380" y="77" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Add</text>
+
+  <line x1="350" y1="92" x2="215" y2="128" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="410" y1="92" x2="515" y2="128" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="150" y="130" width="110" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="205" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Int 1</text>
+
+  <rect x="465" y="130" width="120" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="525" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Mul</text>
+
+  <line x1="495" y1="168" x2="430" y2="190" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="555" y1="168" x2="620" y2="190" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="370" y="188" width="100" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="420" y="209" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Int 2</text>
+
+  <rect x="580" y="188" width="100" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="630" y="209" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Int 3</text>
+</svg>

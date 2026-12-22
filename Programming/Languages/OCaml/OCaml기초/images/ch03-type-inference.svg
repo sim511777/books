@@ -1,0 +1,27 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Hindley-Milner Type Inference in OCaml</text>
+
+  <rect x="35" y="72" width="195" height="66" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="132" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">Source (no annotations)</text>
+  <text x="132" y="121" text-anchor="middle" font-size="11" fill="#0f172a">let swap (a, b) = (b, a)</text>
+
+  <line x1="230" y1="105" x2="285" y2="105" stroke="#ea580c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="290" y="72" width="185" height="66" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="382" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Unification Solver</text>
+  <text x="382" y="121" text-anchor="middle" font-size="11" fill="#713f12">Checks all constraints</text>
+
+  <line x1="475" y1="105" x2="530" y2="105" stroke="#ea580c" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="535" y="72" width="190" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="630" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Most General Type</text>
+  <text x="630" y="121" text-anchor="middle" font-size="11" fill="#166534">'a * 'b -&gt; 'b * 'a</text>
+
+  <text x="380" y="180" text-anchor="middle" font-size="11" fill="#475569">OCaml infers principal polymorphic types statically without requiring verbose type annotations.</text>
+</svg>

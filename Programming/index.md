@@ -32,6 +32,7 @@
 | Scala | JVM 기반 객체지향·함수형 하이브리드 정적 타입 언어 | [Scala 기초부터 응용까지](Languages/Scala/Scala기초/00-목차.md) |
 | R | 통계 분석과 데이터 시각화에 특화된 언어 | [R 기초부터 응용까지](Languages/R/R기초/00-목차.md) |
 | PHP | 웹 백엔드에 강한 현대적 타입·객체지향 스크립트 언어 | [PHP 기초부터 응용까지](Languages/PHP/PHP기초/00-목차.md) |
+| OCaml | 강력한 타입 추론과 모듈 시스템을 갖춘 ML 계열 함수형 언어 | [OCaml 기초부터 응용까지](Languages/OCaml/OCaml기초/00-목차.md) |
 
 ## 소프트웨어 설계
 
