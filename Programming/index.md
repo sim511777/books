@@ -46,7 +46,8 @@
 
 ## 자료구조와 알고리즘
 
-- **[자료구조와 알고리즘](DataStructuresAndAlgorithms/자료구조와알고리즘/00-목차.md)** — Big-O부터 배열, 연결 리스트, 트리, 힙, 해시 테이블, 그래프, 정렬·탐색, 재귀와 동적 프로그래밍까지. 모든 자료구조를 C#으로 직접 구현하고, 대응하는 .NET BCL 클래스도 함께 소개합니다.
+- **[자료구조와 알고리즘 (C#)](DataStructuresAndAlgorithms/자료구조와알고리즘/00-목차.md)** — Big-O부터 배열, 연결 리스트, 트리, 힙, 해시 테이블, 그래프, 정렬·탐색, 재귀와 동적 프로그래밍까지. 모든 자료구조를 C#으로 직접 구현하고, 대응하는 .NET BCL 클래스도 함께 소개합니다.
+- **[자료구조와 알고리즘 (C++)](DataStructuresAndAlgorithms/자료구조와알고리즘Cpp/00-목차.md)** — C++20과 STL을 기준으로 모든 핵심 자료구조와 알고리즘을 직접 구현하고, 대응하는 `std::vector`, `std::list`, `std::map`, `std::unordered_map`, `std::priority_queue`, `<algorithm>`과 비교합니다.
 
 ## UI 프레임워크
 
