@@ -88,6 +88,7 @@ nav:
       - "자료구조와 알고리즘 (C#)": DataStructuresAndAlgorithms/자료구조와알고리즘/00-목차.md
       - "자료구조와 알고리즘 (C++)": DataStructuresAndAlgorithms/자료구조와알고리즘Cpp/00-목차.md
       - "자료구조와 알고리즘 (Java)": DataStructuresAndAlgorithms/자료구조와알고리즘Java/00-목차.md
+      - "자료구조와 알고리즘 (Python)": DataStructuresAndAlgorithms/자료구조와알고리즘Python/00-목차.md
   - UI 프레임워크:
       - "Avalonia (C#)": Avalonia/Avalonia기초/00-목차.md
       - "Dear ImGui (C++)": ImGui/ImGui기초/00-목차.md
