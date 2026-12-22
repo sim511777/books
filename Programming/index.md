@@ -66,6 +66,7 @@
 - **[egui로 배우는 Rust 즉시 모드 GUI 프로그래밍](egui/egui기초/00-목차.md)** — 순수 Rust 즉시 모드 GUI `egui`/`eframe`을 `update()` 프레임 루프, 패널·레이아웃, 기본 위젯, 한글 폰트·테마, `Painter` 커스텀 드로잉, `egui_plot` 실시간 차트, 비동기 작업, 다중 뷰포트, WASM 배포, 실전 시스템 모니터 대시보드까지 다룹니다.
 - **[iced로 배우는 Rust Elm 아키텍처 GUI 프로그래밍](iced/iced기초/00-목차.md)** — Elm 아키텍처(`State`/`Message`/`update`/`view`) 기반 순수 Rust 유지 모드 GUI `iced` 0.13+를 레이아웃, 위젯, 테마·스타일, `Task` 비동기, `Subscription` 이벤트 스트림, `Canvas` 2D 드로잉, 다중 창, 실전 할 일 앱까지 다룹니다.
 - **[Qt로 배우는 C++ 데스크톱 GUI 프로그래밍](Qt/Qt기초/00-목차.md)** — 크로스플랫폼 C++ 프레임워크 Qt를 QWidgets 기반 데스크톱 개발 중심으로 시그널/슬롯, 기본 위젯과 레이아웃, 모델/뷰, 커스텀 페인팅, 이벤트 처리, 스타일시트, 파일·설정·데이터베이스 연동, 멀티스레딩, 네트워크, QML/Qt Quick 연동 기초, 배포, 실전 프로젝트까지 다룹니다.
+- **[Qt Quick / QML로 배우는 C++ 모던 GUI 프로그래밍](Qt/QtQuick기초/00-목차.md)** — Qt 6의 선언적 QML UI와 C++20 백엔드를 결합해 프로퍼티 바인딩, `QtQuick.Layouts`, Controls 2, 상태·애니메이션, `QML_ELEMENT`/`QAbstractListModel` 연동, Canvas/Shapes, `qmlcachegen` 최적화와 배포까지 다룹니다.
 
 ## 개발 도구와 환경
 
