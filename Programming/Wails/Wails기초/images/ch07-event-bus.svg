@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">Wails 양방향 이벤트 버스(EventsEmit / EventsOn)</text>
+
+  <rect x="44" y="70" width="210" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="149" y="100" text-anchor="middle" class="sub">Go 백엔드 워커</text>
+  <text x="149" y="122" text-anchor="middle" class="txt">runtime.EventsEmit(ctx,</text>
+  <text x="149" y="138" text-anchor="middle" class="txt">"progress", percent)</text>
+
+  <rect x="506" y="70" width="210" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="611" y="100" text-anchor="middle" class="sub">TypeScript 프론트엔드</text>
+  <text x="611" y="122" text-anchor="middle" class="txt">EventsOn("progress", fn)</text>
+  <text x="611" y="138" text-anchor="middle" class="txt">EventsEmit("cancel")</text>
+
+  <line x1="254" y1="98" x2="504" y2="98" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="380" y="90" text-anchor="middle" class="txt">실시간 진행률 / 로그 푸시</text>
+
+  <line x1="506" y1="138" x2="256" y2="138" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="380" y="156" text-anchor="middle" class="txt">취소 / 상태 변경 이벤트</text>
+
+  <text x="380" y="192" text-anchor="middle" class="txt">단발 요청-응답은 Bind 메서드로, 지속적인 스트림·알림은 EventsEmit/EventsOn으로 처리합니다.</text>
+</svg>
