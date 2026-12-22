@@ -35,6 +35,7 @@
 | OCaml | 강력한 타입 추론과 모듈 시스템을 갖춘 ML 계열 함수형 언어 | [OCaml 기초부터 응용까지](Languages/OCaml/OCaml기초/00-목차.md) |
 | Gleam | BEAM과 JavaScript를 타겟으로 하는 정적 타입 함수형 언어 | [Gleam 기초부터 응용까지](Languages/Gleam/Gleam기초/00-목차.md) |
 | Bash | Linux/macOS 터미널과 서버·CI/CD 자동화의 표준 셸 언어 | [Bash 기초부터 응용까지](Languages/Bash/Bash기초/00-목차.md) |
+| PowerShell | .NET 객체 파이프라인 기반 크로스플랫폼 자동화 셸 언어 | [PowerShell 기초부터 응용까지](Languages/PowerShell/PowerShell기초/00-목차.md) |
 
 ## 소프트웨어 설계
 
