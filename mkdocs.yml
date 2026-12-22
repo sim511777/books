@@ -76,6 +76,7 @@ nav:
       - R: Languages/R/R기초/00-목차.md
       - PHP: Languages/PHP/PHP기초/00-목차.md
       - OCaml: Languages/OCaml/OCaml기초/00-목차.md
+      - Gleam: Languages/Gleam/Gleam기초/00-목차.md
   - 소프트웨어 설계:
       - "디자인 패턴 (C#)": DesignPatterns/디자인패턴/00-목차.md
   - 자료구조와 알고리즘:

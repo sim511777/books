@@ -1,0 +1,31 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ec4899"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Gleam Dual Compilation Targets</text>
+
+  <rect x="45" y="75" width="185" height="66" rx="8" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+  <text x="137" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">Gleam Source (.gleam)</text>
+  <text x="137" y="122" text-anchor="middle" font-size="11" fill="#334155">Static Types + Immutable</text>
+
+  <rect x="285" y="75" width="150" height="66" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="360" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">gleam build</text>
+  <text x="360" y="122" text-anchor="middle" font-size="11" fill="#713f12">Type Check + Emit</text>
+
+  <line x1="230" y1="108" x2="283" y2="108" stroke="#ec4899" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="435" y1="95" x2="505" y2="68" stroke="#ec4899" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="435" y1="121" x2="505" y2="148" stroke="#ec4899" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="510" y="42" width="215" height="56" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="617" y="67" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Erlang / BEAM Target</text>
+  <text x="617" y="85" text-anchor="middle" font-size="10" fill="#334155">OTP, Concurrency, Elixir Interop</text>
+
+  <rect x="510" y="122" width="215" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="617" y="147" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">JavaScript Target</text>
+  <text x="617" y="165" text-anchor="middle" font-size="10" fill="#334155">Browser, Node.js, Deno, Bun</text>
+
+  <text x="380" y="202" text-anchor="middle" font-size="11" fill="#475569">Write type-safe functional code once and run it on either BEAM servers or JavaScript runtimes.</text>
+</svg>
