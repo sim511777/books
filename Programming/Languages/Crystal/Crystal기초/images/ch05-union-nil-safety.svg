@@ -1,0 +1,29 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Crystal Union Type &amp; Compile-Time Nil Safety</text>
+
+  <rect x="40" y="75" width="185" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="132" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">user : String | Nil</text>
+  <text x="132" y="121" text-anchor="middle" font-size="10" fill="#334155">Calling .size directly -&gt; ERROR</text>
+
+  <line x1="225" y1="96" x2="315" y2="68" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="72" text-anchor="middle" font-size="11" fill="#16a34a">if user</text>
+
+  <line x1="225" y1="118" x2="315" y2="148" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="148" text-anchor="middle" font-size="11" fill="#dc2626">else</text>
+
+  <rect x="320" y="42" width="390" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="515" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Inside if-branch: user is strictly String</text>
+  <text x="515" y="83" text-anchor="middle" font-size="10" fill="#166534">user.size compiles safely with zero runtime nil crash</text>
+
+  <rect x="320" y="122" width="390" height="52" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="515" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Inside else-branch: user is strictly Nil</text>
+  <text x="515" y="163" text-anchor="middle" font-size="10" fill="#991b1b">Handle missing value explicitly</text>
+
+  <text x="380" y="202" text-anchor="middle" font-size="11" fill="#475569">Crystal tracks nil inside union types and refuses to compile unsafe method calls.</text>
+</svg>

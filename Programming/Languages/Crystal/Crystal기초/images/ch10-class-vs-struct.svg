@@ -1,0 +1,16 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Crystal: class (Heap Reference) vs struct (Stack Value)</text>
+
+  <rect x="35" y="55" width="330" height="130" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="200" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">class Node (Reference Type)</text>
+  <text x="200" y="110" text-anchor="middle" font-size="11" fill="#0f172a">Allocated on Heap (GC managed)</text>
+  <text x="200" y="132" text-anchor="middle" font-size="11" fill="#334155">Passed by reference (shared state)</text>
+  <text x="200" y="156" text-anchor="middle" font-size="10" fill="#1e40af">Best for mutable entities &amp; graphs</text>
+
+  <rect x="395" y="55" width="330" height="130" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="560" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">struct Point (Value Type)</text>
+  <text x="560" y="110" text-anchor="middle" font-size="11" fill="#0f172a">Allocated on Stack (zero GC pressure)</text>
+  <text x="560" y="132" text-anchor="middle" font-size="11" fill="#334155">Passed by copy (isolated value)</text>
+  <text x="560" y="156" text-anchor="middle" font-size="10" fill="#166534">Best for small immutable data (Vec2, Color)</text>
+</svg>
