@@ -25,6 +25,7 @@
 | Julia | 다중 디스패치와 JIT 컴파일로 과학계산에 최적화된 언어 | [Julia 기초부터 응용까지](Languages/Julia/Julia기초/00-목차.md) |
 | Zig | comptime과 명시적 메모리 관리를 특징으로 하는 C 대체 시스템 언어 | [Zig 기초부터 응용까지](Languages/Zig/Zig기초/00-목차.md) |
 | TypeScript | JavaScript에 정적 타입 시스템을 더한 현대적 범용 언어 | [TypeScript 기초부터 응용까지](Languages/TypeScript/TypeScript기초/00-목차.md) |
+| Swift | 안전성과 성능을 겸비한 Apple 생태계의 현대적 언어 | [Swift 기초부터 응용까지](Languages/Swift/Swift기초/00-목차.md) |
 
 ## 소프트웨어 설계
 

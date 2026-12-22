@@ -1,0 +1,32 @@
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="230" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Swift Actor Isolation Model</text>
+
+  <rect x="40" y="62" width="150" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="115" y="91" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Task A (await)</text>
+  <rect x="40" y="132" width="150" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="115" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Task B (await)</text>
+
+  <line x1="190" y1="86" x2="275" y2="112" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="190" y1="156" x2="275" y2="130" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="280" y="55" width="440" height="135" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="500" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">actor BankAccount (Isolated Domain)</text>
+
+  <rect x="305" y="96" width="150" height="72" rx="6" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="380" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Serial Mailbox</text>
+  <text x="380" y="144" text-anchor="middle" font-size="10" fill="#475569">1 request at a time</text>
+
+  <line x1="455" y1="132" x2="505" y2="132" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="510" y="96" width="185" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="602" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Mutable State</text>
+  <text x="602" y="144" text-anchor="middle" font-size="11" fill="#166534">var balance: Int</text>
+
+  <text x="380" y="214" text-anchor="middle" font-size="11" fill="#475569">Actors serialize access to mutable state at compile time, eliminating data races without manual locks.</text>
+</svg>
