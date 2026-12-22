@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="250" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">WinUI 3와 Windows App SDK 아키텍처</text>
+
+  <rect x="40" y="58" width="680" height="52" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="81" text-anchor="middle" class="sub">애플리케이션 (C# / .NET 8+ · Packaged MSIX 또는 Unpackaged)</text>
+  <text x="380" y="99" text-anchor="middle" class="txt">XAML UI · x:Bind · MVVM · CommunityToolkit.Mvvm</text>
+
+  <rect x="40" y="124" width="215" height="54" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="147" y="147" text-anchor="middle" class="sub">WinUI 3</text>
+  <text x="147" y="165" text-anchor="middle" class="txt">Microsoft.UI.Xaml 컨트롤/Mica</text>
+
+  <rect x="272" y="124" width="215" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="147" text-anchor="middle" class="sub">Windowing &amp; Lifecycle</text>
+  <text x="380" y="165" text-anchor="middle" class="txt">AppWindow · DispatcherQueue</text>
+
+  <rect x="505" y="124" width="215" height="54" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="612" y="147" text-anchor="middle" class="sub">App Services</text>
+  <text x="612" y="165" text-anchor="middle" class="txt">AppNotifications · WebView2</text>
+
+  <rect x="40" y="192" width="680" height="40" rx="8" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="380" y="216" text-anchor="middle" class="sub">Windows 10 / 11 OS (Win32 API · DirectX / Composition · 전체 데스크톱 권한)</text>
+</svg>
