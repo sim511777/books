@@ -1,0 +1,24 @@
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="230" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Odin Array, Slice, and Dynamic Array Layout</text>
+
+  <rect x="35" y="55" width="215" height="135" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="142" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">[4]int (Fixed Array)</text>
+  <text x="142" y="114" text-anchor="middle" font-size="12" fill="#334155">[ 10 | 20 | 30 | 40 ]</text>
+  <text x="142" y="148" text-anchor="middle" font-size="10" fill="#475569">Inline value on stack</text>
+  <text x="142" y="166" text-anchor="middle" font-size="10" fill="#475569">Length known at compile time</text>
+
+  <rect x="272" y="55" width="215" height="135" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="379" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">[]int (Slice)</text>
+  <rect x="295" y="98" width="168" height="32" rx="4" fill="#ffffff" stroke="#2563eb"/>
+  <text x="379" y="118" text-anchor="middle" font-size="11" fill="#0f172a">data: rawptr | len: int</text>
+  <text x="379" y="152" text-anchor="middle" font-size="10" fill="#1e40af">Non-owning view (16 bytes)</text>
+  <text x="379" y="168" text-anchor="middle" font-size="10" fill="#1e40af">Bounds-checked by default</text>
+
+  <rect x="510" y="55" width="215" height="135" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="617" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">[dynamic]int</text>
+  <rect x="528" y="98" width="178" height="32" rx="4" fill="#ffffff" stroke="#16a34a"/>
+  <text x="617" y="118" text-anchor="middle" font-size="10" fill="#0f172a">data | len | cap | allocator</text>
+  <text x="617" y="152" text-anchor="middle" font-size="10" fill="#166534">Growable via append()</text>
+  <text x="617" y="168" text-anchor="middle" font-size="10" fill="#166534">Explicit delete(arr)</text>
+</svg>

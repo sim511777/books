@@ -38,6 +38,7 @@
 | PowerShell | .NET 객체 파이프라인 기반 크로스플랫폼 자동화 셸 언어 | [PowerShell 기초부터 응용까지](Languages/PowerShell/PowerShell기초/00-목차.md) |
 | Nim | Python풍 문법과 매크로를 갖춘 네이티브 컴파일 시스템 언어 | [Nim 기초부터 응용까지](Languages/Nim/Nim기초/00-목차.md) |
 | Crystal | Ruby풍 문법과 정적 타입·LLVM 성능을 결합한 언어 | [Crystal 기초부터 응용까지](Languages/Crystal/Crystal기초/00-목차.md) |
+| Odin | 데이터 지향 설계와 명시적 메모리를 갖춘 C 대안 언어 | [Odin 기초부터 응용까지](Languages/Odin/Odin기초/00-목차.md) |
 
 ## 소프트웨어 설계
 

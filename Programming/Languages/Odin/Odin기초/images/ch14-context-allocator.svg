@@ -1,0 +1,31 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Odin Implicit `context` &amp; Allocator Flow</text>
+
+  <rect x="40" y="65" width="215" height="84" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="147" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Caller Scope</text>
+  <text x="147" y="114" text-anchor="middle" font-size="11" fill="#0f172a">context.allocator = arena</text>
+  <text x="147" y="132" text-anchor="middle" font-size="10" fill="#334155">Scoped override on stack</text>
+
+  <line x1="255" y1="107" x2="315" y2="107" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="285" y="97" text-anchor="middle" font-size="10" fill="#2563eb">implicit</text>
+
+  <rect x="320" y="65" width="205" height="84" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="422" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">Callee Proc</text>
+  <text x="422" y="114" text-anchor="middle" font-size="11" fill="#0f172a">new(), make(), append()</text>
+  <text x="422" y="132" text-anchor="middle" font-size="10" fill="#713f12">Uses context.allocator</text>
+
+  <line x1="525" y1="107" x2="575" y2="107" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="580" y="65" width="145" height="84" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="652" y="94" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Arena / Temp</text>
+  <text x="652" y="114" text-anchor="middle" font-size="11" fill="#166534">free_all() in O(1)</text>
+  <text x="652" y="132" text-anchor="middle" font-size="10" fill="#475569">No manual loop free</text>
+
+  <text x="380" y="185" text-anchor="middle" font-size="11" fill="#475569">Every Odin procedure receives `context` implicitly, making custom allocators and loggers effortless.</text>
+</svg>
