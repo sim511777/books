@@ -1,0 +1,19 @@
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="230" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Algebraic Data Types: Record (AND) vs Discriminated Union (OR)</text>
+
+  <rect x="35" y="55" width="325" height="145" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="197" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Product Type — Record (AND)</text>
+  <rect x="65" y="96" width="265" height="64" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="197" y="120" text-anchor="middle" font-size="12" fill="#0f172a">type Person =</text>
+  <text x="197" y="142" text-anchor="middle" font-size="12" fill="#334155">{ Name: string; Age: int }</text>
+  <text x="197" y="184" text-anchor="middle" font-size="11" fill="#1e40af">Holds Name AND Age simultaneously</text>
+
+  <rect x="400" y="55" width="325" height="145" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="562" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">Sum Type — Discriminated Union (OR)</text>
+  <rect x="425" y="96" width="275" height="64" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="562" y="116" text-anchor="middle" font-size="11" fill="#0f172a">type Payment =</text>
+  <text x="562" y="134" text-anchor="middle" font-size="11" fill="#334155">| Cash | Card of string</text>
+  <text x="562" y="150" text-anchor="middle" font-size="11" fill="#334155">| Transfer of bank: string</text>
+  <text x="562" y="184" text-anchor="middle" font-size="11" fill="#5b21b6">Exactly ONE valid case at a time</text>
+</svg>

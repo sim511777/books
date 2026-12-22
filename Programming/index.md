@@ -28,6 +28,7 @@
 | Swift | 안전성과 성능을 겸비한 Apple 생태계의 현대적 언어 | [Swift 기초부터 응용까지](Languages/Swift/Swift기초/00-목차.md) |
 | SQL | 관계형 데이터베이스 데이터 정의·조회·분석의 표준 언어 | [SQL 기초부터 응용까지](Languages/SQL/SQL기초/00-목차.md) |
 | Elixir | Erlang VM(BEAM) 기반 내결함성·고동시성 함수형 언어 | [Elixir 기초부터 응용까지](Languages/Elixir/Elixir기초/00-목차.md) |
+| F# | .NET 기반 함수형 우선 정적 타입 언어 | [F# 기초부터 응용까지](Languages/FSharp/FSharp기초/00-목차.md) |
 
 ## 소프트웨어 설계
 
