@@ -30,6 +30,7 @@
 | Elixir | Erlang VM(BEAM) 기반 내결함성·고동시성 함수형 언어 | [Elixir 기초부터 응용까지](Languages/Elixir/Elixir기초/00-목차.md) |
 | F# | .NET 기반 함수형 우선 정적 타입 언어 | [F# 기초부터 응용까지](Languages/FSharp/FSharp기초/00-목차.md) |
 | Scala | JVM 기반 객체지향·함수형 하이브리드 정적 타입 언어 | [Scala 기초부터 응용까지](Languages/Scala/Scala기초/00-목차.md) |
+| R | 통계 분석과 데이터 시각화에 특화된 언어 | [R 기초부터 응용까지](Languages/R/R기초/00-목차.md) |
 
 ## 소프트웨어 설계
 

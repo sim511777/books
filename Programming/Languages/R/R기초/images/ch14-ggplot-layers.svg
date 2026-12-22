@@ -1,0 +1,30 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">ggplot2 Grammar of Graphics Layers</text>
+
+  <rect x="40" y="65" width="110" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="95" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1. Data</text>
+  <text x="95" y="120" text-anchor="middle" font-size="10" fill="#334155">ggplot(df)</text>
+
+  <rect x="160" y="65" width="110" height="80" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="215" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">2. Mapping</text>
+  <text x="215" y="120" text-anchor="middle" font-size="10" fill="#334155">aes(x, y, color)</text>
+
+  <rect x="280" y="65" width="110" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="335" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">3. Geom</text>
+  <text x="335" y="120" text-anchor="middle" font-size="10" fill="#334155">geom_point()</text>
+
+  <rect x="400" y="65" width="110" height="80" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="455" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">4. Facets</text>
+  <text x="455" y="120" text-anchor="middle" font-size="10" fill="#334155">facet_wrap()</text>
+
+  <rect x="520" y="65" width="100" height="80" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="570" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">5. Scales</text>
+  <text x="570" y="120" text-anchor="middle" font-size="10" fill="#334155">scale_*()</text>
+
+  <rect x="630" y="65" width="95" height="80" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="677" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">6. Theme</text>
+  <text x="677" y="120" text-anchor="middle" font-size="10" fill="#334155">theme_minimal()</text>
+
+  <text x="380" y="182" text-anchor="middle" font-size="11" fill="#475569">Layers compose declaratively with the + operator to build publication-quality visualizations.</text>
+</svg>
