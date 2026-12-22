@@ -1,0 +1,25 @@
+<svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="210" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">egui Immediate Mode Frame Loop</text>
+  <rect x="40" y="68" width="160" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1. Input Event</text>
+  <text x="120" y="119" text-anchor="middle" font-size="10" fill="#334155">Mouse / Key / Time</text>
+  <line x1="200" y1="104" x2="238" y2="104" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="242" y="68" width="175" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="329" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">2. App::update()</text>
+  <text x="329" y="119" text-anchor="middle" font-size="10" fill="#166534">Build UI &amp; handle Response</text>
+  <line x1="417" y1="104" x2="455" y2="104" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="459" y="68" width="150" height="72" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="534" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">3. Tessellate</text>
+  <text x="534" y="119" text-anchor="middle" font-size="10" fill="#713f12">Shapes -&gt; GPU Mesh</text>
+  <line x1="609" y1="104" x2="640" y2="104" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="644" y="68" width="84" height="72" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="686" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">4. GPU</text>
+  <text x="686" y="119" text-anchor="middle" font-size="10" fill="#5b21b6">wgpu / GL</text>
+  <text x="380" y="176" text-anchor="middle" font-size="11" fill="#475569">No retained widget tree or callbacks: state lives directly in your Rust struct and drives UI every frame.</text>
+</svg>
