@@ -1,0 +1,29 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Exit Status ($?) &amp; Conditional Chaining</text>
+
+  <rect x="40" y="75" width="180" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="130" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Execute cmd1</text>
+  <text x="130" y="121" text-anchor="middle" font-size="11" fill="#334155">sets $? (0..255)</text>
+
+  <line x1="220" y1="95" x2="355" y2="68" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="285" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#16a34a">$? == 0 (Success)</text>
+
+  <line x1="220" y1="118" x2="355" y2="148" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="285" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">$? != 0 (Failure)</text>
+
+  <rect x="360" y="42" width="355" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="537" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">cmd1 &amp;&amp; cmd2 runs cmd2</text>
+  <text x="537" y="83" text-anchor="middle" font-size="10" fill="#166534">if cmd1; then ... fi enters then-branch</text>
+
+  <rect x="360" y="122" width="355" height="52" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="537" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">cmd1 || fallback runs fallback</text>
+  <text x="537" y="163" text-anchor="middle" font-size="10" fill="#991b1b">set -e exits immediately unless guarded</text>
+
+  <text x="380" y="202" text-anchor="middle" font-size="11" fill="#475569">In POSIX shells, 0 means true/success and any non-zero code (1-255) indicates an error.</text>
+</svg>
