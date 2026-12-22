@@ -68,6 +68,7 @@
 - **[Qt로 배우는 C++ 데스크톱 GUI 프로그래밍](Qt/Qt기초/00-목차.md)** — 크로스플랫폼 C++ 프레임워크 Qt를 QWidgets 기반 데스크톱 개발 중심으로 시그널/슬롯, 기본 위젯과 레이아웃, 모델/뷰, 커스텀 페인팅, 이벤트 처리, 스타일시트, 파일·설정·데이터베이스 연동, 멀티스레딩, 네트워크, QML/Qt Quick 연동 기초, 배포, 실전 프로젝트까지 다룹니다.
 - **[Qt Quick / QML로 배우는 C++ 모던 GUI 프로그래밍](Qt/QtQuick기초/00-목차.md)** — Qt 6의 선언적 QML UI와 C++20 백엔드를 결합해 프로퍼티 바인딩, `QtQuick.Layouts`, Controls 2, 상태·애니메이션, `QML_ELEMENT`/`QAbstractListModel` 연동, Canvas/Shapes, `qmlcachegen` 최적화와 배포까지 다룹니다.
 - **[GTK 4 (gtkmm-4.0)로 배우는 C++ GUI 프로그래밍](GTK/GTKCpp기초/00-목차.md)** — Linux 데스크톱 표준 툴킷 GTK 4를 `gtkmm-4.0`과 C++20으로 배우며 시그널(`libsigc++`), 레이아웃, `HeaderBar`/`Stack`, `Gio::Action`, CSS 스타일링, 이벤트 컨트롤러, `Gio::ListStore`/`Gtk::ColumnView`, Cairo 커스텀 드로잉, `Glib::Dispatcher` 멀티스레딩, 실전 시스템 로그 뷰어까지 다룹니다.
+- **[PySide6 (Qt for Python)로 배우는 Python 데스크톱 GUI 프로그래밍](PySide6/PySide6기초/00-목차.md)** — 공식 Qt 6 Python 바인딩 PySide6로 시그널/슬롯, 레이아웃, `QMainWindow`, QSS 테마, `QAbstractTableModel` Model/View, Matplotlib·PyQtGraph 시각화, `QThread` 비동기 처리, Qt Designer, `pytest-qt` 테스트와 PyInstaller 패키징까지 다룹니다.
 
 ## 개발 도구와 환경
 
