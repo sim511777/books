@@ -69,6 +69,7 @@ nav:
       - Zig: Languages/Zig/Zig기초/00-목차.md
       - TypeScript: Languages/TypeScript/TypeScript기초/00-목차.md
       - Swift: Languages/Swift/Swift기초/00-목차.md
+      - SQL: Languages/SQL/SQL기초/00-목차.md
   - 소프트웨어 설계:
       - "디자인 패턴 (C#)": DesignPatterns/디자인패턴/00-목차.md
   - 자료구조와 알고리즘:

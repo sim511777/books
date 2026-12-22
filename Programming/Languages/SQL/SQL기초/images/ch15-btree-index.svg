@@ -1,0 +1,28 @@
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">B-Tree Index Lookup Structure</text>
+
+  <rect x="295" y="50" width="170" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="380" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Root: [ 30 | 60 ]</text>
+
+  <line x1="330" y1="90" x2="170" y2="122" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="380" y1="90" x2="380" y2="122" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="430" y1="90" x2="590" y2="122" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="90" y="126" width="160" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="170" y="149" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">[ 10 | 20 ]</text>
+
+  <rect x="300" y="126" width="160" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="380" y="149" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">[ 40 | 50 ]</text>
+
+  <rect x="510" y="126" width="160" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="590" y="149" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">[ 70 | 80 ]</text>
+
+  <rect x="60" y="190" width="640" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="215" text-anchor="middle" font-size="11" fill="#14532d">Sorted Leaf Nodes (Linked List) -&gt; Row IDs / Table Heap Tuples  |  O(log N) lookup &amp; fast range scans</text>
+</svg>
