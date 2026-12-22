@@ -69,6 +69,7 @@
 - **[Qt Quick / QML로 배우는 C++ 모던 GUI 프로그래밍](Qt/QtQuick기초/00-목차.md)** — Qt 6의 선언적 QML UI와 C++20 백엔드를 결합해 프로퍼티 바인딩, `QtQuick.Layouts`, Controls 2, 상태·애니메이션, `QML_ELEMENT`/`QAbstractListModel` 연동, Canvas/Shapes, `qmlcachegen` 최적화와 배포까지 다룹니다.
 - **[GTK 4 (gtkmm-4.0)로 배우는 C++ GUI 프로그래밍](GTK/GTKCpp기초/00-목차.md)** — Linux 데스크톱 표준 툴킷 GTK 4를 `gtkmm-4.0`과 C++20으로 배우며 시그널(`libsigc++`), 레이아웃, `HeaderBar`/`Stack`, `Gio::Action`, CSS 스타일링, 이벤트 컨트롤러, `Gio::ListStore`/`Gtk::ColumnView`, Cairo 커스텀 드로잉, `Glib::Dispatcher` 멀티스레딩, 실전 시스템 로그 뷰어까지 다룹니다.
 - **[PySide6 (Qt for Python)로 배우는 Python 데스크톱 GUI 프로그래밍](PySide6/PySide6기초/00-목차.md)** — 공식 Qt 6 Python 바인딩 PySide6로 시그널/슬롯, 레이아웃, `QMainWindow`, QSS 테마, `QAbstractTableModel` Model/View, Matplotlib·PyQtGraph 시각화, `QThread` 비동기 처리, Qt Designer, `pytest-qt` 테스트와 PyInstaller 패키징까지 다룹니다.
+- **[Fyne으로 배우는 Go 크로스플랫폼 GUI 프로그래밍](Fyne/Fyne기초/00-목차.md)** — 순수 Go 기반 GUI 툴킷 Fyne v2로 컨테이너·커스텀 레이아웃, 한글 폰트·`fyne bundle`, `List`/`Table`/`Tree` 가상화, `binding` 데이터 바인딩, 커스텀 위젯, 고루틴 동시성(`fyne.Do`), 헤드리스 테스트와 패키징까지 다룹니다.
 
 ## 개발 도구와 환경
 
