@@ -1,0 +1,30 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Single Source of Truth: @State and @Binding</text>
+
+  <rect x="45" y="72" width="230" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="160" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">ParentView</text>
+  <text x="160" y="124" text-anchor="middle" font-size="11" fill="#0f172a">@State private var isOn = false</text>
+  <text x="160" y="142" text-anchor="middle" font-size="10" fill="#1e40af">Owns the state</text>
+
+  <line x1="275" y1="98" x2="475" y2="98" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="375" y="90" text-anchor="middle" font-size="11" fill="#2563eb">pass $isOn (Binding&lt;Bool&gt;)</text>
+
+  <line x1="475" y1="128" x2="275" y2="128" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-g)"/>
+  <text x="375" y="145" text-anchor="middle" font-size="11" fill="#16a34a">mutation triggers re-render</text>
+
+  <rect x="480" y="72" width="235" height="82" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="597" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">ChildToggleView</text>
+  <text x="597" y="124" text-anchor="middle" font-size="11" fill="#0f172a">@Binding var isOn: Bool</text>
+  <text x="597" y="142" text-anchor="middle" font-size="10" fill="#166534">Two-way reference without copy</text>
+
+  <text x="380" y="192" text-anchor="middle" font-size="11" fill="#475569">UI is a pure function of state: mutating @State automatically recomputes dependent View bodies.</text>
+</svg>
