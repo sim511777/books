@@ -1,0 +1,25 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">PDO Prepared Statement Security Model</text>
+
+  <rect x="40" y="65" width="225" height="50" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="152" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">1. prepare("SELECT ... WHERE id = :id")</text>
+
+  <rect x="40" y="128" width="225" height="50" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="152" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">2. execute([':id' =&gt; $userInput])</text>
+
+  <line x1="265" y1="90" x2="345" y2="90" stroke="#16a34a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="265" y1="153" x2="345" y2="153" stroke="#16a34a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="350" y="65" width="370" height="113" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="535" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Database Engine</text>
+  <text x="535" y="124" text-anchor="middle" font-size="11" fill="#166534">SQL structure is compiled BEFORE user data arrives.</text>
+  <text x="535" y="148" text-anchor="middle" font-size="11" fill="#166534">Input is strictly treated as a literal value — never SQL code.</text>
+
+  <text x="380" y="204" text-anchor="middle" font-size="11" fill="#475569">Separating query structure from data completely prevents SQL injection attacks.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">PHP HTTP Request-Response Lifecycle</text>
+
+  <rect x="35" y="72" width="135" height="64" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="102" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Browser / Client</text>
+  <text x="102" y="119" text-anchor="middle" font-size="10" fill="#334155">HTTP GET / POST</text>
+
+  <line x1="170" y1="104" x2="215" y2="104" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="220" y="72" width="145" height="64" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="292" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">Web Server</text>
+  <text x="292" y="119" text-anchor="middle" font-size="10" fill="#334155">Nginx / PHP-FPM</text>
+
+  <line x1="365" y1="104" x2="410" y2="104" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="415" y="72" width="150" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="490" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">PHP 8 Engine</text>
+  <text x="490" y="119" text-anchor="middle" font-size="10" fill="#166534">OPcache + Script</text>
+
+  <line x1="565" y1="104" x2="610" y2="104" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="615" y="72" width="110" height="64" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="670" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">DB / API</text>
+  <text x="670" y="119" text-anchor="middle" font-size="10" fill="#713f12">PDO / JSON</text>
+
+  <text x="380" y="180" text-anchor="middle" font-size="11" fill="#475569">Shared-nothing request model: each HTTP request starts cleanly and frees memory when finished.</text>
+</svg>
