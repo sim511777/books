@@ -1,0 +1,33 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ca8a04"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Nim Compilation Pipeline</text>
+
+  <rect x="35" y="68" width="150" height="68" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="110" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">.nim Source</text>
+  <text x="110" y="117" text-anchor="middle" font-size="10" fill="#713f12">Python-like syntax</text>
+
+  <line x1="185" y1="102" x2="225" y2="102" stroke="#ca8a04" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="230" y="68" width="160" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="310" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Nim Compiler</text>
+  <text x="310" y="117" text-anchor="middle" font-size="10" fill="#334155">Macros + Type Check</text>
+
+  <line x1="390" y1="102" x2="430" y2="102" stroke="#ca8a04" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="435" y="68" width="135" height="68" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="502" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">Generated C</text>
+  <text x="502" y="117" text-anchor="middle" font-size="10" fill="#334155">(or C++ / JS)</text>
+
+  <line x1="570" y1="102" x2="608" y2="102" stroke="#ca8a04" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="612" y="68" width="118" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="671" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Native Binary</text>
+  <text x="671" y="117" text-anchor="middle" font-size="10" fill="#166534">GCC / Clang</text>
+
+  <text x="380" y="182" text-anchor="middle" font-size="11" fill="#475569">Nim compiles readable code with hygienic macros into portable, fast C with zero VM dependency.</text>
+</svg>

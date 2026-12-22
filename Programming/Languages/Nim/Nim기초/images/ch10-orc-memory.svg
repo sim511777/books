@@ -1,0 +1,30 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Nim 2 ORC Memory Management</text>
+
+  <rect x="40" y="65" width="210" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="145" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Reference Counting</text>
+  <text x="145" y="118" text-anchor="middle" font-size="11" fill="#166534">Deterministic destructors</text>
+  <text x="145" y="134" text-anchor="middle" font-size="10" fill="#475569">(=destroy / =copy / =sink)</text>
+
+  <text x="275" y="110" text-anchor="middle" font-size="22" font-weight="bold" fill="#16a34a">+</text>
+
+  <rect x="300" y="65" width="210" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="405" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Cycle Collector</text>
+  <text x="405" y="118" text-anchor="middle" font-size="11" fill="#334155">Only for cyclic ref graphs</text>
+  <text x="405" y="134" text-anchor="middle" font-size="10" fill="#475569">O(edges in cycle)</text>
+
+  <line x1="510" y1="105" x2="555" y2="105" stroke="#16a34a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="560" y="65" width="160" height="80" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="640" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Shared Heap</text>
+  <text x="640" y="118" text-anchor="middle" font-size="10" fill="#334155">No stop-the-world GC</text>
+  <text x="640" y="134" text-anchor="middle" font-size="10" fill="#334155">Smooth latency</text>
+
+  <text x="380" y="182" text-anchor="middle" font-size="11" fill="#475569">ORC uses move semantics (=sink) to skip unnecessary RC bumps and frees memory predictably.</text>
+</svg>

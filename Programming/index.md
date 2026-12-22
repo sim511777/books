@@ -36,6 +36,7 @@
 | Gleam | BEAM과 JavaScript를 타겟으로 하는 정적 타입 함수형 언어 | [Gleam 기초부터 응용까지](Languages/Gleam/Gleam기초/00-목차.md) |
 | Bash | Linux/macOS 터미널과 서버·CI/CD 자동화의 표준 셸 언어 | [Bash 기초부터 응용까지](Languages/Bash/Bash기초/00-목차.md) |
 | PowerShell | .NET 객체 파이프라인 기반 크로스플랫폼 자동화 셸 언어 | [PowerShell 기초부터 응용까지](Languages/PowerShell/PowerShell기초/00-목차.md) |
+| Nim | Python풍 문법과 매크로를 갖춘 네이티브 컴파일 시스템 언어 | [Nim 기초부터 응용까지](Languages/Nim/Nim기초/00-목차.md) |
 
 ## 소프트웨어 설계
 
