@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+      .lbl { font: 600 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="250" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">UWP 앱 생명주기(PLM: Process Lifetime Management)</text>
+
+  <rect x="30" y="88" width="120" height="64" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="90" y="116" text-anchor="middle" class="sub">Not Running</text>
+  <text x="90" y="135" text-anchor="middle" class="txt">미실행 상태</text>
+
+  <rect x="200" y="88" width="140" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="270" y="116" text-anchor="middle" class="sub">Running</text>
+  <text x="270" y="135" text-anchor="middle" class="txt">포그라운드 활성</text>
+
+  <rect x="395" y="88" width="145" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="467" y="116" text-anchor="middle" class="sub">Suspended</text>
+  <text x="467" y="135" text-anchor="middle" class="txt">메모리 보존/일시중단</text>
+
+  <rect x="595" y="88" width="135" height="64" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="662" y="116" text-anchor="middle" class="sub">Terminated</text>
+  <text x="662" y="135" text-anchor="middle" class="txt">OS에 의해 종료</text>
+
+  <line x1="150" y1="120" x2="198" y2="120" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="174" y="110" text-anchor="middle" class="lbl">Launch</text>
+
+  <line x1="340" y1="108" x2="393" y2="108" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="366" y="99" text-anchor="middle" class="lbl">Suspending</text>
+
+  <line x1="395" y1="134" x2="342" y2="134" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="368" y="151" text-anchor="middle" class="lbl">Resuming</text>
+
+  <line x1="540" y1="120" x2="593" y2="120" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="566" y="110" text-anchor="middle" class="lbl">메모리 회수</text>
+
+  <path d="M 662 152 L 662 200 L 270 200 L 270 154" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="466" y="192" text-anchor="middle" class="lbl">재실행 시 PreviousExecutionState == Terminated → 상태 복원</text>
+</svg>

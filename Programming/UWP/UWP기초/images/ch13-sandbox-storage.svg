@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="230" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">UWP 샌드박스 파일 접근 구조</text>
+
+  <rect x="40" y="64" width="220" height="126" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="150" y="92" text-anchor="middle" class="sub">UWP 앱 (AppContainer)</text>
+  <text x="150" y="118" text-anchor="middle" class="txt">Package.appxmanifest 권한</text>
+  <text x="150" y="138" text-anchor="middle" class="txt">직접 경로 접근 제한</text>
+  <text x="150" y="158" text-anchor="middle" class="txt">StorageFile / StorageFolder 사용</text>
+
+  <rect x="330" y="54" width="390" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="525" y="79" text-anchor="middle" class="sub">앱 전용 저장소 (자동 허용)</text>
+  <text x="525" y="99" text-anchor="middle" class="txt">LocalFolder · LocalCacheFolder · RoamingFolder · TemporaryFolder</text>
+
+  <rect x="330" y="132" width="390" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="525" y="157" text-anchor="middle" class="sub">외부 파일/폴더 (사용자 동의 또는 Capability)</text>
+  <text x="525" y="177" text-anchor="middle" class="txt">FileOpenPicker / FolderPicker · FutureAccessList · KnownFolders</text>
+
+  <line x1="260" y1="100" x2="328" y2="85" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="260" y1="145" x2="328" y2="162" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>
