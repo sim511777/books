@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Side Effects in iced: Task vs Subscription</text>
+  <rect x="40" y="60" width="320" height="125" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="200" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Task&lt;Message&gt; (One-Shot)</text>
+  <text x="200" y="114" text-anchor="middle" font-size="11" fill="#0f172a">Returned from update()</text>
+  <text x="200" y="136" text-anchor="middle" font-size="10" fill="#334155">HTTP fetch, file I/O, window ops</text>
+  <text x="200" y="158" text-anchor="middle" font-size="10" fill="#1e40af">Completes -&gt; sends Message once</text>
+
+  <rect x="400" y="60" width="320" height="125" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="560" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">Subscription&lt;Message&gt; (Stream)</text>
+  <text x="560" y="114" text-anchor="middle" font-size="11" fill="#0f172a">Returned from subscription()</text>
+  <text x="560" y="136" text-anchor="middle" font-size="10" fill="#334155">Timers, keyboard, WebSocket, ticks</text>
+  <text x="560" y="158" text-anchor="middle" font-size="10" fill="#5b21b6">Emits Messages continuously</text>
+</svg>

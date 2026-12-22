@@ -60,6 +60,7 @@
 - **[GPUI로 배우는 Rust GUI 프로그래밍](GPUI/GPUI기초/00-목차.md)** — Zed 에디터를 위해 개발된 GPU 가속 Rust UI 프레임워크 GPUI를 하이브리드 아키텍처와 Tailwind풍 스타일링, Flexbox/Grid 레이아웃, `Entity<T>` 상태 관리, `Render`/`RenderOnce` 컴포넌트, `observe`/`subscribe`, 포커스와 액션 단축키, 가상화 리스트(`uniform_list`), 비동기 실행, 커스텀 `Element` 렌더링, `gpui-component` 생태계, `#[gpui::test]` 테스트, 실전 마크다운 메모 앱까지 다룹니다.
 - **[Tauri로 배우는 경량 크로스플랫폼 데스크톱 앱 개발](Tauri/Tauri기초/00-목차.md)** — Rust 백엔드와 TypeScript/웹 프론트엔드, OS 기본 웹뷰를 결합한 Tauri v2를 IPC 커맨드(`invoke`), `State`, 이벤트·`Channel`, Capabilities 보안 모델, 플러그인, 트레이·메뉴, 패키징·자동 업데이트, 실전 마크다운 노트 앱까지 다룹니다.
 - **[egui로 배우는 Rust 즉시 모드 GUI 프로그래밍](egui/egui기초/00-목차.md)** — 순수 Rust 즉시 모드 GUI `egui`/`eframe`을 `update()` 프레임 루프, 패널·레이아웃, 기본 위젯, 한글 폰트·테마, `Painter` 커스텀 드로잉, `egui_plot` 실시간 차트, 비동기 작업, 다중 뷰포트, WASM 배포, 실전 시스템 모니터 대시보드까지 다룹니다.
+- **[iced로 배우는 Rust Elm 아키텍처 GUI 프로그래밍](iced/iced기초/00-목차.md)** — Elm 아키텍처(`State`/`Message`/`update`/`view`) 기반 순수 Rust 유지 모드 GUI `iced` 0.13+를 레이아웃, 위젯, 테마·스타일, `Task` 비동기, `Subscription` 이벤트 스트림, `Canvas` 2D 드로잉, 다중 창, 실전 할 일 앱까지 다룹니다.
 - **[Qt로 배우는 C++ 데스크톱 GUI 프로그래밍](Qt/Qt기초/00-목차.md)** — 크로스플랫폼 C++ 프레임워크 Qt를 QWidgets 기반 데스크톱 개발 중심으로 시그널/슬롯, 기본 위젯과 레이아웃, 모델/뷰, 커스텀 페인팅, 이벤트 처리, 스타일시트, 파일·설정·데이터베이스 연동, 멀티스레딩, 네트워크, QML/Qt Quick 연동 기초, 배포, 실전 프로젝트까지 다룹니다.
 
 ## 개발 도구와 환경
