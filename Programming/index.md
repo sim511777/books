@@ -55,6 +55,7 @@
 
 - **[Avalonia로 배우는 크로스플랫폼 UI 개발](Avalonia/Avalonia기초/00-목차.md)** — C#/.NET 기반 크로스플랫폼 UI 프레임워크 Avalonia를 XAML 기초부터 레이아웃, 데이터 바인딩, MVVM 패턴, 스타일·템플릿, Windows/macOS/Linux 배포까지 다룹니다.
 - **[Windows Forms(WinForms)로 배우는 C# 데스크톱 GUI 프로그래밍](WinForms/WinForms기초/00-목차.md)** — .NET 8/9 WinForms로 폼 생명주기와 메시지 루프, 레이아웃 컨테이너, High DPI 대응, `DataGridView` 데이터 바인딩, GDI+ 커스텀 드로잉, `async`/`await` UI 스레드 안전성, MVP 패턴, 단일 파일 배포, 실전 고객·메모 관리 앱까지 다룹니다.
+- **[WPF(Windows Presentation Foundation)로 배우는 C# 데스크톱 GUI 프로그래밍](WPF/WPF기초/00-목차.md)** — .NET 8/9 WPF와 XAML, 레이아웃 패널, 라우티드 이벤트, 의존성 프로퍼티, 스타일·컨트롤 템플릿, 데이터 바인딩, MVVM(`CommunityToolkit.Mvvm`), DI, 2D 그래픽·애니메이션, 성능 최적화, 실전 업무용 태스크 대시보드까지 다룹니다.
 - **[Dear ImGui로 배우는 C++ GUI 프로그래밍](ImGui/ImGui기초/00-목차.md)** — C++ 즉시 모드(immediate mode) GUI 라이브러리 Dear ImGui를 핵심 개념부터 기본 위젯, 레이아웃, 테이블, 도킹, 커스텀 렌더링, 상태 관리 패턴, 실전 프로젝트까지 다룹니다.
 - **[Slint로 배우는 C++ GUI 프로그래밍](Slint/Slint기초/00-목차.md)** — Rust 코어에 C++ 바인딩을 제공하는 선언적(declarative) GUI 툴킷 Slint를 `.slint` 언어 기초부터 프로퍼티 바인딩, C++ 연동, 표준 위젯, 상태/애니메이션, 리스트/모델, 임베디드 타겟팅, 실전 프로젝트까지 다룹니다.
 - **[Slint로 배우는 Rust GUI 프로그래밍](Slint/SlintRust기초/00-목차.md)** — 위 Slint 책의 자매서로, Slint 코어와 가장 직접적으로 맞닿은 Rust API를 기준으로 `.slint` 언어 기초부터 Rust 연동(Weak 캡처 패턴 포함), 표준 위젯, 상태/애니메이션, 리스트/모델, 전역 싱글톤, 다중 창, 임베디드 타겟팅, 실전 프로젝트까지 다룹니다.

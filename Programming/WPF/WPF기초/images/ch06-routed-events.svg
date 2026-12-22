@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #1e293b; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="270" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">WPF 라우티드 이벤트: 터널링(Preview)과 버블링 흐름</text>
+
+  <!-- Tunneling column -->
+  <rect x="40" y="54" width="310" height="192" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="195" y="75" text-anchor="middle" class="sub">1. 터널링 (Tunneling: Preview*)</text>
+  <rect x="95" y="90" width="200" height="32" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="195" y="110" text-anchor="middle" class="txt">Window (PreviewMouseDown)</text>
+  <line x1="195" y1="122" x2="195" y2="142" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="95" y="144" width="200" height="32" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="195" y="164" text-anchor="middle" class="txt">Grid / StackPanel</text>
+  <line x1="195" y1="176" x2="195" y2="196" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="95" y="198" width="200" height="32" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+  <text x="195" y="218" text-anchor="middle" class="txt">Button (원본 요소)</text>
+
+  <!-- Arrow between -->
+  <path d="M 297 214 L 463 214" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="380" y="206" text-anchor="middle" class="txt">e.Handled 확인</text>
+
+  <!-- Bubbling column -->
+  <rect x="410" y="54" width="310" height="192" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="565" y="75" text-anchor="middle" class="sub">2. 버블링 (Bubbling)</text>
+  <rect x="465" y="198" width="200" height="32" rx="6" fill="#bbf7d0" stroke="#15803d"/>
+  <text x="565" y="218" text-anchor="middle" class="txt">Button (MouseDown / Click)</text>
+  <line x1="565" y1="198" x2="565" y2="178" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="465" y="144" width="200" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="565" y="164" text-anchor="middle" class="txt">Grid / StackPanel</text>
+  <line x1="565" y1="144" x2="565" y2="124" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="465" y="90" width="200" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="565" y="110" text-anchor="middle" class="txt">Window (최종 수신)</text>
+</svg>
