@@ -91,6 +91,7 @@
 
 - **[Flutter로 배우는 크로스플랫폼 앱 개발](Flutter/Flutter기초/00-목차.md)** — Dart 기반 크로스플랫폼 UI 툴킷 Flutter로 위젯 트리 개념부터 레이아웃, 상태 관리, 네비게이션, 테마, 애니메이션, Form, 비동기 프로그래밍, 네트워크 통신, 로컬 데이터 저장, 플랫폼별 배포, 실전 할 일 관리 앱 제작까지 다룹니다. (이 저장소의 Dart 기초 책을 먼저 읽었다고 가정합니다.)
 - **[SwiftUI로 배우는 Apple 앱 개발](SwiftUI/SwiftUI기초/00-목차.md)** — Swift로 iOS·macOS 앱 UI를 선언적으로 구축하는 SwiftUI를 뷰/수정자, 스택·그리드 레이아웃, `@State`/`@Binding`/`@Observable`, `NavigationStack`, 애니메이션, 비동기 네트워킹, `SwiftData`, 실전 할 일 앱까지 다룹니다.
+- **[Jetpack Compose로 배우는 Android 앱 개발](JetpackCompose/JetpackCompose기초/00-목차.md)** — Kotlin으로 선언적 Android UI를 구축하는 Jetpack Compose를 `@Composable`/리컴포지션, `Modifier`, 상태 호이스팅과 UDF, `LazyColumn`, Navigation Compose, Material 3, `ViewModel`+`StateFlow`, Room/Retrofit, 테스트, 실전 할 일 앱까지 다룹니다.
 
 ---
 
