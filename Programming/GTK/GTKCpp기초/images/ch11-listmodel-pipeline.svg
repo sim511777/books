@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">GTK 4 ListView 모델 · 팩토리 · 셀 재사용 흐름</text>
+
+  <rect x="28" y="72" width="150" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="103" y="102" text-anchor="middle" class="sub">Gio::ListStore</text>
+  <text x="103" y="122" text-anchor="middle" class="txt">원본 데이터 객체</text>
+  <text x="103" y="138" text-anchor="middle" class="txt">Filter / Sort 래핑</text>
+
+  <rect x="212" y="72" width="150" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="287" y="102" text-anchor="middle" class="sub">SelectionModel</text>
+  <text x="287" y="122" text-anchor="middle" class="txt">SingleSelection</text>
+  <text x="287" y="138" text-anchor="middle" class="txt">선택 상태 관리</text>
+
+  <rect x="396" y="72" width="155" height="82" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="473" y="102" text-anchor="middle" class="sub">ListItemFactory</text>
+  <text x="473" y="122" text-anchor="middle" class="txt">signal_setup()</text>
+  <text x="473" y="138" text-anchor="middle" class="txt">signal_bind()</text>
+
+  <rect x="585" y="72" width="147" height="82" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="658" y="102" text-anchor="middle" class="sub">Gtk::ListView</text>
+  <text x="658" y="122" text-anchor="middle" class="txt">ColumnView</text>
+  <text x="658" y="138" text-anchor="middle" class="txt">위젯 재사용 가상화</text>
+
+  <line x1="178" y1="113" x2="210" y2="113" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="362" y1="113" x2="394" y2="113" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="551" y1="113" x2="583" y2="113" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <text x="380" y="186" text-anchor="middle" class="txt">setup에서 위젯을 한 번만 만들고, 스크롤할 때마다 bind에서 데이터만 교체해 높은 성능을 유지합니다.</text>
+</svg>
