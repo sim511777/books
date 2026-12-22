@@ -1,0 +1,27 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Scala 3 Type Class Resolution (given / using)</text>
+
+  <rect x="35" y="72" width="185" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="127" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">trait Show[A]</text>
+  <text x="127" y="121" text-anchor="middle" font-size="11" fill="#334155">def show(a: A): String</text>
+
+  <line x1="220" y1="106" x2="275" y2="106" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="280" y="72" width="200" height="68" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="380" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">given Show[User]</text>
+  <text x="380" y="121" text-anchor="middle" font-size="11" fill="#334155">Canonical instance in scope</text>
+
+  <line x1="480" y1="106" x2="535" y2="106" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="540" y="72" width="185" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="632" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">def print[A](a: A)</text>
+  <text x="632" y="119" text-anchor="middle" font-size="11" fill="#166534">(using s: Show[A])</text>
+
+  <text x="380" y="182" text-anchor="middle" font-size="11" fill="#475569">The compiler automatically supplies the matching given instance when calling print(user).</text>
+</svg>

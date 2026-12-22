@@ -1,0 +1,22 @@
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Scala Variance: Dog &lt;: Animal</text>
+
+  <rect x="30" y="58" width="220" height="125" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="140" y="83" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Covariant: Box[+T]</text>
+  <text x="140" y="112" text-anchor="middle" font-size="12" fill="#0f172a">Box[Dog] &lt;: Box[Animal]</text>
+  <text x="140" y="138" text-anchor="middle" font-size="10" fill="#166534">Same direction (Producers)</text>
+  <text x="140" y="158" text-anchor="middle" font-size="10" fill="#475569">e.g. List[+A], Option[+A]</text>
+
+  <rect x="270" y="58" width="220" height="125" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="380" y="83" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">Invariant: Box[T]</text>
+  <text x="380" y="112" text-anchor="middle" font-size="12" fill="#0f172a">Unrelated types</text>
+  <text x="380" y="138" text-anchor="middle" font-size="10" fill="#713f12">Strict match (Mutable)</text>
+  <text x="380" y="158" text-anchor="middle" font-size="10" fill="#475569">e.g. Array[T], Set[A]</text>
+
+  <rect x="510" y="58" width="220" height="125" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="620" y="83" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Contravariant: Sink[-T]</text>
+  <text x="620" y="112" text-anchor="middle" font-size="12" fill="#0f172a">Sink[Animal] &lt;: Sink[Dog]</text>
+  <text x="620" y="138" text-anchor="middle" font-size="10" fill="#1e40af">Reversed (Consumers)</text>
+  <text x="620" y="158" text-anchor="middle" font-size="10" fill="#475569">e.g. Function1[-T, +R]</text>
+</svg>
