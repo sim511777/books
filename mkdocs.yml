@@ -95,6 +95,7 @@ nav:
       - "Slint (C++)": Slint/Slint기초/00-목차.md
       - "Slint (Rust)": Slint/SlintRust기초/00-목차.md
       - "GPUI (Rust)": GPUI/GPUI기초/00-목차.md
+      - "Tauri (Rust + TypeScript)": Tauri/Tauri기초/00-목차.md
       - "Qt (C++)": Qt/Qt기초/00-목차.md
   - 개발 도구와 환경:
       - "VS Code로 구축하는 C++ 개발환경": Languages/Cpp/CppVSCode개발환경/00-목차.md
