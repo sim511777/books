@@ -1,0 +1,30 @@
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="230" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-g" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <text x="380" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">GenServer: call (Sync) vs cast (Async)</text>
+
+  <rect x="40" y="65" width="150" height="115" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="115" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Client Process</text>
+
+  <rect x="460" y="55" width="260" height="135" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="590" y="79" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">GenServer Process (state)</text>
+  <rect x="480" y="92" width="220" height="36" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="590" y="114" text-anchor="middle" font-size="11" fill="#0f172a">handle_call/3 -&gt; {:reply, val, state}</text>
+  <rect x="480" y="138" width="220" height="36" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="590" y="160" text-anchor="middle" font-size="11" fill="#0f172a">handle_cast/2 -&gt; {:noreply, state}</text>
+
+  <line x1="190" y1="95" x2="458" y2="95" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="324" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">GenServer.call(pid, req)</text>
+  <line x1="458" y1="117" x2="192" y2="117" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-g)"/>
+  <text x="324" y="132" text-anchor="middle" font-size="10" fill="#16a34a">waits for reply</text>
+
+  <line x1="190" y1="160" x2="458" y2="160" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="324" y="176" text-anchor="middle" font-size="11" fill="#6d28d9">GenServer.cast(pid, msg) — fire &amp; forget</text>
+</svg>
