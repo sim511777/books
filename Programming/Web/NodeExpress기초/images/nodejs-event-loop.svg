@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="16" y="16" width="928" height="508" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="480" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Node.js 이벤트 루프 아키텍처</text>
+  <text x="480" y="77" text-anchor="middle" font-size="13" fill="#64748b">V8 콜 스택, libuv 비동기 I/O, 마이크로태스크 큐, 이벤트 루프 5단계 실행 흐름</text>
+
+  <!-- 1. V8 Call Stack -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="114" width="210" height="236" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="44" y="114" width="210" height="40" rx="12" fill="#2563eb"/>
+    <rect x="44" y="138" width="210" height="16" fill="#2563eb"/>
+    <text x="149" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">V8 콜 스택 (Call Stack)</text>
+  </g>
+  <rect x="64" y="172" width="170" height="36" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="149" y="195" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">app.get('/users', ...)</text>
+  <rect x="64" y="218" width="170" height="36" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="149" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">fetchUser(id)</text>
+  <rect x="64" y="264" width="170" height="36" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="149" y="287" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">fs.readFile / http.get</text>
+  <text x="149" y="330" text-anchor="middle" font-size="11.5" fill="#64748b">단일 스레드 동기 코드 실행</text>
+
+  <!-- 2. libuv Thread Pool & OS Async I/O -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="114" width="250" height="122" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <rect x="310" y="114" width="250" height="36" rx="12" fill="#059669"/>
+    <rect x="310" y="134" width="250" height="16" fill="#059669"/>
+    <text x="435" y="137" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">libuv / OS 비동기 계층</text>
+  </g>
+  <rect x="328" y="162" width="102" height="58" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="379" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">스레드 풀 (4개)</text>
+  <text x="379" y="198" text-anchor="middle" font-size="10.5" fill="#047857">파일 I/O · DNS</text>
+  <text x="379" y="212" text-anchor="middle" font-size="10.5" fill="#047857">crypto · zlib</text>
+
+  <rect x="440" y="162" width="102" height="58" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="491" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">OS 비동기 I/O</text>
+  <text x="491" y="198" text-anchor="middle" font-size="10.5" fill="#15803d">epoll / kqueue</text>
+  <text x="491" y="212" text-anchor="middle" font-size="10.5" fill="#15803d">IOCP (네트워크)</text>
+
+  <!-- 3. Microtask Queues -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="262" width="250" height="132" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="310" y="262" width="250" height="36" rx="12" fill="#d97706"/>
+    <rect x="310" y="282" width="250" height="16" fill="#d97706"/>
+    <text x="435" y="285" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">마이크로태스크 큐 (최우선 실행)</text>
+  </g>
+  <rect x="328" y="310" width="214" height="32" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="435" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">1순위: process.nextTick 큐</text>
+  <rect x="328" y="350" width="214" height="32" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="435" y="370" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">2순위: Promise / queueMicrotask 큐</text>
+
+  <!-- 4. Event Loop Phases -->
+  <g filter="url(#shadow)">
+    <rect x="616" y="114" width="300" height="324" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="616" y="114" width="300" height="40" rx="12" fill="#4f46e5"/>
+    <rect x="616" y="138" width="300" height="16" fill="#4f46e5"/>
+    <text x="766" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">이벤트 루프 5단계 (libuv)</text>
+  </g>
+
+  <!-- Phase boxes -->
+  <rect x="640" y="168" width="252" height="42" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="656" y="187" font-size="12.5" font-weight="700" fill="#312e81">1. timers</text>
+  <text x="656" y="203" font-size="11" fill="#4338ca">setTimeout · setInterval 콜백 실행</text>
+
+  <rect x="640" y="220" width="252" height="42" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="656" y="239" font-size="12.5" font-weight="700" fill="#312e81">2. pending callbacks</text>
+  <text x="656" y="255" font-size="11" fill="#4338ca">지연된 시스템 I/O 오류 콜백 처리</text>
+
+  <rect x="640" y="272" width="252" height="42" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="656" y="291" font-size="12.5" font-weight="700" fill="#312e81">3. poll</text>
+  <text x="656" y="307" font-size="11" fill="#3730a3">새 I/O 이벤트 대기 및 콜백 실행</text>
+
+  <rect x="640" y="324" width="252" height="42" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="656" y="343" font-size="12.5" font-weight="700" fill="#312e81">4. check</text>
+  <text x="656" y="359" font-size="11" fill="#4338ca">setImmediate() 콜백 실행</text>
+
+  <rect x="640" y="376" width="252" height="42" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="656" y="395" font-size="12.5" font-weight="700" fill="#312e81">5. close callbacks</text>
+  <text x="656" y="411" font-size="11" fill="#4338ca">socket.on('close') 등 종료 정리</text>
+
+  <!-- Loop back arrow inside Event Loop box -->
+  <path d="M 892 397 L 906 397 L 906 189 L 895 189" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Down arrows between phases -->
+  <line x1="766" y1="210" x2="766" y2="219" stroke="#4f46e5" stroke-width="1.8"/>
+  <line x1="766" y1="262" x2="766" y2="271" stroke="#4f46e5" stroke-width="1.8"/>
+  <line x1="766" y1="314" x2="766" y2="323" stroke="#4f46e5" stroke-width="1.8"/>
+  <line x1="766" y1="366" x2="766" y2="375" stroke="#4f46e5" stroke-width="1.8"/>
+
+  <!-- Connecting Arrows -->
+  <!-- Call Stack -> libuv -->
+  <path d="M 254 178 L 306 178" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+  <text x="280" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">위임</text>
+
+  <!-- libuv -> Event Loop (poll) -->
+  <path d="M 560 178 L 612 178" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+  <text x="586" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">완료 등록</text>
+
+  <!-- Call Stack -> Microtask -->
+  <path d="M 254 316 L 306 316" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <text x="280" y="306" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">예약</text>
+
+  <!-- Microtask <-> Event Loop -->
+  <path d="M 560 328 L 612 328" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+  <text x="586" y="316" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">단계 사이</text>
+  <text x="586" y="346" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">모두 비움</text>
+
+  <!-- Event Loop -> Call Stack (return path at bottom) -->
+  <path d="M 766 438 L 766 462 L 149 462 L 149 356" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="332" y="449" width="276" height="24" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="470" y="465" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">콜 스택이 비면 준비된 콜백을 꺼내 실행</text>
+
+  <!-- Legend / Footnote -->
+  <text x="480" y="502" text-anchor="middle" font-size="11.5" fill="#64748b">핵심 원칙: 모든 단계 전환 시점에 마이크로태스크 큐(nextTick → Promise)를 먼저 완전히 비운 뒤 다음 단계로 진행합니다.</text>
+</svg>
