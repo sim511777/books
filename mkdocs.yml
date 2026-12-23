@@ -115,6 +115,7 @@ nav:
   - 웹 개발:
       - "FastAPI (Python)": Web/FastAPI기초/00-목차.md
       - "Spring Boot (Java)": Web/SpringBoot기초/00-목차.md
+      - "ASP.NET Core (C#)": Web/ASPNetCore기초/00-목차.md
   - 데이터베이스:
       - "PostgreSQL": Database/PostgreSQL기초/00-목차.md
       - "Redis": Database/Redis기초/00-목차.md
