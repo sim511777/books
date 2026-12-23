@@ -126,6 +126,7 @@ nav:
       - "GitHub Actions": DevOps/GitHubActions기초/00-목차.md
       - "Kubernetes": DevOps/Kubernetes기초/00-목차.md
       - "Terraform": DevOps/Terraform기초/00-목차.md
+      - "Linux 시스템·서버 관리": DevOps/Linux서버관리/00-목차.md
   - 개발 도구와 환경:
       - "VS Code로 구축하는 C++ 개발환경": Languages/Cpp/CppVSCode개발환경/00-목차.md
       - "Git": Git/Git기초/00-목차.md

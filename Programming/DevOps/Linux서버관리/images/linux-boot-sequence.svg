@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" font-family="'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Clean white background -->
+  <rect width="1000" height="320" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="500" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Linux 부팅 시퀀스 (전원 인가부터 로그인까지)</text>
+  <text x="500" y="60" text-anchor="middle" font-size="12.5" fill="#64748b">UEFI/BIOS 펌웨어 초기화 → 부트로더 → 커널 및 initramfs → systemd(PID 1) → 서비스 기동</text>
+
+  <!-- Phase bands -->
+  <rect x="28" y="82" width="134" height="22" rx="4" fill="#e2e8f0"/>
+  <text x="95" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">1. 펌웨어 단계</text>
+
+  <rect x="172" y="82" width="134" height="22" rx="4" fill="#dbeafe"/>
+  <text x="239" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">2. 부트로더</text>
+
+  <rect x="316" y="82" width="278" height="22" rx="4" fill="#d1fae5"/>
+  <text x="455" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">3. 커널 초기화 및 임시 루트 파일시스템</text>
+
+  <rect x="604" y="82" width="368" height="22" rx="4" fill="#fef3c7"/>
+  <text x="788" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">4. 사용자 공간 초기화 (systemd 및 서비스)</text>
+
+  <!-- Step 1: UEFI / BIOS -->
+  <rect x="28" y="120" width="118" height="106" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="87" cy="144" r="13" fill="#475569"/>
+  <text x="87" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="87" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">UEFI / BIOS</text>
+  <text x="87" y="196" text-anchor="middle" font-size="10.5" fill="#475569">POST 진단</text>
+  <text x="87" y="212" text-anchor="middle" font-size="10.5" fill="#475569">ESP / MBR 탐색</text>
+
+  <line x1="146" y1="173" x2="168" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: GRUB2 -->
+  <rect x="172" y="120" width="118" height="106" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="231" cy="144" r="13" fill="#2563eb"/>
+  <text x="231" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="231" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">GRUB2</text>
+  <text x="231" y="196" text-anchor="middle" font-size="10.5" fill="#475569">grub.cfg 로드</text>
+  <text x="231" y="212" text-anchor="middle" font-size="10.5" fill="#475569">커널 파라미터 전달</text>
+
+  <line x1="290" y1="173" x2="312" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Linux Kernel -->
+  <rect x="316" y="120" width="118" height="106" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="375" cy="144" r="13" fill="#059669"/>
+  <text x="375" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="375" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Linux 커널</text>
+  <text x="375" y="196" text-anchor="middle" font-size="10.5" fill="#475569">vmlinuz 압축 해제</text>
+  <text x="375" y="212" text-anchor="middle" font-size="10.5" fill="#475569">HW · 메모리 초기화</text>
+
+  <line x1="434" y1="173" x2="456" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: initramfs -->
+  <rect x="460" y="120" width="118" height="106" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="519" cy="144" r="13" fill="#059669"/>
+  <text x="519" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+  <text x="519" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">initramfs</text>
+  <text x="519" y="196" text-anchor="middle" font-size="10.5" fill="#475569">LVM/LUKS/드라이버</text>
+  <text x="519" y="212" text-anchor="middle" font-size="10.5" fill="#475569">실제 루트(/) 마운트</text>
+
+  <line x1="578" y1="173" x2="600" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5: systemd (PID 1) -->
+  <rect x="604" y="120" width="118" height="106" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="663" cy="144" r="13" fill="#d97706"/>
+  <text x="663" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+  <text x="663" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">systemd</text>
+  <text x="663" y="196" text-anchor="middle" font-size="10.5" fill="#475569">PID 1 실행</text>
+  <text x="663" y="212" text-anchor="middle" font-size="10.5" fill="#475569">fstab · 유닛 의존성</text>
+
+  <line x1="722" y1="173" x2="744" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 6: target / services -->
+  <rect x="748" y="120" width="114" height="106" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="805" cy="144" r="13" fill="#d97706"/>
+  <text x="805" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">6</text>
+  <text x="805" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">타깃/서비스</text>
+  <text x="805" y="196" text-anchor="middle" font-size="10.5" fill="#475569">multi-user.target</text>
+  <text x="805" y="212" text-anchor="middle" font-size="10.5" fill="#475569">병렬 데몬 기동</text>
+
+  <line x1="862" y1="173" x2="882" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 7: Login -->
+  <rect x="886" y="120" width="86" height="106" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8" filter="url(#shadow)"/>
+  <circle cx="929" cy="144" r="13" fill="#7c3aed"/>
+  <text x="929" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">7</text>
+  <text x="929" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">로그인</text>
+  <text x="929" y="196" text-anchor="middle" font-size="10.5" fill="#475569">getty / TTY</text>
+  <text x="929" y="212" text-anchor="middle" font-size="10.5" fill="#475569">SSH 접속</text>
+
+  <!-- Diagnostic tip bar at bottom -->
+  <rect x="28" y="248" width="944" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="270" font-size="12" font-weight="700" fill="#334155">장애 진단 포인트:</text>
+  <text x="158" y="270" font-size="11.5" fill="#475569">부트 진입 실패 → BIOS/UEFI 부트 순서 · Secure Boot 확인</text>
+  <text x="498" y="270" font-size="11.5" fill="#475569">커널 패닉 → GRUB 이전 커널 선택 · initramfs 재생성</text>
+  <text x="48" y="289" font-size="11.5" fill="#475569">부팅 지연/서비스 실패 → systemd-analyze blame · systemctl --failed · journalctl -xb -p err</text>
+</svg>
