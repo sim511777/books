@@ -92,6 +92,7 @@
 ## 클라우드와 DevOps
 
 - **[Docker로 배우는 컨테이너 실전 입문](DevOps/Docker기초/00-목차.md)** — 컨테이너·이미지 레이어 원리부터 Dockerfile, 멀티스테이지 빌드, 볼륨·네트워크, Docker Compose v2, 보안·모니터링·로깅, BuildKit 멀티플랫폼 빌드, GitHub Actions CI/CD 연동, 실전 풀스택 배포까지 다룹니다.
+- **[GitHub Actions 기초 — CI/CD 자동화 파이프라인 실무](DevOps/GitHubActions기초/00-목차.md)** — CI/CD 원리와 이벤트·트리거, Job/Step 의존성과 Runner·컨테이너 Job, 표현식·컨텍스트, 캐싱·아티팩트, 매트릭스 빌드와 동시성 제어, 시크릿·OIDC 보안 하드닝, 재사용 워크플로·커스텀 액션, 언어별 CI, Docker/GHCR·클라우드 배포, 코드 품질·보안 스캐닝, 릴리스 자동화와 모노레포 통합 CI/CD까지 다룹니다.
 
 ## 개발 도구와 환경
 

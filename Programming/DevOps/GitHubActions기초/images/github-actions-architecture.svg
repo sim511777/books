@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <style>
+      .title { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 22px; font-weight: 700; fill: #1f2328; }
+      .subtitle { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 13px; fill: #656d76; }
+      .label-bold { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 14px; font-weight: 700; fill: #1f2328; }
+      .label-sm { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 12px; fill: #424a53; }
+      .label-xs { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 11px; fill: #656d76; }
+      .badge { font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .code { font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace; font-size: 11px; fill: #0550ae; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656d76"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2328" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="620" fill="#ffffff" rx="8"/>
+  <rect x="1" y="1" width="1118" height="618" fill="none" stroke="#d0d7de" stroke-width="1" rx="8"/>
+
+  <!-- Header -->
+  <text x="560" y="38" text-anchor="middle" class="title">GitHub Actions 핵심 아키텍처</text>
+  <text x="560" y="60" text-anchor="middle" class="subtitle">Event → Workflow → Runner → Jobs → Steps 실행 흐름과 지원 리소스</text>
+
+  <!-- 1. Event Box -->
+  <g transform="translate(36, 130)" filter="url(#shadow)">
+    <rect width="165" height="250" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+    <rect x="16" y="-12" width="76" height="22" rx="11" fill="#0969da"/>
+    <text x="54" y="3" text-anchor="middle" class="badge">1. EVENT</text>
+    <text x="82.5" y="34" text-anchor="middle" class="label-bold">트리거 이벤트</text>
+    <text x="82.5" y="54" text-anchor="middle" class="label-xs">워크플로 실행 시작점</text>
+
+    <rect x="16" y="72" width="133" height="32" rx="6" fill="#ffffff" stroke="#b6e3ff"/>
+    <text x="82.5" y="92" text-anchor="middle" class="code">push</text>
+
+    <rect x="16" y="112" width="133" height="32" rx="6" fill="#ffffff" stroke="#b6e3ff"/>
+    <text x="82.5" y="132" text-anchor="middle" class="code">pull_request</text>
+
+    <rect x="16" y="152" width="133" height="32" rx="6" fill="#ffffff" stroke="#b6e3ff"/>
+    <text x="82.5" y="172" text-anchor="middle" class="code">schedule (cron)</text>
+
+    <rect x="16" y="192" width="133" height="38" rx="6" fill="#ffffff" stroke="#b6e3ff"/>
+    <text x="82.5" y="209" text-anchor="middle" class="code">workflow_dispatch</text>
+    <text x="82.5" y="223" text-anchor="middle" class="label-xs">수동 · Webhook · 릴리스</text>
+  </g>
+
+  <!-- Arrow Event -> Workflow -->
+  <line x1="201" y1="255" x2="245" y2="255" stroke="#0969da" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Workflow Container -->
+  <g transform="translate(248, 92)" filter="url(#shadow)">
+    <rect width="836" height="346" rx="12" fill="#f6f8fa" stroke="#8250df" stroke-width="1.8" stroke-dasharray="6,3"/>
+    <rect x="18" y="-12" width="110" height="22" rx="11" fill="#8250df"/>
+    <text x="73" y="3" text-anchor="middle" class="badge">2. WORKFLOW</text>
+    <text x="142" y="4" class="code">.github/workflows/ci-cd.yml</text>
+    <text x="816" y="22" text-anchor="end" class="label-xs">YAML로 정의된 자동화 파이프라인</text>
+
+    <!-- 3. Runner 1 -->
+    <g transform="translate(22, 42)">
+      <rect width="380" height="282" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+      <rect x="14" y="-11" width="90" height="20" rx="10" fill="#1a7f37"/>
+      <text x="59" y="3" text-anchor="middle" class="badge">3. RUNNER 1</text>
+      <text x="114" y="3" class="code">ubuntu-latest</text>
+
+      <!-- Job 1 -->
+      <rect x="16" y="26" width="348" height="240" rx="8" fill="#dafbe1" fill-opacity="0.45" stroke="#2da44e" stroke-width="1.2"/>
+      <text x="30" y="48" class="label-bold">Job: build-and-test</text>
+      <text x="350" y="48" text-anchor="end" class="label-xs">병렬 실행 가능</text>
+
+      <!-- Steps inside Job 1 -->
+      <rect x="30" y="64" width="320" height="38" rx="6" fill="#ffffff" stroke="#82e596"/>
+      <text x="44" y="81" class="label-sm" font-weight="700">Step 1 · 체크아웃</text>
+      <text x="336" y="81" text-anchor="end" class="code">uses: actions/checkout@v4</text>
+      <text x="44" y="95" class="label-xs">저장소 소스 코드를 러너 작업 디렉터리로 복제</text>
+
+      <line x1="190" y1="102" x2="190" y2="114" stroke="#656d76" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <rect x="30" y="114" width="320" height="38" rx="6" fill="#ffffff" stroke="#82e596"/>
+      <text x="44" y="131" class="label-sm" font-weight="700">Step 2 · 런타임 &amp; 의존성</text>
+      <text x="336" y="131" text-anchor="end" class="code">uses: actions/setup-node@v4</text>
+      <text x="44" y="145" class="label-xs">캐시 복원 및 npm ci 실행</text>
+
+      <line x1="190" y1="152" x2="190" y2="164" stroke="#656d76" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <rect x="30" y="164" width="320" height="38" rx="6" fill="#ffffff" stroke="#82e596"/>
+      <text x="44" y="181" class="label-sm" font-weight="700">Step 3 · 린트 &amp; 테스트</text>
+      <text x="336" y="181" text-anchor="end" class="code">run: npm test</text>
+      <text x="44" y="195" class="label-xs">단위/통합 테스트 실행 및 결과 검증</text>
+
+      <line x1="190" y1="202" x2="190" y2="214" stroke="#656d76" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <rect x="30" y="214" width="320" height="38" rx="6" fill="#ffffff" stroke="#82e596"/>
+      <text x="44" y="231" class="label-sm" font-weight="700">Step 4 · 빌드 &amp; 업로드</text>
+      <text x="336" y="231" text-anchor="end" class="code">upload-artifact@v4</text>
+      <text x="44" y="245" class="label-xs">빌드 산출물을 아티팩트로 저장</text>
+    </g>
+
+    <!-- Arrow Job 1 -> Job 2 (needs) -->
+    <line x1="402" y1="183" x2="432" y2="183" stroke="#0969da" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="417" y="172" text-anchor="middle" class="code" font-size="10">needs</text>
+
+    <!-- 3. Runner 2 -->
+    <g transform="translate(434, 42)">
+      <rect width="380" height="282" rx="10" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+      <rect x="14" y="-11" width="90" height="20" rx="10" fill="#1a7f37"/>
+      <text x="59" y="3" text-anchor="middle" class="badge">3. RUNNER 2</text>
+      <text x="114" y="3" class="code">ubuntu-latest / self-hosted</text>
+
+      <!-- Job 2 -->
+      <rect x="16" y="26" width="348" height="240" rx="8" fill="#fff8c5" fill-opacity="0.5" stroke="#d4a72c" stroke-width="1.2"/>
+      <text x="30" y="48" class="label-bold">Job: deploy-production</text>
+      <text x="350" y="48" text-anchor="end" class="label-xs">environment: prod</text>
+
+      <!-- Steps inside Job 2 -->
+      <rect x="30" y="64" width="320" height="44" rx="6" fill="#ffffff" stroke="#e3b341"/>
+      <text x="44" y="83" class="label-sm" font-weight="700">Step 1 · 아티팩트 다운로드</text>
+      <text x="336" y="83" text-anchor="end" class="code">download-artifact@v4</text>
+      <text x="44" y="99" class="label-xs">이전 Job에서 생성한 빌드 산출물 수신</text>
+
+      <line x1="190" y1="108" x2="190" y2="122" stroke="#656d76" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <rect x="30" y="122" width="320" height="44" rx="6" fill="#ffffff" stroke="#e3b341"/>
+      <text x="44" y="141" class="label-sm" font-weight="700">Step 2 · 클라우드 인증 (OIDC / Secret)</text>
+      <text x="336" y="141" text-anchor="end" class="code">secrets.DEPLOY_KEY</text>
+      <text x="44" y="157" class="label-xs">암호화된 시크릿·토큰을 안전하게 주입</text>
+
+      <line x1="190" y1="166" x2="190" y2="180" stroke="#656d76" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <rect x="30" y="180" width="320" height="44" rx="6" fill="#ffffff" stroke="#e3b341"/>
+      <text x="44" y="199" class="label-sm" font-weight="700">Step 3 · 컨테이너/서버 배포</text>
+      <text x="336" y="199" text-anchor="end" class="code">run: ./deploy.sh</text>
+      <text x="44" y="215" class="label-xs">운영 환경 배포 및 헬스 체크 수행</text>
+
+      <text x="190" y="250" text-anchor="middle" class="label-xs">실행 완료 시 상태(Check Run)와 로그를 GitHub UI에 보고</text>
+    </g>
+  </g>
+
+  <!-- Supporting Resources Layer -->
+  <text x="560" y="472" text-anchor="middle" class="label-bold">워크플로 실행을 지원하는 핵심 리소스 (Shared Platform Resources)</text>
+
+  <!-- Vertical connectors -->
+  <line x1="340" y1="438" x2="340" y2="486" stroke="#656d76" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <line x1="560" y1="438" x2="560" y2="486" stroke="#656d76" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <line x1="780" y1="438" x2="780" y2="486" stroke="#656d76" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+
+  <!-- 5 Resource Cards -->
+  <g transform="translate(36, 490)" filter="url(#shadow)">
+    <rect width="194" height="94" rx="8" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+    <text x="97" y="26" text-anchor="middle" class="label-bold">Actions</text>
+    <text x="97" y="46" text-anchor="middle" class="label-sm">재사용 가능한 실행 단위</text>
+    <text x="97" y="64" text-anchor="middle" class="label-xs">Marketplace / 커스텀 액션</text>
+    <text x="97" y="80" text-anchor="middle" class="code">uses: owner/repo@v4</text>
+  </g>
+
+  <g transform="translate(249, 490)" filter="url(#shadow)">
+    <rect width="194" height="94" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+    <text x="97" y="26" text-anchor="middle" class="label-bold">Services</text>
+    <text x="97" y="46" text-anchor="middle" class="label-sm">테스트용 사이드카 컨테이너</text>
+    <text x="97" y="64" text-anchor="middle" class="label-xs">PostgreSQL · Redis · MySQL</text>
+    <text x="97" y="80" text-anchor="middle" class="code">services: postgres</text>
+  </g>
+
+  <g transform="translate(462, 490)" filter="url(#shadow)">
+    <rect width="194" height="94" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.2"/>
+    <text x="97" y="26" text-anchor="middle" class="label-bold">Secrets &amp; Vars</text>
+    <text x="97" y="46" text-anchor="middle" class="label-sm">암호화 자격 증명 · 환경 변수</text>
+    <text x="97" y="64" text-anchor="middle" class="label-xs">로그 자동 마스킹 · OIDC</text>
+    <text x="97" y="80" text-anchor="middle" class="code">${{ secrets.TOKEN }}</text>
+  </g>
+
+  <g transform="translate(675, 490)" filter="url(#shadow)">
+    <rect width="194" height="94" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.2"/>
+    <text x="97" y="26" text-anchor="middle" class="label-bold">Cache</text>
+    <text x="97" y="46" text-anchor="middle" class="label-sm">의존성 · 빌드 캐시 재사용</text>
+    <text x="97" y="64" text-anchor="middle" class="label-xs">실행 시간 및 네트워크 절감</text>
+    <text x="97" y="80" text-anchor="middle" class="code">actions/cache@v4</text>
+  </g>
+
+  <g transform="translate(888, 490)" filter="url(#shadow)">
+    <rect width="196" height="94" rx="8" fill="#fff8c5" stroke="#bf8700" stroke-width="1.2"/>
+    <text x="98" y="26" text-anchor="middle" class="label-bold">Artifacts</text>
+    <text x="98" y="46" text-anchor="middle" class="label-sm">Job 간 산출물 전달 및 보관</text>
+    <text x="98" y="64" text-anchor="middle" class="label-xs">빌드 결과 · 리포트 · 로그</text>
+    <text x="98" y="80" text-anchor="middle" class="code">upload-artifact@v4</text>
+  </g>
+</svg>
