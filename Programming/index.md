@@ -76,6 +76,10 @@
 - **[Wails로 배우는 Go + TypeScript 데스크톱 앱 개발](Wails/Wails기초/00-목차.md)** — Go 백엔드와 TypeScript/웹 프론트엔드, OS 기본 웹뷰를 결합한 Wails v2로 자동 타입 바인딩(`wailsjs`), 런타임 창 제어, `EventsOn`/`EventsEmit` 이벤트 버스, 파일 대화상자, `AssetServer`, 보안·빌드·패키징, 실전 REST API 테스터까지 다룹니다.
 - **[Electron으로 배우는 TypeScript 크로스플랫폼 데스크톱 앱 개발](Electron/Electron기초/00-목차.md)** — Chromium + Node.js 기반 Electron(v30+)을 멀티 프로세스 아키텍처, `contextIsolation`/`contextBridge` 보안 원칙, 타입 안전한 IPC, 메뉴·트레이·대화상자, `UtilityProcess`, `electron-updater`, `electron-builder` 패키징·코드 서명, 실전 마크다운 노트 앱까지 다룹니다.
 
+## 웹 개발
+
+- **[FastAPI로 배우는 고성능 Python 웹 API 개발](Web/FastAPI기초/00-목차.md)** — FastAPI 0.115+, Python 3.12, Pydantic v2, `uv`, 의존성 주입(`Depends`), `async`/`await`, SQLAlchemy 2.0 비동기 ORM·Alembic, JWT·OAuth2 보안, WebSocket/SSE, Redis 캐싱·레이트 리미팅, `pytest`, 관측 가능성·Docker 배포, 실전 AI 서빙 API 프로젝트까지 다룹니다.
+
 ## 데이터베이스
 
 - **[PostgreSQL로 배우는 실무 데이터베이스](Database/PostgreSQL기초/00-목차.md)** — PostgreSQL 16/17 아키텍처와 데이터 타입, UPSERT/`MERGE`, CTE·윈도우 함수, JSONB·인덱스(B-Tree/GIN/GiST/BRIN), `EXPLAIN (ANALYZE, BUFFERS)`, MVCC·락·`VACUUM`, 파티셔닝, PL/pgSQL·RLS, 백업·복제·성능 튜닝(PgBouncer)까지 다룹니다.

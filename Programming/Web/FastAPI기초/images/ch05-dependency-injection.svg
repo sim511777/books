@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-10%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="420" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="490" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">FastAPI Depends() 의존성 그래프 (DAG) 해소 흐름</text>
+  <text x="490" y="58" text-anchor="middle" font-size="13" fill="#64748B">동일 요청 내에서 use_cache=True(기본값)로 중복 호출을 방지하고, yield 종료 로직은 역순으로 실행됩니다</text>
+
+  <!-- Layer Labels -->
+  <rect x="28" y="82" width="160" height="256" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="108" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">의존성 계층</text>
+  <text x="108" y="150" text-anchor="middle" font-size="11.5" fill="#64748B">1단계: 설정·리소스</text>
+  <text x="108" y="232" text-anchor="middle" font-size="11.5" fill="#64748B">2단계: 인증·세션 조합</text>
+  <text x="108" y="308" text-anchor="middle" font-size="11.5" fill="#64748B">3단계: 엔드포인트 실행</text>
+
+  <!-- Node 1: get_settings -->
+  <g filter="url(#card-shadow)">
+    <rect x="240" y="108" width="215" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="347.5" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">get_settings()</text>
+    <text x="347.5" y="154" text-anchor="middle" font-size="11.5" fill="#2563EB">@lru_cache (전역 싱글턴)</text>
+    <text x="347.5" y="170" text-anchor="middle" font-size="10.5" fill="#475569">SECRET_KEY · DB_URL 반환</text>
+  </g>
+
+  <!-- Node 2: get_db -->
+  <g filter="url(#card-shadow)">
+    <rect x="555" y="108" width="225" height="72" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+    <text x="667.5" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#115E59">get_db()</text>
+    <text x="667.5" y="154" text-anchor="middle" font-size="11.5" fill="#0F766E">yield session → finally close()</text>
+    <text x="667.5" y="170" text-anchor="middle" font-size="10.5" fill="#475569">요청 단위 캐시 (1회 생성)</text>
+  </g>
+
+  <!-- Edge: get_settings -> get_db -->
+  <line x1="455" y1="144" x2="551" y2="144" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="468" y="124" width="72" height="18" rx="4" fill="#FFFFFF"/>
+  <text x="504" y="137" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">Depends</text>
+
+  <!-- Node 3: get_current_user -->
+  <g filter="url(#card-shadow)">
+    <rect x="370" y="206" width="260" height="66" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+    <text x="500" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">get_current_user()</text>
+    <text x="500" y="250" text-anchor="middle" font-size="11.5" fill="#B45309">JWT 검증 + DB 사용자 조회</text>
+    <text x="500" y="265" text-anchor="middle" font-size="10.5" fill="#78350F">실패 시 HTTP 401 예외 발생</text>
+  </g>
+
+  <!-- Edge: get_settings -> get_current_user -->
+  <path d="M 347.5 180 L 347.5 239 L 366 239" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- Edge: get_db -> get_current_user -->
+  <path d="M 620 180 L 620 202" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- Node 4: Route Handler -->
+  <g filter="url(#card-shadow)">
+    <rect x="330" y="298" width="340" height="66" rx="10" fill="#0F766E" stroke="#0F766E" stroke-width="1.8"/>
+    <text x="500" y="324" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">GET /orders/me (Route Handler)</text>
+    <text x="500" y="344" text-anchor="middle" font-size="11.5" fill="#CCFBF1">def read_my_orders(db=Depends(get_db), user=Depends(get_current_user))</text>
+  </g>
+
+  <!-- Edge: get_current_user -> Route Handler -->
+  <line x1="500" y1="272" x2="500" y2="294" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Edge: get_db -> Route Handler (cached reuse) -->
+  <path d="M 730 180 L 730 331 L 674 331" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-slate)"/>
+  <rect x="742" y="232" width="198" height="44" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="841" y="251" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">캐시 재사용 (Cache Hit)</text>
+  <text x="841" y="267" text-anchor="middle" font-size="10.5" fill="#64748B">동일 DB 세션을 그대로 주입</text>
+
+  <!-- Bottom note: teardown order -->
+  <rect x="240" y="382" width="540" height="24" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="510" y="398" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">응답 전송 완료 후 정리 순서: Route Handler 완료 → get_current_user 정리 → get_db() session.close()</text>
+</svg>
