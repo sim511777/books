@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+  <defs>
+    <marker id="hw-arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="hw-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc0000"/>
+    </marker>
+    <marker id="hw-arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+    </marker>
+    <marker id="hw-arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <filter id="hw-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="510" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="490" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Hotwire (HTML Over The Wire) 동작 흐름</text>
+  <text x="490" y="64" text-anchor="middle" font-size="13" fill="#64748b">무거운 SPA 리로드·JSON API 없이 서버에서 HTML 조각을 전송해 SPA급 사용자 경험을 구현하는 Rails 8 방식</text>
+
+  <!-- Browser Side Frame -->
+  <rect x="28" y="92" width="445" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="118" font-size="13" font-weight="700" fill="#334155">브라우저 (클라이언트 측 — 최소 JavaScript)</text>
+
+  <!-- Server Side Frame -->
+  <rect x="520" y="92" width="432" height="350" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="540" y="118" font-size="13" font-weight="700" fill="#991b1b">Rails 8 서버 (HTML &amp; 실시간 스트림 생성)</text>
+
+  <!-- Step 1: User Action -->
+  <g filter="url(#hw-shadow)">
+    <rect x="52" y="140" width="140" height="78" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <text x="122" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">① 사용자 액션</text>
+    <text x="122" y="189" text-anchor="middle" font-size="11.5" fill="#475569">링크 클릭 · 폼 제출</text>
+    <text x="122" y="206" text-anchor="middle" font-size="11" fill="#64748b">입력 이벤트 · 버튼 클릭</text>
+  </g>
+
+  <!-- Step 2: Hotwire Client Layers -->
+  <g filter="url(#hw-shadow)">
+    <rect x="232" y="135" width="218" height="190" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="232" y="135" width="218" height="30" rx="10" fill="#6d28d9"/>
+    <rect x="232" y="151" width="218" height="14" fill="#6d28d9"/>
+    <text x="341" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">② Hotwire 클라이언트 계층</text>
+
+    <rect x="248" y="177" width="186" height="30" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="341" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Turbo Drive — &lt;body&gt; 부분 교체</text>
+
+    <rect x="248" y="213" width="186" height="30" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="341" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Turbo Frames — 지정 영역만 갱신</text>
+
+    <rect x="248" y="249" width="186" height="30" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="341" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Turbo Streams — 실시간 DOM 조작</text>
+
+    <rect x="248" y="285" width="186" height="30" rx="6" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1"/>
+    <text x="341" y="304" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e7490">Stimulus — 가벼운 JS 컨트롤러</text>
+  </g>
+
+  <!-- Step 5: DOM Update -->
+  <g filter="url(#hw-shadow)">
+    <rect x="52" y="346" width="398" height="74" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+    <text x="251" y="374" text-anchor="middle" font-size="14.5" font-weight="700" fill="#065f46">⑤ 전체 페이지 리로드 없는 즉시 DOM 업데이트</text>
+    <text x="251" y="395" text-anchor="middle" font-size="11.5" fill="#047857">스크롤·포커스 상태 유지 · append / prepend / replace / update / remove</text>
+    <text x="251" y="411" text-anchor="middle" font-size="11" fill="#475569">브라우저 JS 번들 최소화 → 빠른 초기 로딩과 단순한 상태 관리</text>
+  </g>
+
+  <!-- Step 3: Rails Controller -->
+  <g filter="url(#hw-shadow)">
+    <rect x="548" y="140" width="185" height="106" rx="10" fill="#ffffff" stroke="#cc0000" stroke-width="2"/>
+    <text x="640.5" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">③ Rails 컨트롤러</text>
+    <text x="640.5" y="190" text-anchor="middle" font-size="11.5" fill="#334155">Active Record 처리</text>
+    <text x="640.5" y="209" text-anchor="middle" font-size="11" fill="#475569">respond_to do |format|</text>
+    <text x="640.5" y="226" text-anchor="middle" font-size="11" fill="#64748b">html / turbo_stream 응답</text>
+  </g>
+
+  <!-- Action Cable / Solid Cable -->
+  <g filter="url(#hw-shadow)">
+    <rect x="760" y="140" width="168" height="106" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="844" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Action Cable</text>
+    <text x="844" y="188" text-anchor="middle" font-size="12" fill="#1d4ed8">+ Solid Cable</text>
+    <text x="844" y="209" text-anchor="middle" font-size="11" fill="#475569">WebSocket 브로드캐스트</text>
+    <text x="844" y="226" text-anchor="middle" font-size="11" fill="#64748b">broadcast_append_to 등</text>
+  </g>
+
+  <!-- Step 4: Partial HTML / Turbo Stream -->
+  <g filter="url(#hw-shadow)">
+    <rect x="548" y="302" width="380" height="118" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="738" y="330" text-anchor="middle" font-size="14.5" font-weight="700" fill="#92400e">④ 서버 렌더링 HTML 조각 / Stream 메시지</text>
+    <line x1="572" y1="341" x2="904" y2="341" stroke="#fde68a" stroke-width="1"/>
+    <text x="738" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">&lt;turbo-frame id=&quot;issue_42&quot;&gt; ... &lt;/turbo-frame&gt;</text>
+    <text x="738" y="384" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">&lt;turbo-stream action=&quot;append&quot; target=&quot;comments&quot;&gt; ... &lt;/turbo-stream&gt;</text>
+    <text x="738" y="405" text-anchor="middle" font-size="11" fill="#64748b">뷰 템플릿(ERB) 단일 소스 유지 — 프론트엔드 중복 로직 제거</text>
+  </g>
+
+  <!-- Arrows -->
+  <!-- User Action -> Hotwire Client -->
+  <path d="M 192 179 L 228 179" fill="none" stroke="#6d28d9" stroke-width="2.2" marker-end="url(#hw-arrow-purple)"/>
+
+  <!-- Stimulus local interaction note -->
+  <path d="M 122 218 L 122 300 L 228 300" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#hw-arrow-teal)"/>
+  <text x="128" y="290" font-size="10.5" fill="#0f766e">즉각 UI 인터랙션</text>
+
+  <!-- Hotwire Client -> Rails Controller (HTTP fetch) -->
+  <path d="M 450 193 L 544 193" fill="none" stroke="#cc0000" stroke-width="2.2" marker-end="url(#hw-arrow-red)"/>
+  <rect x="462" y="167" width="70" height="20" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+  <text x="497" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991b1b">fetch 요청</text>
+
+  <!-- Rails Controller -> Action Cable -->
+  <path d="M 733 193 L 756 193" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#hw-arrow-dark)"/>
+
+  <!-- Controller & Cable -> HTML/Stream Response -->
+  <path d="M 640 246 L 640 298" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#hw-arrow-dark)"/>
+  <path d="M 844 246 L 844 298" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#hw-arrow-dark)"/>
+  <text x="652" y="278" font-size="10.5" font-weight="600" fill="#92400e">ERB 렌더링</text>
+  <text x="856" y="278" font-size="10.5" font-weight="600" fill="#1e3a8a">실시간 푸시</text>
+
+  <!-- Response -> DOM Update -->
+  <path d="M 548 383 L 454 383" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#hw-arrow-teal)"/>
+  <rect x="459" y="357" width="84" height="20" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="501" y="371" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">HTML / Stream</text>
+
+  <!-- Footer Note -->
+  <rect x="28" y="460" width="924" height="32" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="490" y="480" text-anchor="middle" font-size="12" fill="#334155">핵심 비교: JSON SPA가 데이터와 UI 로직을 서버·클라이언트에 이중화한다면, Hotwire는 HTML 단일 소스로 생산성과 반응 속도를 동시에 확보합니다.</text>
+</svg>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="540" fill="#ffffff"/>
+
+  <!-- Outer Rails App Frame -->
+  <rect x="215" y="92" width="735" height="398" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="235" y="118" font-size="13" font-weight="700" fill="#475569">Ruby on Rails 8 애플리케이션 (Rack / Puma / Thruster)</text>
+
+  <!-- Title -->
+  <text x="490" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Ruby on Rails 8 MVC 요청·응답 아키텍처</text>
+  <text x="490" y="64" text-anchor="middle" font-size="13" fill="#64748b">CoC(설정보다 관례) 원칙에 따라 브라우저 요청이 DB와 뷰를 거쳐 응답으로 반환되는 전체 흐름</text>
+
+  <!-- Browser -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="210" width="145" height="120" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <rect x="30" y="210" width="145" height="30" rx="10" fill="#1e293b"/>
+    <rect x="30" y="226" width="145" height="14" fill="#1e293b"/>
+    <circle cx="46" cy="225" r="4" fill="#ef4444"/>
+    <circle cx="60" cy="225" r="4" fill="#f59e0b"/>
+    <circle cx="74" cy="225" r="4" fill="#22c55e"/>
+    <text x="102.5" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">브라우저</text>
+    <text x="102.5" y="295" text-anchor="middle" font-size="12" fill="#475569">(클라이언트)</text>
+    <text x="102.5" y="314" text-anchor="middle" font-size="11" fill="#64748b">HTML / Turbo / CSS</text>
+  </g>
+
+  <!-- Router -->
+  <g filter="url(#shadow)">
+    <rect x="245" y="160" width="165" height="96" rx="10" fill="#fef2f2" stroke="#cc0000" stroke-width="2"/>
+    <text x="327.5" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">라우터 (Router)</text>
+    <text x="327.5" y="212" text-anchor="middle" font-size="12" fill="#7f1d1d">config/routes.rb</text>
+    <text x="327.5" y="233" text-anchor="middle" font-size="11" fill="#475569">HTTP 메서드 + URL 경로</text>
+    <text x="327.5" y="247" text-anchor="middle" font-size="11" fill="#475569">→ 컨트롤러#액션 매핑</text>
+  </g>
+
+  <!-- Controller -->
+  <g filter="url(#shadow)">
+    <rect x="465" y="150" width="210" height="122" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="570" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">컨트롤러 (Controller)</text>
+    <text x="570" y="200" text-anchor="middle" font-size="12" fill="#1d4ed8">Action Controller</text>
+    <line x1="485" y1="210" x2="655" y2="210" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="570" y="229" text-anchor="middle" font-size="11.5" fill="#334155">app/controllers/*_controller.rb</text>
+    <text x="570" y="247" text-anchor="middle" font-size="11" fill="#475569">파라미터 검증 · 인증/인가 · 흐름 제어</text>
+    <text x="570" y="263" text-anchor="middle" font-size="11" fill="#475569">before_action · Strong Parameters</text>
+  </g>
+
+  <!-- Model -->
+  <g filter="url(#shadow)">
+    <rect x="465" y="338" width="210" height="122" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+    <text x="570" y="367" text-anchor="middle" font-size="16" font-weight="700" fill="#064e3b">모델 (Model)</text>
+    <text x="570" y="388" text-anchor="middle" font-size="12" fill="#047857">Active Record</text>
+    <line x1="485" y1="398" x2="655" y2="398" stroke="#a7f3d0" stroke-width="1"/>
+    <text x="570" y="417" text-anchor="middle" font-size="11.5" fill="#334155">app/models/*.rb</text>
+    <text x="570" y="435" text-anchor="middle" font-size="11" fill="#475569">비즈니스 로직 · 유효성 검증 · 콜백</text>
+    <text x="570" y="451" text-anchor="middle" font-size="11" fill="#475569">연관관계 · 스코프 · ORM 매핑</text>
+  </g>
+
+  <!-- Database -->
+  <g filter="url(#shadow)">
+    <path d="M 755 362 C 755 344, 915 344, 915 362 L 915 440 C 915 458, 755 458, 755 440 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <ellipse cx="835" cy="362" rx="80" ry="15" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="835" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">데이터베이스</text>
+    <text x="835" y="420" text-anchor="middle" font-size="11.5" fill="#475569">SQLite / PostgreSQL</text>
+    <text x="835" y="437" text-anchor="middle" font-size="11" fill="#64748b">MySQL (Solid 삼총사 포함)</text>
+  </g>
+
+  <!-- View -->
+  <g filter="url(#shadow)">
+    <rect x="740" y="150" width="185" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="832.5" y="179" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">뷰 (View)</text>
+    <text x="832.5" y="200" text-anchor="middle" font-size="12" fill="#b45309">Action View / Hotwire</text>
+    <line x1="760" y1="210" x2="905" y2="210" stroke="#fde68a" stroke-width="1"/>
+    <text x="832.5" y="229" text-anchor="middle" font-size="11.5" fill="#334155">app/views/**/*.html.erb</text>
+    <text x="832.5" y="247" text-anchor="middle" font-size="11" fill="#475569">ERB · 파셜 · 레이아웃 · 헬퍼</text>
+    <text x="832.5" y="263" text-anchor="middle" font-size="11" fill="#475569">Turbo Streams · JSON (API)</text>
+  </g>
+
+  <!-- Solid Stack Mini Badges inside Rails Frame -->
+  <rect x="245" y="392" width="165" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="327.5" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Rails 8 기본 어댑터</text>
+  <text x="327.5" y="431" text-anchor="middle" font-size="11" fill="#475569">Solid Queue · Solid Cache</text>
+  <text x="327.5" y="447" text-anchor="middle" font-size="11" fill="#475569">Solid Cable (Redis 불필요)</text>
+
+  <!-- Arrows -->
+  <!-- 1. Browser -> Router -->
+  <path d="M 175 245 L 210 245 L 210 208 L 241 208" fill="none" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <rect x="148" y="177" width="84" height="22" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+  <text x="190" y="192" text-anchor="middle" font-size="11" font-weight="600" fill="#991b1b">① HTTP 요청</text>
+
+  <!-- 2. Router -> Controller -->
+  <path d="M 410 208 L 461 208" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="436" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">② 디스패치</text>
+
+  <!-- 3. Controller <-> Model -->
+  <path d="M 552 272 L 552 334" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <path d="M 588 338 L 588 276" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="542" y="309" text-anchor="end" font-size="11" font-weight="600" fill="#065f46">③ 조회/저장</text>
+  <text x="598" y="309" text-anchor="start" font-size="11" font-weight="600" fill="#065f46">④ 모델 객체</text>
+
+  <!-- 4. Model <-> Database -->
+  <path d="M 675 388 L 751 388" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <path d="M 755 415 L 679 415" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="715" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">SQL 실행</text>
+  <text x="715" y="431" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">결과 레코드</text>
+
+  <!-- 5. Controller -> View -->
+  <path d="M 675 208 L 736 208" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="706" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">⑤ 렌더링</text>
+
+  <!-- 6. View -> Browser (HTTP Response) -->
+  <path d="M 832 272 L 832 308 L 102 308 L 102 334" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)" opacity="0"/>
+  <path d="M 832 150 L 832 132 L 102 132 L 102 206" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <rect x="380" y="120" width="210" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="485" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">⑥ HTTP 응답 (HTML / JSON / Turbo Stream)</text>
+
+  <!-- Legend Footer -->
+  <rect x="30" y="502" width="920" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="52" cy="516" r="5" fill="#cc0000"/>
+  <text x="64" y="520" font-size="11.5" fill="#334155">라우팅 (routes.rb)</text>
+  <circle cx="195" cy="516" r="5" fill="#1d4ed8"/>
+  <text x="207" y="520" font-size="11.5" fill="#334155">컨트롤러 (Action Controller)</text>
+  <circle cx="385" cy="516" r="5" fill="#047857"/>
+  <text x="397" y="520" font-size="11.5" fill="#334155">모델 (Active Record)</text>
+  <circle cx="538" cy="516" r="5" fill="#d97706"/>
+  <text x="550" y="520" font-size="11.5" fill="#334155">뷰 (ERB / Hotwire)</text>
+  <circle cx="688" cy="516" r="5" fill="#334155"/>
+  <text x="700" y="520" font-size="11.5" fill="#334155">DB / HTTP 응답 전송</text>
+</svg>
