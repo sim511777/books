@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="C++ 스레드 풀 아키텍처 다이어그램">
+  <defs>
+    <style>
+      .title { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 13px; fill: #475569; }
+      .box-title { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .label { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 11.5px; fill: #334155; }
+      .mono { font-family: 'Consolas', 'D2Coding', 'Courier New', monospace; font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Crisp White Background -->
+  <rect x="0" y="0" width="960" height="440" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="36" text-anchor="middle" class="title">C++20 스레드 풀 아키텍처 (std::jthread 기반)</text>
+  <text x="480" y="58" text-anchor="middle" class="subtitle">생산자 스레드 → 동기화 작업 큐 → 워커 스레드 풀 → std::future 결과 반환 흐름</text>
+
+  <!-- Stage 1: Producer Threads -->
+  <rect x="28" y="96" width="174" height="236" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="115" y="122" text-anchor="middle" class="box-title">생산자 스레드</text>
+  <text x="115" y="139" text-anchor="middle" class="small">(Producer Threads)</text>
+
+  <rect x="46" y="156" width="138" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="115" y="182" text-anchor="middle" class="label">Producer 1</text>
+
+  <rect x="46" y="212" width="138" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="115" y="238" text-anchor="middle" class="label">Producer 2</text>
+
+  <rect x="46" y="268" width="138" height="42" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="115" y="294" text-anchor="middle" class="label">Producer N</text>
+
+  <!-- Stage 2: Task Queue -->
+  <rect x="256" y="96" width="218" height="236" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="365" y="122" text-anchor="middle" class="box-title">작업 큐 (Task Queue)</text>
+  <text x="365" y="140" text-anchor="middle" class="mono">std::queue&lt;Task&gt;</text>
+
+  <!-- Queue slots -->
+  <rect x="278" y="158" width="174" height="32" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="365" y="179" text-anchor="middle" class="mono">Task #1 (packaged_task)</text>
+
+  <rect x="278" y="198" width="174" height="32" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="365" y="219" text-anchor="middle" class="mono">Task #2 (packaged_task)</text>
+
+  <rect x="278" y="238" width="174" height="32" rx="5" fill="#ffffff" stroke="#fbbf24" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="365" y="259" text-anchor="middle" class="small">대기 중인 작업 ...</text>
+
+  <!-- Sync primitives pill -->
+  <rect x="274" y="282" width="182" height="36" rx="6" fill="#fef9c3" stroke="#d97706" stroke-width="1.2"/>
+  <text x="365" y="298" text-anchor="middle" class="small" font-weight="700">std::mutex</text>
+  <text x="365" y="312" text-anchor="middle" class="small">+ std::condition_variable</text>
+
+  <!-- Stage 3: Worker Threads -->
+  <rect x="528" y="96" width="204" height="236" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="630" y="122" text-anchor="middle" class="box-title">워커 스레드 풀</text>
+  <text x="630" y="140" text-anchor="middle" class="mono">std::jthread (자동 join)</text>
+
+  <rect x="548" y="156" width="164" height="34" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="630" y="178" text-anchor="middle" class="mono">Worker 0 (stop_token)</text>
+
+  <rect x="548" y="198" width="164" height="34" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="630" y="220" text-anchor="middle" class="mono">Worker 1 (stop_token)</text>
+
+  <rect x="548" y="240" width="164" height="34" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="630" y="262" text-anchor="middle" class="mono">Worker 2 (stop_token)</text>
+
+  <rect x="548" y="282" width="164" height="34" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="630" y="304" text-anchor="middle" class="mono">Worker 3 (stop_token)</text>
+
+  <!-- Stage 4: Future Results -->
+  <rect x="786" y="96" width="146" height="236" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="859" y="122" text-anchor="middle" class="box-title">결과 수신</text>
+  <text x="859" y="140" text-anchor="middle" class="mono">std::future&lt;R&gt;</text>
+
+  <rect x="804" y="166" width="110" height="44" rx="7" fill="#ffffff" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="859" y="185" text-anchor="middle" class="mono">future #1</text>
+  <text x="859" y="201" text-anchor="middle" class="small">f.get()</text>
+
+  <rect x="804" y="224" width="110" height="44" rx="7" fill="#ffffff" stroke="#818cf8" stroke-width="1.3"/>
+  <text x="859" y="243" text-anchor="middle" class="mono">future #2</text>
+  <text x="859" y="259" text-anchor="middle" class="small">예외 전파 가능</text>
+
+  <text x="859" y="302" text-anchor="middle" class="small" fill="#4338ca" font-weight="600">비동기 값/예외</text>
+
+  <!-- Connecting Arrows -->
+  <!-- Producers -> Queue -->
+  <line x1="202" y1="214" x2="253" y2="214" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="228" y="200" text-anchor="middle" class="mono">submit()</text>
+  <text x="228" y="232" text-anchor="middle" class="small">notify_one</text>
+
+  <!-- Queue -> Workers -->
+  <line x1="474" y1="214" x2="525" y2="214" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="500" y="200" text-anchor="middle" class="mono">pop()</text>
+  <text x="500" y="232" text-anchor="middle" class="small">wait()</text>
+
+  <!-- Workers -> Futures -->
+  <line x1="732" y1="214" x2="783" y2="214" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <text x="758" y="200" text-anchor="middle" class="small" font-weight="600" fill="#4338ca">실행 완료</text>
+  <text x="758" y="232" text-anchor="middle" class="small" fill="#4338ca">set_value</text>
+
+  <!-- Return Future Handle to Producer (bottom curve) -->
+  <path d="M 859 332 L 859 374 Q 859 386 847 386 L 127 386 Q 115 386 115 374 L 115 335" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-indigo)"/>
+  <rect x="330" y="370" width="300" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="480" y="388" text-anchor="middle" class="small" fill="#3730a3" font-weight="600">submit() 호출 시 즉시 std::future&lt;R&gt; 핸들 반환</text>
+
+  <!-- Footer Note -->
+  <text x="480" y="422" text-anchor="middle" class="small" fill="#475569">※ 소멸자에서 stop_source.request_stop() 및 notify_all() 호출 후 모든 std::jthread가 안전하게 종료됩니다.</text>
+</svg>

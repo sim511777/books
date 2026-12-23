@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-label="C++ 메모리 모델과 Acquire-Release 동기화 구조도">
+  <defs>
+    <style>
+      .title { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 13px; fill: #475569; }
+      .box-title { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .label { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 600; fill: #1e293b; }
+      .small { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 11.5px; fill: #334155; }
+      .mono { font-family: 'Consolas', 'D2Coding', 'Courier New', monospace; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .badge { font-family: 'Consolas', 'D2Coding', 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Crisp White Background -->
+  <rect x="0" y="0" width="920" height="520" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="460" y="36" text-anchor="middle" class="title">C++ 메모리 모델: 하드웨어 계층과 Acquire-Release 동기화</text>
+  <text x="460" y="58" text-anchor="middle" class="subtitle">레지스터·스토어 버퍼·캐시 계층으로 인한 재배치/가시성 문제를 happens-before 관계로 제어</text>
+
+  <!-- Thread 1 Container -->
+  <rect x="44" y="84" width="336" height="278" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="44" y="84" width="336" height="36" rx="12" fill="#e0f2fe"/>
+  <rect x="44" y="106" width="336" height="14" fill="#e0f2fe"/>
+  <line x1="44" y1="120" x2="380" y2="120" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="212" y="108" text-anchor="middle" class="box-title" fill="#0369a1">스레드 1 (CPU Core 0)</text>
+
+  <!-- T1 Registers -->
+  <rect x="64" y="136" width="142" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="135" y="159" text-anchor="middle" class="label">레지스터 (Registers)</text>
+  <text x="135" y="179" text-anchor="middle" class="mono">r1 = 42</text>
+
+  <!-- T1 Store Buffer -->
+  <rect x="220" y="136" width="142" height="62" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="291" y="159" text-anchor="middle" class="label">스토어 버퍼</text>
+  <text x="291" y="179" text-anchor="middle" class="small">(Store Buffer)</text>
+
+  <!-- T1 L1/L2 Cache -->
+  <rect x="64" y="232" width="298" height="64" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="213" y="255" text-anchor="middle" class="label">L1 / L2 캐시 (Core 0 전용)</text>
+  <text x="213" y="276" text-anchor="middle" class="mono">data = 42   |   ready = true</text>
+
+  <!-- T1 Operation tag -->
+  <rect x="82" y="312" width="260" height="34" rx="6" fill="#0284c7"/>
+  <text x="212" y="333" text-anchor="middle" class="badge">ready.store(true, release)</text>
+
+  <!-- T1 Internal Arrows -->
+  <line x1="206" y1="167" x2="218" y2="167" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <line x1="135" y1="198" x2="135" y2="230" stroke="#475569" stroke-width="1.5" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <line x1="291" y1="198" x2="291" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <!-- Thread 2 Container -->
+  <rect x="540" y="84" width="336" height="278" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="540" y="84" width="336" height="36" rx="12" fill="#dcfce7"/>
+  <rect x="540" y="106" width="336" height="14" fill="#dcfce7"/>
+  <line x1="540" y1="120" x2="876" y2="120" stroke="#86efac" stroke-width="1"/>
+  <text x="708" y="108" text-anchor="middle" class="box-title" fill="#15803d">스레드 2 (CPU Core 1)</text>
+
+  <!-- T2 Store Buffer -->
+  <rect x="560" y="136" width="142" height="62" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="631" y="159" text-anchor="middle" class="label">스토어 버퍼</text>
+  <text x="631" y="179" text-anchor="middle" class="small">(Store Buffer)</text>
+
+  <!-- T2 Registers -->
+  <rect x="716" y="136" width="142" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="787" y="159" text-anchor="middle" class="label">레지스터 (Registers)</text>
+  <text x="787" y="179" text-anchor="middle" class="mono">r2 = data (42)</text>
+
+  <!-- T2 L1/L2 Cache -->
+  <rect x="560" y="232" width="298" height="64" rx="8" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.4"/>
+  <text x="709" y="255" text-anchor="middle" class="label">L1 / L2 캐시 (Core 1 전용)</text>
+  <text x="709" y="276" text-anchor="middle" class="mono">data = 42   |   ready = true</text>
+
+  <!-- T2 Operation tag -->
+  <rect x="578" y="312" width="260" height="34" rx="6" fill="#16a34a"/>
+  <text x="708" y="333" text-anchor="middle" class="badge">ready.load(acquire) == true</text>
+
+  <!-- T2 Internal Arrows -->
+  <line x1="716" y1="167" x2="704" y2="167" stroke="#475569" stroke-width="1.5" marker-start="url(#arrow-dark)"/>
+  <line x1="631" y1="198" x2="631" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <line x1="787" y1="198" x2="787" y2="230" stroke="#475569" stroke-width="1.5" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+
+  <!-- Acquire-Release Happens-Before Arrow -->
+  <line x1="348" y1="329" x2="570" y2="329" stroke="#0284c7" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrow-blue)"/>
+  <rect x="386" y="284" width="148" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="460" y="301" text-anchor="middle" class="small" font-weight="700" fill="#0369a1">happens-before</text>
+  <text x="460" y="316" text-anchor="middle" class="small" fill="#0369a1">Acquire-Release 동기화</text>
+
+  <!-- Cache Coherence Double Arrow -->
+  <line x1="364" y1="264" x2="556" y2="264" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <text x="460" y="256" text-anchor="middle" class="small">캐시 일관성 (MESI 등)</text>
+
+  <!-- Main Memory Container -->
+  <rect x="190" y="406" width="540" height="72" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="460" y="432" text-anchor="middle" class="box-title">공유 메인 메모리 (Main Memory / RAM)</text>
+  <text x="460" y="458" text-anchor="middle" class="mono">int data = 0 → 42;    std::atomic&lt;bool&gt; ready{false → true};</text>
+
+  <!-- Arrows from L1/L2 Cache to Main Memory -->
+  <path d="M 212 362 L 212 384 Q 212 396 226 396 L 310 396 Q 320 396 320 404" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <path d="M 708 362 L 708 384 Q 708 396 694 396 L 610 396 Q 600 396 600 404" fill="none" stroke="#475569" stroke-width="1.8" marker-start="url(#arrow-dark)"/>
+  <text x="260" y="388" text-anchor="middle" class="small">쓰기 반영 (Flush)</text>
+  <text x="660" y="388" text-anchor="middle" class="small">읽기 갱신 (Invalidate/Fetch)</text>
+
+  <!-- Footer Note -->
+  <text x="460" y="502" text-anchor="middle" class="small" fill="#475569">※ 스레드 1의 release 저장 이전 쓰기(data = 42)는 스레드 2의 acquire 읽기 성공 이후에 반드시 관찰됩니다.</text>
+</svg>

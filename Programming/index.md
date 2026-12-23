@@ -110,6 +110,7 @@
 ## 동시성과 병렬 프로그래밍
 
 - **[C#으로 배우는 동시성과 병렬 프로그래밍](Concurrency/동시성과병렬프로그래밍/00-목차.md)** — 스레드와 동기화 프리미티브 같은 저수준 기초부터 Task/async-await, Parallel/PLINQ, 동시성 컬렉션, 비동기 스트림과 Channel까지, C#의 멀티스레딩·비동기·병렬 프로그래밍을 처음부터 끝까지 다룹니다.
+- **[C++ 동시성과 병렬 프로그래밍 실무](Concurrency/Cpp동시성/00-목차.md)** — C++20/23 기준 `std::thread`/`jthread`, `mutex`/`scoped_lock`, 조건 변수·래치·배리어·세마포어, `future`/`promise`/`async`, 메모리 모델과 `std::atomic`/Memory Order, 락프리 자료구조, 스레드 풀과 MPMC 큐, 병렬 알고리즘, C++20 코루틴·제너레이터, False Sharing 최적화, TSan 디버깅과 실전 작업 스케줄러 프로젝트까지 다룹니다.
 
 ## 컴퓨터 비전
 
