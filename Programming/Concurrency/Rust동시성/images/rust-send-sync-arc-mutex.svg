@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Rust 소유권, Send/Sync 트레이트와 Rc/RefCell 대 Arc/Mutex 비교 다이어그램">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .font-sans { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+      .font-mono { font-family: "JetBrains Mono", "Consolas", "D2Coding", monospace; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .section-title { font-size: 14px; font-weight: 700; fill: #1E293B; }
+      .label { font-size: 12.5px; fill: #334155; }
+      .label-sm { font-size: 11px; fill: #475569; }
+      .code { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .code-sm { font-size: 11px; font-weight: 600; fill: #334155; }
+      .badge { font-size: 10.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Crisp white background -->
+  <rect x="0" y="0" width="960" height="560" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="944" height="544" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="480" y="42" text-anchor="middle" class="font-sans title">Rust 동시성 안전성 모델: 소유권 → Send / Sync → Arc&lt;Mutex&lt;T&gt;&gt;</text>
+  <text x="480" y="64" text-anchor="middle" class="font-sans subtitle">컴파일 타임 타입 시스템으로 데이터 레이스(Data Race)를 원천 차단하는 계층 구조</text>
+
+  <!-- Layer 1: Ownership & Borrowing Foundation -->
+  <rect x="44" y="84" width="872" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="108" class="font-sans section-title">1. 소유권 및 대여 규칙 (Ownership &amp; Borrowing)</text>
+
+  <!-- Box 1a -->
+  <rect x="64" y="120" width="256" height="44" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="192" y="139" text-anchor="middle" class="font-sans code">단일 소유권 (Ownership)</text>
+  <text x="192" y="156" text-anchor="middle" class="font-sans label-sm">값은 정확히 하나의 소유자(Owner)만 가짐</text>
+
+  <!-- Box 1b -->
+  <rect x="352" y="120" width="256" height="44" rx="7" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <text x="480" y="139" text-anchor="middle" class="font-mono code">불변 대여 (&amp;T)</text>
+  <text x="480" y="156" text-anchor="middle" class="font-sans label-sm">여러 읽기 참조 동시 허용 (Alias OK, Read-only)</text>
+
+  <!-- Box 1c -->
+  <rect x="640" y="120" width="256" height="44" rx="7" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="768" y="139" text-anchor="middle" class="font-mono code">가변 대여 (&amp;mut T)</text>
+  <text x="768" y="156" text-anchor="middle" class="font-sans label-sm">독점적 쓰기 참조 1개만 허용 (No Aliasing)</text>
+
+  <!-- Arrows from Layer 1 to Layer 2 -->
+  <path d="M 192 176 L 192 204 L 260 204 L 260 214" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 480 176 L 480 198 L 700 198 L 700 214" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Layer 2: Send vs Sync -->
+  <!-- Send Card -->
+  <rect x="44" y="218" width="416" height="122" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <rect x="64" y="232" width="68" height="24" rx="12" fill="#2563EB"/>
+  <text x="98" y="248" text-anchor="middle" class="font-mono badge" fill="#FFFFFF">Send</text>
+  <text x="144" y="249" class="font-sans section-title">스레드 간 소유권 이동 (Transfer)</text>
+
+  <!-- Thread A -> Thread B diagram inside Send -->
+  <rect x="74" y="268" width="110" height="36" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="129" y="291" text-anchor="middle" class="font-sans label">Thread A (val)</text>
+  <line x1="184" y1="286" x2="294" y2="286" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="239" y="279" text-anchor="middle" class="font-mono code-sm" fill="#1D4ED8">move</text>
+  <rect x="298" y="268" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="364" y="291" text-anchor="middle" class="font-sans label">Thread B (소유권 획득)</text>
+  <text x="252" y="326" text-anchor="middle" class="font-sans label-sm">T의 소유권을 다른 스레드로 안전하게 넘길 수 있음</text>
+
+  <!-- Center equivalence badge -->
+  <rect x="466" y="256" width="28" height="46" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="480" y="283" text-anchor="middle" class="font-sans code" font-size="14">⇔</text>
+
+  <!-- Sync Card -->
+  <rect x="500" y="218" width="416" height="122" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <rect x="520" y="232" width="68" height="24" rx="12" fill="#059669"/>
+  <text x="554" y="248" text-anchor="middle" class="font-mono badge" fill="#FFFFFF">Sync</text>
+  <text x="600" y="249" class="font-sans section-title">스레드 간 불변 참조 공유 (Share)</text>
+
+  <!-- Shared &T diagram inside Sync -->
+  <rect x="646" y="266" width="124" height="36" rx="6" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <text x="708" y="289" text-anchor="middle" class="font-mono code-sm">T (공유 데이터)</text>
+  <rect x="520" y="274" width="84" height="26" rx="5" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="562" y="291" text-anchor="middle" class="font-sans label-sm">Thread A</text>
+  <rect x="812" y="274" width="84" height="26" rx="5" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="854" y="291" text-anchor="middle" class="font-sans label-sm">Thread B</text>
+  <line x1="604" y1="286" x2="642" y2="286" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+  <line x1="812" y1="286" x2="774" y2="286" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+  <text x="623" y="276" text-anchor="middle" class="font-mono code-sm">&amp;T</text>
+  <text x="793" y="276" text-anchor="middle" class="font-mono code-sm">&amp;T</text>
+  <text x="708" y="326" text-anchor="middle" class="font-sans label-sm">핵심 등가 관계: T: Sync ⇔ &amp;T: Send</text>
+
+  <!-- Arrows from Layer 2 to Layer 3 -->
+  <line x1="252" y1="340" x2="252" y2="366" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <line x1="708" y1="340" x2="708" y2="366" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Layer 3: Single-threaded vs Multi-threaded Types Comparison -->
+  <!-- Left: Single-threaded (!Send, !Sync) -->
+  <rect x="44" y="370" width="416" height="156" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <rect x="64" y="384" width="128" height="22" rx="11" fill="#DC2626"/>
+  <text x="128" y="399" text-anchor="middle" class="font-sans badge" fill="#FFFFFF">단일 스레드 전용</text>
+  <text x="204" y="400" class="font-mono code-sm" fill="#991B1B">!Send, !Sync (컴파일 에러 차단)</text>
+
+  <rect x="64" y="418" width="116" height="62" rx="6" fill="#FFFFFF" stroke="#FECACA"/>
+  <text x="122" y="438" text-anchor="middle" class="font-mono code">Rc&lt;T&gt;</text>
+  <text x="122" y="455" text-anchor="middle" class="font-sans label-sm">비원자적 참조 카운트</text>
+  <text x="122" y="470" text-anchor="middle" class="font-sans label-sm" fill="#DC2626">!Send / !Sync</text>
+
+  <rect x="194" y="418" width="116" height="62" rx="6" fill="#FFFFFF" stroke="#FECACA"/>
+  <text x="252" y="438" text-anchor="middle" class="font-mono code">RefCell&lt;T&gt;</text>
+  <text x="252" y="455" text-anchor="middle" class="font-sans label-sm">런타임 대여 검사</text>
+  <text x="252" y="470" text-anchor="middle" class="font-sans label-sm" fill="#DC2626">!Sync</text>
+
+  <rect x="324" y="418" width="116" height="62" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.4"/>
+  <text x="382" y="438" text-anchor="middle" class="font-mono code-sm">Rc&lt;RefCell&lt;T&gt;&gt;</text>
+  <text x="382" y="455" text-anchor="middle" class="font-sans label-sm">단일 스레드 내부 가변성</text>
+  <text x="382" y="470" text-anchor="middle" class="font-sans label-sm" fill="#DC2626">스레드 전송 불가</text>
+
+  <text x="252" y="506" text-anchor="middle" class="font-sans label-sm" fill="#7F1D1D">thread::spawn으로 이동 시 컴파일러가 즉시 오류 발생</text>
+
+  <!-- Right: Multi-threaded (Send, Sync) -->
+  <rect x="500" y="370" width="416" height="156" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="520" y="384" width="128" height="22" rx="11" fill="#059669"/>
+  <text x="584" y="399" text-anchor="middle" class="font-sans badge" fill="#FFFFFF">멀티스레드 안전</text>
+  <text x="660" y="400" class="font-mono code-sm" fill="#065F46">Send + Sync (데이터 레이스 없음)</text>
+
+  <rect x="520" y="418" width="116" height="62" rx="6" fill="#FFFFFF" stroke="#BBF7D0"/>
+  <text x="578" y="438" text-anchor="middle" class="font-mono code">Arc&lt;T&gt;</text>
+  <text x="578" y="455" text-anchor="middle" class="font-sans label-sm">원자적 참조 카운트</text>
+  <text x="578" y="470" text-anchor="middle" class="font-sans label-sm" fill="#059669">T: Send+Sync 시</text>
+
+  <rect x="650" y="418" width="116" height="62" rx="6" fill="#FFFFFF" stroke="#BBF7D0"/>
+  <text x="708" y="438" text-anchor="middle" class="font-mono code">Mutex&lt;T&gt;</text>
+  <text x="708" y="455" text-anchor="middle" class="font-sans label-sm">상호 배제(RwLock 대안)</text>
+  <text x="708" y="470" text-anchor="middle" class="font-sans label-sm" fill="#059669">T: Send → Sync</text>
+
+  <rect x="780" y="418" width="116" height="62" rx="6" fill="#FFFFFF" stroke="#34D399" stroke-width="1.4"/>
+  <text x="838" y="438" text-anchor="middle" class="font-mono code-sm">Arc&lt;Mutex&lt;T&gt;&gt;</text>
+  <text x="838" y="455" text-anchor="middle" class="font-sans label-sm">공유 가변 상태 표준</text>
+  <text x="838" y="470" text-anchor="middle" class="font-sans label-sm" fill="#059669">멀티스레드 안전</text>
+
+  <text x="708" y="506" text-anchor="middle" class="font-sans label-sm" fill="#064E3B">참고: MutexGuard&lt;T&gt;는 락을 건 스레드에서만 해제해야 하므로 !Send</text>
+</svg>
