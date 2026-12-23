@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B42BC" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="400" fill="#FFFFFF" />
+  <rect x="12" y="12" width="936" height="376" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="480" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#1E293B">Terraform 핵심 워크플로 (Core Workflow)</text>
+  <text x="480" y="70" text-anchor="middle" font-size="12.5" fill="#64748B">선언적 HCL 코드 작성부터 클라우드 리소스 배포 및 State 동기화까지의 전체 실행 흐름</text>
+
+  <!-- Step 1: Write HCL -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="108" width="186" height="106" rx="10" fill="#FFFFFF" stroke="#7B42BC" stroke-width="2" />
+    <rect x="44" y="108" width="186" height="30" rx="8" fill="#7B42BC" />
+    <rect x="44" y="128" width="186" height="10" fill="#7B42BC" />
+    <text x="137" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">1. HCL 코드 작성</text>
+    <text x="137" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Write (*.tf)</text>
+    <text x="137" y="180" text-anchor="middle" font-size="11.5" fill="#475569">인프라 목표 상태를</text>
+    <text x="137" y="197" text-anchor="middle" font-size="11.5" fill="#475569">선언적 코드로 정의</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="230" y1="161" x2="268" y2="161" stroke="#7B42BC" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+
+  <!-- Step 2: terraform init -->
+  <g filter="url(#card-shadow)">
+    <rect x="272" y="108" width="186" height="106" rx="10" fill="#FFFFFF" stroke="#7B42BC" stroke-width="2" />
+    <rect x="272" y="108" width="186" height="30" rx="8" fill="#7B42BC" />
+    <rect x="272" y="128" width="186" height="10" fill="#7B42BC" />
+    <text x="365" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">2. 초기화</text>
+    <text x="365" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">terraform init</text>
+    <text x="365" y="180" text-anchor="middle" font-size="11.5" fill="#475569">Provider 플러그인·모듈</text>
+    <text x="365" y="197" text-anchor="middle" font-size="11.5" fill="#475569">및 Backend 초기화</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="458" y1="161" x2="496" y2="161" stroke="#7B42BC" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+
+  <!-- Step 3: terraform plan -->
+  <g filter="url(#card-shadow)">
+    <rect x="500" y="108" width="186" height="106" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+    <rect x="500" y="108" width="186" height="30" rx="8" fill="#0284C7" />
+    <rect x="500" y="128" width="186" height="10" fill="#0284C7" />
+    <text x="593" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">3. 실행 계획</text>
+    <text x="593" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">terraform plan</text>
+    <text x="593" y="180" text-anchor="middle" font-size="11.5" fill="#475569">변경 사항 미리보기</text>
+    <text x="593" y="197" text-anchor="middle" font-size="11.5" fill="#475569">(+ 생성 / ~ 수정 / - 삭제)</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="686" y1="161" x2="724" y2="161" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)" />
+
+  <!-- Step 4: terraform apply -->
+  <g filter="url(#card-shadow)">
+    <rect x="728" y="108" width="188" height="106" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+    <rect x="728" y="108" width="188" height="30" rx="8" fill="#059669" />
+    <rect x="728" y="128" width="188" height="10" fill="#059669" />
+    <text x="822" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">4. 변경 적용</text>
+    <text x="822" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">terraform apply</text>
+    <text x="822" y="180" text-anchor="middle" font-size="11.5" fill="#475569">실행 계획 승인 후</text>
+    <text x="822" y="197" text-anchor="middle" font-size="11.5" fill="#475569">실제 인프라 변경 수행</text>
+  </g>
+
+  <!-- Lower Layer: State Update -->
+  <g filter="url(#card-shadow)">
+    <rect x="272" y="268" width="260" height="92" rx="10" fill="#EEF2FF" stroke="#6366F1" stroke-width="2" />
+    <text x="402" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#312E81">State 파일 업데이트</text>
+    <text x="402" y="318" text-anchor="middle" font-size="12" fill="#4338CA">terraform.tfstate (로컬 / 원격)</text>
+    <text x="402" y="339" text-anchor="middle" font-size="11.5" fill="#475569">코드와 실제 리소스 ID·속성 매핑 저장</text>
+  </g>
+
+  <!-- Lower Layer: Cloud Provider API -->
+  <g filter="url(#card-shadow)">
+    <rect x="616" y="268" width="300" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+    <text x="766" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Cloud Provider API</text>
+    <text x="766" y="318" text-anchor="middle" font-size="12" fill="#047857">AWS · Azure · GCP · Kubernetes</text>
+    <text x="766" y="339" text-anchor="middle" font-size="11.5" fill="#475569">Provider 플러그인이 API 호출로 리소스 제어</text>
+  </g>
+
+  <!-- Arrow: apply -> Cloud Provider API -->
+  <path d="M 822 214 L 822 264" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)" />
+  <rect x="830" y="226" width="84" height="22" rx="4" fill="#ECFDF5" stroke="#A7F3D0" />
+  <text x="872" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065F46">API 호출/반영</text>
+
+  <!-- Arrow: Cloud Provider API -> State Update -->
+  <path d="M 616 314 L 536 314" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <rect x="540" y="286" width="72" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="576" y="300" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">결과 기록</text>
+
+  <!-- Arrow: State -> plan (Compare/Refresh) -->
+  <path d="M 402 268 L 402 242 L 560 242 L 560 218" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)" />
+  <rect x="416" y="230" width="128" height="20" rx="4" fill="#E0F2FE" stroke="#BAE6FD" />
+  <text x="480" y="244" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0369A1">현재 상태 비교 (Diff)</text>
+
+  <!-- Arrow: plan -> Cloud Provider API (Refresh) -->
+  <path d="M 628 214 L 628 242 L 694 242 L 694 264" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)" />
+  <rect x="634" y="220" width="56" height="18" rx="4" fill="#E0F2FE" stroke="#BAE6FD" />
+  <text x="662" y="233" text-anchor="middle" font-size="10" font-weight="600" fill="#0369A1">Refresh</text>
+
+  <!-- Feedback Arrow: State -> Write (Iterate) -->
+  <path d="M 272 314 L 137 314 L 137 218" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-slate)" />
+  <rect x="148" y="294" width="104" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="200" y="308" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">반복 개선 (Git PR)</text>
+
+  <!-- Footer Note -->
+  <text x="48" y="376" font-size="11" fill="#64748B">※ 실선: 주요 실행 흐름  |  점선: 상태 조회·비교 및 반복 피드백 루프</text>
+</svg>

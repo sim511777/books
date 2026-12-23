@@ -94,6 +94,7 @@
 - **[Docker로 배우는 컨테이너 실전 입문](DevOps/Docker기초/00-목차.md)** — 컨테이너·이미지 레이어 원리부터 Dockerfile, 멀티스테이지 빌드, 볼륨·네트워크, Docker Compose v2, 보안·모니터링·로깅, BuildKit 멀티플랫폼 빌드, GitHub Actions CI/CD 연동, 실전 풀스택 배포까지 다룹니다.
 - **[GitHub Actions 기초 — CI/CD 자동화 파이프라인 실무](DevOps/GitHubActions기초/00-목차.md)** — CI/CD 원리와 이벤트·트리거, Job/Step 의존성과 Runner·컨테이너 Job, 표현식·컨텍스트, 캐싱·아티팩트, 매트릭스 빌드와 동시성 제어, 시크릿·OIDC 보안 하드닝, 재사용 워크플로·커스텀 액션, 언어별 CI, Docker/GHCR·클라우드 배포, 코드 품질·보안 스캐닝, 릴리스 자동화와 모노레포 통합 CI/CD까지 다룹니다.
 - **[Kubernetes 기초 — 컨테이너 오케스트레이션 실무](DevOps/Kubernetes기초/00-목차.md)** — Kubernetes 1.30+ 아키텍처와 로컬 클러스터, Pod·Deployment·Service·ConfigMap/Secret·PV/PVC, StatefulSet/DaemonSet/Job, Ingress와 Gateway API, 헬스체크·리소스 관리·오토스케일링(HPA/VPA/PDB), RBAC·NetworkPolicy·PSS 보안, Helm·Kustomize/GitOps(Argo CD), Prometheus/Grafana/Loki 관측 가능성, 트러블슈팅과 실전 마이크로서비스 배포 프로젝트까지 다룹니다.
+- **[Terraform 기초 — Infrastructure as Code (IaC) 실무](DevOps/Terraform기초/00-목차.md)** — Terraform 1.9+/OpenTofu 호환 HCL 문법과 데이터 타입, Provider·변수·Data Source·내장 함수, `count`/`for_each`/`dynamic` 블록, State 원리와 원격 백엔드/락킹, 모듈 설계와 환경 분리, `lifecycle`/Drift 관리·`import`/`moved`/`removed` 리팩터링, AWS 네트워크·컴퓨팅, `terraform test`/`tflint`/보안 스캔, CI/CD 협업 워크플로와 실전 3티어 인프라 프로젝트까지 다룹니다.
 
 ## 개발 도구와 환경
 

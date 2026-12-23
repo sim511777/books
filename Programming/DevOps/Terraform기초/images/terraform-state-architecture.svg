@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B42BC" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="450" fill="#FFFFFF" />
+  <rect x="12" y="12" width="936" height="426" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="480" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="#1E293B">Terraform State 아키텍처와 팀 협업 구조</text>
+  <text x="480" y="68" text-anchor="middle" font-size="12.5" fill="#64748B">원격 백엔드 중앙 저장, 상태 잠금(Locking), 의존성 그래프(DAG) 및 Drift 감지 연계</text>
+
+  <!-- Column 1 Container: Executors -->
+  <rect x="34" y="92" width="234" height="238" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="5,4" />
+  <text x="151" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">실행 주체 (Local / Team &amp; CI/CD)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="52" y="130" width="198" height="82" rx="9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8" />
+    <text x="151" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">로컬 / 팀 CLI</text>
+    <text x="151" y="177" text-anchor="middle" font-size="11.5" fill="#475569">개발자 · SRE 워크스테이션</text>
+    <text x="151" y="196" text-anchor="middle" font-size="11" fill="#64748B">plan / validate / apply</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="52" y="230" width="198" height="82" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" />
+    <text x="151" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0C4A6E">CI/CD 파이프라인</text>
+    <text x="151" y="277" text-anchor="middle" font-size="11.5" fill="#475569">GitHub Actions · GitLab CI</text>
+    <text x="151" y="296" text-anchor="middle" font-size="11" fill="#0369A1">PR 자동 Plan · 승인 후 Apply</text>
+  </g>
+
+  <!-- Column 2 Container: Remote Backend & Locking -->
+  <rect x="332" y="92" width="276" height="238" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" />
+  <text x="470" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#5B21B6">원격 상태 관리 계층</text>
+
+  <g filter="url(#shadow)">
+    <rect x="352" y="130" width="236" height="90" rx="9" fill="#FFFFFF" stroke="#7B42BC" stroke-width="2" />
+    <rect x="352" y="130" width="236" height="26" rx="7" fill="#7B42BC" />
+    <rect x="352" y="146" width="236" height="10" fill="#7B42BC" />
+    <text x="470" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Remote Backend</text>
+    <text x="470" y="177" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Amazon S3 / GCS</text>
+    <text x="470" y="196" text-anchor="middle" font-size="11" fill="#475569">terraform.tfstate 중앙 저장</text>
+    <text x="470" y="211" text-anchor="middle" font-size="10.5" fill="#64748B">버전 관리 · 암호화(KMS) · 접근 제어</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="352" y="236" width="236" height="78" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+    <rect x="352" y="236" width="236" height="25" rx="7" fill="#D97706" />
+    <rect x="352" y="251" width="236" height="10" fill="#D97706" />
+    <text x="470" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">State Locking</text>
+    <text x="470" y="280" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">DynamoDB / S3 Lockfile</text>
+    <text x="470" y="299" text-anchor="middle" font-size="11" fill="#78350F">동시 실행 시 상태 손상 방지</text>
+  </g>
+
+  <!-- Column 3 Container: Graph & Drift -->
+  <rect x="672" y="92" width="254" height="238" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+  <text x="799" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">분석 및 정합성 유지 계층</text>
+
+  <g filter="url(#shadow)">
+    <rect x="690" y="130" width="218" height="84" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+    <text x="799" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">Resource Graph (DAG)</text>
+    <text x="799" y="177" text-anchor="middle" font-size="11.5" fill="#475569">리소스 간 의존성 자동 계산</text>
+    <text x="799" y="196" text-anchor="middle" font-size="11" fill="#047857">최적 생성 순서 · 병렬 실행</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="690" y="232" width="218" height="82" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" />
+    <text x="799" y="258" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115E59">Drift Detection</text>
+    <text x="799" y="279" text-anchor="middle" font-size="11.5" fill="#475569">수동 변경(콘솔 조작) 탐지</text>
+    <text x="799" y="298" text-anchor="middle" font-size="11" fill="#0F766E">코드 ↔ State ↔ 실제 상태 비교</text>
+  </g>
+
+  <!-- Bottom Bar: Real Cloud Infrastructure -->
+  <g filter="url(#shadow)">
+    <rect x="332" y="358" width="594" height="58" rx="10" fill="#0F172A" />
+    <text x="629" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">실제 클라우드 인프라 (VPC · EC2 · RDS · IAM · S3 · GKE)</text>
+    <text x="629" y="403" text-anchor="middle" font-size="11" fill="#CBD5E1">Terraform State에 기록된 리소스 ID와 메타데이터로 실제 API와 1:1 매핑 유지</text>
+  </g>
+
+  <!-- Arrows: Col 1 -> Col 2 -->
+  <path d="M 250 172 L 348 172" fill="none" stroke="#7B42BC" stroke-width="2" marker-end="url(#arr-purple)" />
+  <rect x="266" y="149" width="68" height="19" rx="4" fill="#FFFFFF" stroke="#DDD6FE" />
+  <text x="300" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#5B21B6">State 읽기/쓰기</text>
+
+  <path d="M 250 272 L 348 272" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)" />
+  <rect x="266" y="249" width="68" height="19" rx="4" fill="#FFFFFF" stroke="#FDE68A" />
+  <text x="300" y="262" text-anchor="middle" font-size="10" font-weight="600" fill="#92400E">Lock 획득/해제</text>
+
+  <!-- Arrow: Col 2 -> Col 3 -->
+  <path d="M 588 172 L 686 172" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)" />
+  <rect x="604" y="149" width="68" height="19" rx="4" fill="#FFFFFF" stroke="#A7F3D0" />
+  <text x="638" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">상태 기반 분석</text>
+
+  <path d="M 588 272 L 686 272" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-dark)" />
+  <rect x="604" y="249" width="68" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="638" y="262" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">기준선 제공</text>
+
+  <!-- Arrow: Drift Detection <-> Cloud Infra -->
+  <path d="M 799 314 L 799 354" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)" />
+  <path d="M 775 358 L 775 318" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-dark)" />
+  <rect x="807" y="325" width="98" height="20" rx="4" fill="#FFFFFF" stroke="#A7F3D0" />
+  <text x="856" y="339" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">실제 상태 조회/보정</text>
+
+  <!-- Arrow: Remote Backend <-> Cloud Infra (via Plan/Apply) -->
+  <path d="M 470 330 L 470 354" fill="none" stroke="#7B42BC" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-purple)" />
+  <rect x="364" y="331" width="98" height="19" rx="4" fill="#FFFFFF" stroke="#DDD6FE" />
+  <text x="413" y="344" text-anchor="middle" font-size="10" font-weight="600" fill="#5B21B6">리소스 ID 매핑</text>
+
+  <!-- Footer Note -->
+  <text x="44" y="394" font-size="11" fill="#64748B">※ 팀 협업 환경에서는 로컬 tfstate를 Git에 커밋하지 않고</text>
+  <text x="44" y="412" font-size="11" fill="#64748B">   반드시 원격 백엔드와 상태 잠금을 함께 구성해야 합니다.</text>
+</svg>
