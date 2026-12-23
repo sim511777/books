@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 15px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .sub { font: 700 12px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #0f172a; }
+      .txt { font: 11px 'Segoe UI', 'Malgun Gothic', sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="380" y="30" text-anchor="middle" class="title">OpenGL 4.6 렌더링 파이프라인</text>
+
+  <rect x="24" y="74" width="120" height="72" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="84" y="106" text-anchor="middle" class="sub">VAO / VBO</text>
+  <text x="84" y="124" text-anchor="middle" class="txt">정점 데이터 입력</text>
+
+  <rect x="172" y="74" width="120" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="232" y="106" text-anchor="middle" class="sub">Vertex Shader</text>
+  <text x="232" y="124" text-anchor="middle" class="txt">MVP 변환 (GLSL)</text>
+
+  <rect x="320" y="74" width="120" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="106" text-anchor="middle" class="sub">Rasterizer</text>
+  <text x="380" y="124" text-anchor="middle" class="txt">클리핑 · 보간</text>
+
+  <rect x="468" y="74" width="125" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="530" y="106" text-anchor="middle" class="sub">Fragment Shader</text>
+  <text x="530" y="124" text-anchor="middle" class="txt">텍스처 · 조명</text>
+
+  <rect x="621" y="74" width="115" height="72" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="678" y="106" text-anchor="middle" class="sub">Framebuffer</text>
+  <text x="678" y="124" text-anchor="middle" class="txt">깊이 · 블렌딩</text>
+
+  <line x1="144" y1="110" x2="170" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="292" y1="110" x2="318" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="440" y1="110" x2="466" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="593" y1="110" x2="619" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <text x="380" y="182" text-anchor="middle" class="txt">녹색 단계는 프로그래머블 GLSL 460 셰이더, 나머지 단계는 고정 기능 하드웨어 단계입니다.</text>
+</svg>
