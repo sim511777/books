@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Django MVT 아키텍처와 데이터 흐름">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0c4b33"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .font-sans { font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #64748b; }
+      .box-title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .box-title-light { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .box-sub { font-size: 11.5px; fill: #475569; }
+      .box-sub-light { font-size: 11.5px; fill: #d1fae5; }
+      .badge { font-size: 11px; font-weight: 700; fill: #0c4b33; }
+      .label { font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .label-blue { font-size: 11.5px; font-weight: 600; fill: #1d4ed8; }
+      .group-title { font-size: 12px; font-weight: 700; fill: #0c4b33; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="460" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="38" text-anchor="middle" class="font-sans title">Django MVT 아키텍처와 요청·응답 흐름</text>
+  <text x="480" y="59" text-anchor="middle" class="font-sans subtitle">클라이언트 요청이 URLconf, View, Model(ORM), Template을 거쳐 HTTP 응답으로 반환되는 구조</text>
+
+  <!-- Django Framework Container -->
+  <rect x="210" y="88" width="540" height="312" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <rect x="228" y="76" width="164" height="24" rx="12" fill="#e6f4ee" stroke="#0c4b33" stroke-width="1"/>
+  <text x="310" y="92" text-anchor="middle" class="font-sans group-title">Django 프레임워크 (MVT)</text>
+
+  <!-- Client Box -->
+  <rect x="30" y="190" width="130" height="96" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="95" y="226" text-anchor="middle" class="font-sans box-title" fill="#1e3a8a">클라이언트</text>
+  <text x="95" y="247" text-anchor="middle" class="font-sans box-sub">웹 브라우저</text>
+  <text x="95" y="264" text-anchor="middle" class="font-sans box-sub">모바일 / API 앱</text>
+
+  <!-- URLconf Box -->
+  <rect x="240" y="190" width="130" height="96" rx="12" fill="#ffffff" stroke="#0c4b33" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="305" y="225" text-anchor="middle" class="font-sans box-title">URLconf</text>
+  <text x="305" y="246" text-anchor="middle" class="font-sans box-sub">urls.py</text>
+  <text x="305" y="264" text-anchor="middle" class="font-sans box-sub">경로 패턴 매칭</text>
+
+  <!-- View Box -->
+  <rect x="415" y="190" width="132" height="96" rx="12" fill="#0c4b33" stroke="#093826" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="481" y="225" text-anchor="middle" class="font-sans box-title-light">View</text>
+  <text x="481" y="246" text-anchor="middle" class="font-sans box-sub-light">views.py</text>
+  <text x="481" y="264" text-anchor="middle" class="font-sans box-sub-light">비즈니스 로직 처리</text>
+
+  <!-- Model Box -->
+  <rect x="592" y="122" width="138" height="92" rx="12" fill="#ffffff" stroke="#0c4b33" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="661" y="156" text-anchor="middle" class="font-sans box-title">Model (ORM)</text>
+  <text x="661" y="177" text-anchor="middle" class="font-sans box-sub">models.py</text>
+  <text x="661" y="195" text-anchor="middle" class="font-sans box-sub">스키마 · QuerySet</text>
+
+  <!-- Template Box -->
+  <rect x="592" y="274" width="138" height="92" rx="12" fill="#ffffff" stroke="#0c4b33" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="661" y="308" text-anchor="middle" class="font-sans box-title">Template</text>
+  <text x="661" y="329" text-anchor="middle" class="font-sans box-sub">*.html / static</text>
+  <text x="661" y="347" text-anchor="middle" class="font-sans box-sub">화면 렌더링 (DTL)</text>
+
+  <!-- Database Cylinder/Box -->
+  <rect x="795" y="122" width="135" height="92" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="1.8" filter="url(#shadow)"/>
+  <ellipse cx="862.5" cy="136" rx="34" ry="8" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+  <path d="M 828.5 136 L 828.5 156 A 34 8 0 0 0 896.5 156 L 896.5 136" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+  <text x="862.5" y="182" text-anchor="middle" class="font-sans box-title">데이터베이스</text>
+  <text x="862.5" y="200" text-anchor="middle" class="font-sans box-sub">PostgreSQL / SQLite</text>
+
+  <!-- Arrows -->
+  <!-- 1. Client -> URLconf -->
+  <line x1="160" y1="224" x2="237" y2="224" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="198" y="214" text-anchor="middle" class="font-sans label">1. HTTP 요청</text>
+
+  <!-- 2. URLconf -> View -->
+  <line x1="370" y1="238" x2="412" y2="238" stroke="#0c4b33" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="391" y="226" text-anchor="middle" class="font-sans badge">2</text>
+
+  <!-- 3. View <-> Model -->
+  <path d="M 547 215 L 570 215 L 570 168 L 589 168" fill="none" stroke="#0c4b33" stroke-width="2" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+  <text x="569" y="156" text-anchor="middle" class="font-sans badge">3. 읽기/쓰기</text>
+
+  <!-- 4. Model <-> DB -->
+  <line x1="730" y1="168" x2="792" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)" marker-start="url(#arrow-dark)"/>
+  <text x="761" y="156" text-anchor="middle" class="font-sans label">4. SQL</text>
+
+  <!-- 5. View -> Template -->
+  <path d="M 547 262 L 570 262 L 570 320 L 589 320" fill="none" stroke="#0c4b33" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="568" y="340" text-anchor="middle" class="font-sans badge">5. 컨텍스트</text>
+
+  <!-- 6. Template -> HTTP Response -> Client -->
+  <path d="M 661 366 L 661 384 L 95 384 L 95 290" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="305" y="370" width="188" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="399" y="386" text-anchor="middle" class="font-sans label-blue">6. HTTP 응답 (HTML / JSON)</text>
+
+  <!-- Legend / Bottom note -->
+  <text x="480" y="432" text-anchor="middle" class="font-sans subtitle">참고: DRF(REST API)에서는 Template 대신 Serializer가 데이터를 JSON으로 직렬화하여 HTTP 응답을 반환합니다.</text>
+</svg>

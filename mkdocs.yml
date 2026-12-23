@@ -116,6 +116,7 @@ nav:
       - "React (TypeScript)": Web/React기초/00-목차.md
       - "Next.js (TypeScript)": Web/NextJS기초/00-목차.md
       - "Node.js + Express (TypeScript)": Web/NodeExpress기초/00-목차.md
+      - "Django (Python)": Web/Django기초/00-목차.md
       - "FastAPI (Python)": Web/FastAPI기초/00-목차.md
       - "Spring Boot (Java)": Web/SpringBoot기초/00-목차.md
       - "ASP.NET Core (C#)": Web/ASPNetCore기초/00-목차.md
