@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520">
+  <defs>
+    <style>
+      .title { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .label { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 12.5px; font-weight: 600; fill: #ffffff; }
+      .label-dark { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+      .small { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 11px; fill: #475569; }
+      .badge { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+      .badge-vm { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 11.5px; font-weight: 600; fill: #9a3412; }
+    </style>
+  </defs>
+
+  <!-- White background -->
+  <rect width="920" height="520" fill="#ffffff"/>
+
+  <!-- Main Title -->
+  <text x="460" y="38" text-anchor="middle" class="title">가상 머신(VM) vs 컨테이너(Container) 아키텍처 비교</text>
+  <line x1="60" y1="54" x2="860" y2="54" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left Panel: Virtual Machine -->
+  <rect x="40" y="72" width="400" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="240" y="100" text-anchor="middle" class="subtitle">가상 머신 (Virtual Machine)</text>
+  <rect x="148" y="110" width="184" height="22" rx="11" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+  <text x="240" y="125" text-anchor="middle" class="badge-vm">하드웨어 수준 가상화 (강한 격리)</text>
+
+  <!-- VM 1 -->
+  <rect x="64" y="148" width="106" height="52" rx="6" fill="#ea580c"/>
+  <text x="117" y="171" text-anchor="middle" class="label">App A</text>
+  <text x="117" y="188" text-anchor="middle" class="label" font-size="11" opacity="0.9">Bins / Libs</text>
+
+  <rect x="64" y="204" width="106" height="48" rx="6" fill="#fb923c"/>
+  <text x="117" y="226" text-anchor="middle" class="label">Guest OS</text>
+  <text x="117" y="242" text-anchor="middle" class="label" font-size="10.5" opacity="0.9">(GB 단위)</text>
+
+  <!-- VM 2 -->
+  <rect x="187" y="148" width="106" height="52" rx="6" fill="#ea580c"/>
+  <text x="240" y="171" text-anchor="middle" class="label">App B</text>
+  <text x="240" y="188" text-anchor="middle" class="label" font-size="11" opacity="0.9">Bins / Libs</text>
+
+  <rect x="187" y="204" width="106" height="48" rx="6" fill="#fb923c"/>
+  <text x="240" y="226" text-anchor="middle" class="label">Guest OS</text>
+  <text x="240" y="242" text-anchor="middle" class="label" font-size="10.5" opacity="0.9">(GB 단위)</text>
+
+  <!-- VM 3 -->
+  <rect x="310" y="148" width="106" height="52" rx="6" fill="#ea580c"/>
+  <text x="363" y="171" text-anchor="middle" class="label">App C</text>
+  <text x="363" y="188" text-anchor="middle" class="label" font-size="11" opacity="0.9">Bins / Libs</text>
+
+  <rect x="310" y="204" width="106" height="48" rx="6" fill="#fb923c"/>
+  <text x="363" y="226" text-anchor="middle" class="label">Guest OS</text>
+  <text x="363" y="242" text-anchor="middle" class="label" font-size="10.5" opacity="0.9">(GB 단위)</text>
+
+  <!-- Dashed VM boundaries -->
+  <rect x="59" y="143" width="116" height="114" rx="8" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="182" y="143" width="116" height="114" rx="8" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="305" y="143" width="116" height="114" rx="8" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Hypervisor -->
+  <rect x="64" y="268" width="352" height="42" rx="6" fill="#475569"/>
+  <text x="240" y="293" text-anchor="middle" class="label">Hypervisor (KVM, VMware, Hyper-V 등)</text>
+
+  <!-- Host OS -->
+  <rect x="64" y="318" width="352" height="42" rx="6" fill="#334155"/>
+  <text x="240" y="343" text-anchor="middle" class="label">Host OS (선택: Type-2 하이퍼바이저)</text>
+
+  <!-- Infrastructure -->
+  <rect x="64" y="368" width="352" height="42" rx="6" fill="#1e293b"/>
+  <text x="240" y="393" text-anchor="middle" class="label">물리 서버 인프라 (CPU / RAM / Disk / NIC)</text>
+
+  <!-- VM Summary bullets -->
+  <text x="68" y="434" class="small">• 부팅 시간: 수십 초 ~ 수 분 (Guest OS 전체 부팅)</text>
+  <text x="68" y="454" class="small">• 자원 효율: VM마다 별도 커널·OS 메모리 중복 점유</text>
+
+  <!-- Right Panel: Container -->
+  <rect x="480" y="72" width="400" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="680" y="100" text-anchor="middle" class="subtitle">컨테이너 (Container / Docker)</text>
+  <rect x="582" y="110" width="196" height="22" rx="11" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="680" y="125" text-anchor="middle" class="badge">OS 수준 가상화 (커널 공유·경량)</text>
+
+  <!-- Containers row (no Guest OS!) -->
+  <!-- Container 1 -->
+  <rect x="504" y="182" width="106" height="70" rx="6" fill="#0284c7"/>
+  <text x="557" y="208" text-anchor="middle" class="label">App A</text>
+  <text x="557" y="226" text-anchor="middle" class="label" font-size="11" opacity="0.9">Bins / Libs</text>
+  <text x="557" y="242" text-anchor="middle" class="label" font-size="10" opacity="0.85">(MB 단위)</text>
+
+  <!-- Container 2 -->
+  <rect x="627" y="182" width="106" height="70" rx="6" fill="#0284c7"/>
+  <text x="680" y="208" text-anchor="middle" class="label">App B</text>
+  <text x="680" y="226" text-anchor="middle" class="label" font-size="11" opacity="0.9">Bins / Libs</text>
+  <text x="680" y="242" text-anchor="middle" class="label" font-size="10" opacity="0.85">(MB 단위)</text>
+
+  <!-- Container 3 -->
+  <rect x="750" y="182" width="106" height="70" rx="6" fill="#0284c7"/>
+  <text x="803" y="208" text-anchor="middle" class="label">App C</text>
+  <text x="803" y="226" text-anchor="middle" class="label" font-size="11" opacity="0.9">Bins / Libs</text>
+  <text x="803" y="242" text-anchor="middle" class="label" font-size="10" opacity="0.85">(MB 단위)</text>
+
+  <!-- Dashed Container boundaries -->
+  <rect x="499" y="177" width="116" height="80" rx="8" fill="none" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="622" y="177" width="116" height="80" rx="8" fill="none" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="745" y="177" width="116" height="80" rx="8" fill="none" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Highlight note for saved space -->
+  <rect x="524" y="144" width="312" height="24" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="680" y="160" text-anchor="middle" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11.5" font-weight="600" fill="#166534">Guest OS 불필요 — 호스트 커널 직접 공유</text>
+
+  <!-- Container Engine -->
+  <rect x="504" y="268" width="352" height="42" rx="6" fill="#0369a1"/>
+  <text x="680" y="287" text-anchor="middle" class="label">Docker Engine (dockerd + containerd + runc)</text>
+  <text x="680" y="302" text-anchor="middle" class="label" font-size="10" opacity="0.9">namespaces (격리) · cgroups (자원 제한) · overlayfs</text>
+
+  <!-- Host OS -->
+  <rect x="504" y="318" width="352" height="42" rx="6" fill="#334155"/>
+  <text x="680" y="343" text-anchor="middle" class="label">Host OS (Linux Kernel)</text>
+
+  <!-- Infrastructure -->
+  <rect x="504" y="368" width="352" height="42" rx="6" fill="#1e293b"/>
+  <text x="680" y="393" text-anchor="middle" class="label">물리 서버 인프라 (CPU / RAM / Disk / NIC)</text>
+
+  <!-- Container Summary bullets -->
+  <text x="508" y="434" class="small">• 기동 시간: 밀리초 ~ 1초 내외 (일반 프로세스처럼 시작)</text>
+  <text x="508" y="454" class="small">• 자원 효율: 높은 밀도, 동일한 이미지 레이어 공유로 절약</text>
+
+  <!-- VS divider badge -->
+  <circle cx="460" cy="272" r="18" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="460" y="277" text-anchor="middle" class="label-dark" font-size="12">VS</text>
+
+  <!-- Footer -->
+  <text x="460" y="498" text-anchor="middle" class="small">※ macOS / Windows의 Docker Desktop은 내부적으로 경량 Linux VM을 구동하여 Linux 컨테이너를 실행합니다.</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500">
+  <defs>
+    <style>
+      .title { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1e293b; }
+      .layer-title { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .layer-sub { font-family: "JetBrains Mono", "Consolas", "Pretendard", "Malgun Gothic", monospace; font-size: 11px; fill: #f1f5f9; }
+      .note { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 12px; fill: #334155; }
+      .note-bold { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .small { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 11px; fill: #64748b; }
+      .ro-tag { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 11px; font-weight: 700; fill: #0369a1; }
+      .rw-tag { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 11px; font-weight: 700; fill: #b45309; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- White background -->
+  <rect width="920" height="500" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" class="title">Docker 이미지 레이어 구조와 Copy-on-Write (CoW)</text>
+  <line x1="50" y1="54" x2="870" y2="54" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left container: Container A -->
+  <rect x="48" y="76" width="248" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="172" y="100" text-anchor="middle" class="subtitle">컨테이너 A</text>
+
+  <!-- Writable Container Layer A -->
+  <rect x="68" y="116" width="208" height="54" rx="7" fill="#d97706"/>
+  <text x="172" y="139" text-anchor="middle" class="layer-title">컨테이너 레이어 (R/W)</text>
+  <text x="172" y="157" text-anchor="middle" class="layer-sub">app.log, 수정된 config.json</text>
+
+  <!-- Unified view bracket for A -->
+  <rect x="68" y="182" width="208" height="22" rx="4" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="172" y="197" text-anchor="middle" class="ro-tag">OverlayFS 통합 파일 시스템 뷰</text>
+
+  <!-- Right container: Container B -->
+  <rect x="316" y="76" width="248" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="440" y="100" text-anchor="middle" class="subtitle">컨테이너 B</text>
+
+  <!-- Writable Container Layer B -->
+  <rect x="336" y="116" width="208" height="54" rx="7" fill="#d97706"/>
+  <text x="440" y="139" text-anchor="middle" class="layer-title">컨테이너 레이어 (R/W)</text>
+  <text x="440" y="157" text-anchor="middle" class="layer-sub">tmp/session.db (자체 변경분)</text>
+
+  <!-- Unified view bracket for B -->
+  <rect x="336" y="182" width="208" height="22" rx="4" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="440" y="197" text-anchor="middle" class="ro-tag">OverlayFS 통합 파일 시스템 뷰</text>
+
+  <!-- Shared Read-Only Image Layers spanning across both containers -->
+  <rect x="64" y="216" width="484" height="186" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+  <!-- Layer 4 -->
+  <rect x="82" y="228" width="448" height="38" rx="6" fill="#0284c7"/>
+  <text x="240" y="246" text-anchor="middle" class="layer-title">Layer 4: 앱 소스 코드 (R/O)</text>
+  <text x="240" y="260" text-anchor="middle" class="layer-sub">COPY . /app</text>
+  <text x="492" y="252" text-anchor="middle" class="layer-sub" font-size="10">~2 MB</text>
+
+  <!-- Layer 3 -->
+  <rect x="82" y="272" width="448" height="38" rx="6" fill="#0369a1"/>
+  <text x="240" y="290" text-anchor="middle" class="layer-title">Layer 3: 의존성 패키지 (R/O)</text>
+  <text x="240" y="304" text-anchor="middle" class="layer-sub">RUN npm ci --omit=dev</text>
+  <text x="492" y="296" text-anchor="middle" class="layer-sub" font-size="10">~48 MB</text>
+
+  <!-- Layer 2 -->
+  <rect x="82" y="316" width="448" height="38" rx="6" fill="#075985"/>
+  <text x="240" y="334" text-anchor="middle" class="layer-title">Layer 2: 런타임 바이너리 (R/O)</text>
+  <text x="240" y="348" text-anchor="middle" class="layer-sub">Node.js 22 LTS + 시스템 라이브러리</text>
+  <text x="492" y="340" text-anchor="middle" class="layer-sub" font-size="10">~120 MB</text>
+
+  <!-- Layer 1 (Base Image) -->
+  <rect x="82" y="360" width="448" height="34" rx="6" fill="#1e3a8a"/>
+  <text x="240" y="381" text-anchor="middle" class="layer-title">Layer 1: 베이스 이미지 (R/O) — alpine / debian-slim</text>
+  <text x="492" y="381" text-anchor="middle" class="layer-sub" font-size="10">~8 MB</text>
+
+  <!-- Label under shared box -->
+  <rect x="190" y="424" width="232" height="24" rx="12" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="306" y="440" text-anchor="middle" class="ro-tag">공유되는 불변(Read-Only) 이미지 레이어</text>
+
+  <!-- Right Panel: CoW explanation -->
+  <rect x="596" y="76" width="280" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="736" y="102" text-anchor="middle" class="subtitle">Copy-on-Write (CoW) 동작 원리</text>
+  <line x1="616" y1="114" x2="856" y2="114" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Step 1 -->
+  <rect x="614" y="128" width="244" height="62" rx="7" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+  <text x="628" y="148" class="ro-tag">1. 읽기 (Read)</text>
+  <text x="628" y="166" class="note">상위(R/W) → 하위(R/O) 순서로 탐색</text>
+  <text x="628" y="182" class="small">복사 없이 하위 레이어를 직접 읽음</text>
+
+  <!-- Step 2 -->
+  <rect x="614" y="204" width="244" height="68" rx="7" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="628" y="224" class="rw-tag">2. 수정 (Copy-up)</text>
+  <text x="628" y="242" class="note">R/O 레이어 파일을 수정하면</text>
+  <text x="628" y="258" class="note">상위 R/W 레이어로 복사 후 변경</text>
+
+  <!-- Step 3 -->
+  <rect x="614" y="286" width="244" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="628" y="306" class="note-bold">3. 삭제 (Whiteout)</text>
+  <text x="628" y="324" class="note">하위 파일은 원본 그대로 유지하고</text>
+  <text x="628" y="340" class="small">상위 R/W에 숨김 표시(whiteout) 생성</text>
+
+  <!-- Step 4 tip -->
+  <rect x="614" y="362" width="244" height="40" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="736" y="380" text-anchor="middle" class="note-bold" font-size="11.5">컨테이너 삭제 시 R/W 레이어만 제거</text>
+  <text x="736" y="395" text-anchor="middle" class="small" font-size="10.5">(영속 데이터는 Volume 사용)</text>
+
+  <!-- Arrow from Layer 4 to Step 2 -->
+  <path d="M 530 247 L 574 247 L 574 238 L 610 238" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="574" y="264" text-anchor="middle" class="small" font-size="10" fill="#b45309">copy-up</text>
+
+  <!-- Footer -->
+  <text x="460" y="478" text-anchor="middle" class="small">※ 컨테이너 A와 B는 동일한 이미지 레이어를 디스크에서 단 한 번만 저장하며, 각자의 쓰기 작업은 서로 격리됩니다.</text>
+</svg>
