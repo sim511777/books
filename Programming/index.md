@@ -43,6 +43,9 @@
 ## 소프트웨어 설계
 
 - **[C#으로 배우는 디자인 패턴](DesignPatterns/디자인패턴/00-목차.md)** — GoF 23가지 디자인 패턴을 생성·구조·행동으로 나누어 다루며, 각 패턴이 .NET BCL 어디에 실제로 쓰이는지도 함께 소개합니다.
+- **[C++로 배우는 디자인 패턴](DesignPatterns/디자인패턴Cpp/00-목차.md)** — C++20과 스마트 포인터, STL, `std::function`, `std::variant`/`std::visit`, PIMPL, NVI 등 현대적 C++ 관점으로 GoF 23가지 디자인 패턴을 다룹니다.
+- **[Java로 배우는 디자인 패턴](DesignPatterns/디자인패턴Java/00-목차.md)** — Java 21의 `record`, `sealed interface`, 패턴 매칭 `switch`, 함수형 인터페이스와 JDK/JCF 실전 사례를 중심으로 GoF 23가지 디자인 패턴을 다룹니다.
+- **[Python으로 배우는 디자인 패턴](DesignPatterns/디자인패턴Python/00-목차.md)** — Python 3.12의 타입 힌트, `Protocol`/`ABC`, `@dataclass`, 일급 함수, 제너레이터, `match`/`case`, `functools.singledispatch`와 표준 라이브러리를 활용해 GoF 23가지 디자인 패턴을 다룹니다.
 
 ## 자료구조와 알고리즘
 

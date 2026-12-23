@@ -84,6 +84,9 @@ nav:
       - Odin: Languages/Odin/Odin기초/00-목차.md
   - 소프트웨어 설계:
       - "디자인 패턴 (C#)": DesignPatterns/디자인패턴/00-목차.md
+      - "디자인 패턴 (C++)": DesignPatterns/디자인패턴Cpp/00-목차.md
+      - "디자인 패턴 (Java)": DesignPatterns/디자인패턴Java/00-목차.md
+      - "디자인 패턴 (Python)": DesignPatterns/디자인패턴Python/00-목차.md
   - 자료구조와 알고리즘:
       - "자료구조와 알고리즘 (C#)": DataStructuresAndAlgorithms/자료구조와알고리즘/00-목차.md
       - "자료구조와 알고리즘 (C++)": DataStructuresAndAlgorithms/자료구조와알고리즘Cpp/00-목차.md
