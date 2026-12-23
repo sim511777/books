@@ -99,6 +99,7 @@
 
 - **[Direct3D 12로 배우는 C++ 3D 그래픽스 프로그래밍](Direct3D/Direct3D12기초/00-목차.md)** — Windows 표준 저수준 API Direct3D 12와 C++20, HLSL로 DXGI·커맨드 큐·펜스 동기화, 리소스 배리어, 루트 시그니처, PSO, 디스크립터 힙, 3D 카메라·텍스처·조명(Blinn-Phong/PBR), 섀도우 맵, 컴퓨트 셰이더, 멀티스레드 기록·PIX 디버깅, 실전 PBR 미니 3D 뷰어까지 다룹니다.
 - **[OpenGL 4.6로 배우는 C++ 3D 그래픽스 프로그래밍](OpenGL/OpenGL46기초/00-목차.md)** — 현대 OpenGL 4.6 Core Profile과 C++20, GLSL 460, DSA(Direct State Access)를 사용해 GLFW/GLAD 초기화, VAO/VBO/EBO, 텍스처, 3D 카메라, UBO/SSBO, Phong/Blinn-Phong/PBR 조명, FBO 후처리, PCF 섀도우 맵, 인스턴싱·컴퓨트 셰이더, RenderDoc 디버깅까지 다룹니다.
+- **[Vulkan 1.3로 배우는 C++ 저수준 3D 그래픽스 프로그래밍](Vulkan/Vulkan13기초/00-목차.md)** — 현대 크로스플랫폼 저수준 API Vulkan 1.3과 C++20, Dynamic Rendering, Synchronization2, SPIR-V, VMA 메모리 할당, 디스크립터 셋, Frames in Flight, 텍스처·조명(Blinn-Phong/PBR), 섀도우 맵, 컴퓨트 셰이더·타임라인 세마포어, RenderDoc 디버깅까지 다룹니다.
 
 ## 게임 프로그래밍
 

@@ -124,6 +124,7 @@ nav:
   - 그래픽스 프로그래밍:
       - "Direct3D 12 (C++)": Direct3D/Direct3D12기초/00-목차.md
       - "OpenGL 4.6 (C++)": OpenGL/OpenGL46기초/00-목차.md
+      - "Vulkan 1.3 (C++)": Vulkan/Vulkan13기초/00-목차.md
   - 게임 프로그래밍:
       - "raylib (C)": Raylib/Raylib기초/00-목차.md
       - "MonoGame (C#)": MonoGame/MonoGame기초/00-목차.md
