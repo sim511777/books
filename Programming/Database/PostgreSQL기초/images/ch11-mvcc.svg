@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="560" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="490" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">PostgreSQL MVCC 행 버전(Tuple)과 스냅샷 가시성</text>
+  <text x="490" y="58" text-anchor="middle" font-size="13" fill="#64748b">UPDATE는 기존 행을 덮어쓰지 않고 새 행 버전을 추가(Append-Only)하며 xmin/xmax로 가시성을 판별</text>
+
+  <!-- Timeline / Scenario Header -->
+  <rect x="34" y="78" width="912" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="54" y="100" font-size="12" font-weight="700" fill="#1e293b">시나리오:</text>
+  <text x="122" y="100" font-size="12" fill="#334155">① TXN 100이 <tspan font-family="Consolas, monospace" font-weight="600" fill="#1e40af">accounts(id=1, balance=10000)</tspan> INSERT 후 COMMIT</text>
+  <text x="122" y="120" font-size="12" fill="#334155">② TXN 101이 <tspan font-family="Consolas, monospace" font-weight="600" fill="#9a3412">balance=15000</tspan>으로 UPDATE 실행 (진행 중 또는 COMMIT 직후, 동시 SELECT 스냅샷 비교)</text>
+
+  <!-- Heap Page Container -->
+  <rect x="34" y="152" width="912" height="174" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <rect x="34" y="152" width="912" height="30" rx="10" fill="#334155"/>
+  <rect x="34" y="168" width="912" height="14" fill="#334155"/>
+  <text x="490" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">데이터 페이지 (Heap Page — accounts 테이블)</text>
+
+  <!-- Tuple v1 -->
+  <rect x="64" y="198" width="380" height="108" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="64" y="198" width="380" height="28" rx="8" fill="#dbeafe"/>
+  <rect x="64" y="214" width="380" height="12" fill="#dbeafe"/>
+  <text x="254" y="217" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">행 버전 v1  (ctid = (0, 1)) — 기존 행</text>
+  <!-- Fields -->
+  <rect x="80" y="236" width="84" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="122" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">xmin</text>
+  <text x="122" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">100</text>
+
+  <rect x="174" y="236" width="84" height="54" rx="5" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="216" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">xmax</text>
+  <text x="216" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">101</text>
+
+  <rect x="268" y="236" width="160" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="348" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">데이터 컬럼</text>
+  <text x="348" y="274" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#0f172a">id=1, bal=10000</text>
+
+  <!-- Arrow ctid chain -->
+  <line x1="444" y1="252" x2="532" y2="252" stroke="#334155" stroke-width="2" marker-end="url(#arrowDark)"/>
+  <rect x="454" y="228" width="68" height="20" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+  <text x="488" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">t_ctid 포인터</text>
+
+  <!-- Tuple v2 -->
+  <rect x="536" y="198" width="380" height="108" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <rect x="536" y="198" width="380" height="28" rx="8" fill="#dcfce7"/>
+  <rect x="536" y="214" width="380" height="12" fill="#dcfce7"/>
+  <text x="726" y="217" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">행 버전 v2  (ctid = (0, 2)) — 새 행</text>
+  <!-- Fields -->
+  <rect x="552" y="236" width="84" height="54" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="594" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">xmin</text>
+  <text x="594" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">101</text>
+
+  <rect x="646" y="236" width="84" height="54" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="688" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">xmax</text>
+  <text x="688" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">0 (유효)</text>
+
+  <rect x="740" y="236" width="160" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="820" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">데이터 컬럼</text>
+  <text x="820" y="274" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#0f172a">id=1, bal=15000</text>
+
+  <!-- Concurrent Readers Visibility Section -->
+  <!-- Reader A -->
+  <rect x="34" y="358" width="438" height="146" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="253" y="384" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">세션 A (SELECT — TXN 101 커밋 전 스냅샷)</text>
+  <text x="56" y="408" font-size="11.5" font-family="Consolas, monospace" fill="#1e40af">Snapshot: xmin=101, xmax=102, xip=[101]</text>
+  <line x1="56" y1="419" x2="450" y2="419" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="56" y="440" font-size="11.5" fill="#0f172a">• v1 (xmin=100, xmax=101): <tspan font-weight="700" fill="#15803d">보임 (VISIBLE)</tspan></text>
+  <text x="68" y="457" font-size="10.5" fill="#475569">→ 100은 커밋 완료, 삭제자 101은 아직 진행 중(xip에 포함)</text>
+  <text x="56" y="478" font-size="11.5" fill="#0f172a">• v2 (xmin=101, xmax=0): <tspan font-weight="700" fill="#dc2626">안 보임 (INVISIBLE)</tspan></text>
+  <text x="68" y="494" font-size="10.5" fill="#475569">→ 생성자 101이 아직 커밋되지 않음 ⇒ 결과: balance = 10000</text>
+
+  <!-- Reader B -->
+  <rect x="508" y="358" width="438" height="146" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="727" y="384" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">세션 B (SELECT — TXN 101 커밋 후 스냅샷)</text>
+  <text x="530" y="408" font-size="11.5" font-family="Consolas, monospace" fill="#15803d">Snapshot: xmin=102, xmax=102, xip=[]</text>
+  <line x1="530" y1="419" x2="924" y2="419" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="530" y="440" font-size="11.5" fill="#0f172a">• v1 (xmin=100, xmax=101): <tspan font-weight="700" fill="#dc2626">안 보임 (DEAD TUPLE)</tspan></text>
+  <text x="542" y="457" font-size="10.5" fill="#475569">→ 삭제자 101이 커밋됨 (추후 VACUUM이 공간 회수)</text>
+  <text x="530" y="478" font-size="11.5" fill="#0f172a">• v2 (xmin=101, xmax=0): <tspan font-weight="700" fill="#15803d">보임 (VISIBLE)</tspan></text>
+  <text x="542" y="494" font-size="10.5" fill="#475569">→ 생성자 101이 커밋 완료 ⇒ 결과: balance = 15000</text>
+
+  <!-- Connector arrows from Readers to Tuples -->
+  <line x1="254" y1="358" x2="254" y2="309" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="726" y1="358" x2="726" y2="309" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Footer summary bar -->
+  <rect x="34" y="518" width="912" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="490" y="537" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">핵심 원리: 읽기는 쓰기를 막지 않고, 쓰기도 읽기를 막지 않는다(Readers don't block writers, writers don't block readers) — 단, 오래된 스냅샷은 Dead Tuple 회수(VACUUM)를 지연시킴</text>
+</svg>
