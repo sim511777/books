@@ -78,6 +78,7 @@
 
 ## 웹 개발
 
+- **[React와 TypeScript로 배우는 모던 프론트엔드 개발](Web/React기초/00-목차.md)** — React 19, Vite, TypeScript 5.x 기반으로 JSX·컴포넌트 설계, Props/판별 유니온, 렌더링 사이클과 `useEffect`, 커스텀 훅, Context/`useReducer`, Zustand v5, TanStack Query v5, React Router v7, React Hook Form+Zod, Tailwind CSS v4·접근성, React 19 성능 최적화, Vitest/RTL/MSW 테스트, 실전 칸반 보드까지 다룹니다.
 - **[FastAPI로 배우는 고성능 Python 웹 API 개발](Web/FastAPI기초/00-목차.md)** — FastAPI 0.115+, Python 3.12, Pydantic v2, `uv`, 의존성 주입(`Depends`), `async`/`await`, SQLAlchemy 2.0 비동기 ORM·Alembic, JWT·OAuth2 보안, WebSocket/SSE, Redis 캐싱·레이트 리미팅, `pytest`, 관측 가능성·Docker 배포, 실전 AI 서빙 API 프로젝트까지 다룹니다.
 - **[Spring Boot로 배우는 Java 웹 백엔드 실무](Web/SpringBoot기초/00-목차.md)** — Spring Boot 3.3+, Java 21, Gradle Kotlin DSL, IoC/DI, REST/Bean Validation/RFC 9457, Spring Data JPA·QueryDSL·Flyway, Spring Security 6·JWT/OAuth2, Redis 캐싱·Virtual Threads, `RestClient`/Resilience4j, JUnit 5·Testcontainers, Actuator·Docker 운영과 실전 주문 API까지 다룹니다.
 - **[ASP.NET Core로 배우는 C# 웹 백엔드 실무](Web/ASPNetCore기초/00-목차.md)** — .NET 8/9 기반 미들웨어·DI 수명·Options, Minimal API·Controller/OpenAPI, RFC 9457 `ProblemDetails`, EF Core 8/9(PostgreSQL), JWT·Identity, `HybridCache`/Redis, Polly v8 회복탄력성, SignalR·`Channel<T>`, OpenTelemetry, xUnit·Testcontainers, Native AOT/Docker와 실전 장비 모니터링 API까지 다룹니다.

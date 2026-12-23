@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="React 렌더링 사이클 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Clean white background -->
+  <rect width="1120" height="340" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="560" y="38" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    React 렌더링 사이클 (Render Cycle)
+  </text>
+  <text x="560" y="62" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" font-size="13" fill="#64748b">
+    상태 변경이 실제 화면 픽셀로 반영되기까지의 5단계 흐름
+  </text>
+
+  <!-- Step 1: Trigger -->
+  <g transform="translate(36, 100)" filter="url(#shadow)">
+    <rect width="180" height="128" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="0" y="0" width="180" height="30" rx="12" fill="#3b82f6"/>
+    <rect x="0" y="18" width="180" height="12" fill="#3b82f6"/>
+    <text x="90" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">1. TRIGGER</text>
+    <text x="90" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">트리거 발생</text>
+    <text x="90" y="82" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">초기 마운트(createRoot)</text>
+    <text x="90" y="100" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">setState / dispatch</text>
+    <text x="90" y="116" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">부모 리렌더링·Context</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="216" y1="164" x2="249" y2="164" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Render Phase -->
+  <g transform="translate(254, 100)" filter="url(#shadow)">
+    <rect width="184" height="128" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="0" y="0" width="184" height="30" rx="12" fill="#7c3aed"/>
+    <rect x="0" y="18" width="184" height="12" fill="#7c3aed"/>
+    <text x="92" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">2. RENDER PHASE</text>
+    <text x="92" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#4c1d95">렌더 단계</text>
+    <text x="92" y="82" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">컴포넌트 함수 호출</text>
+    <text x="92" y="100" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">새 Virtual DOM 생성</text>
+    <text x="92" y="116" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11" fill="#6d28d9">(순수 계산 · 중단 가능)</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="438" y1="164" x2="471" y2="164" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Reconciliation / Diff -->
+  <g transform="translate(476, 100)" filter="url(#shadow)">
+    <rect width="184" height="128" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+    <rect x="0" y="0" width="184" height="30" rx="12" fill="#0891b2"/>
+    <rect x="0" y="18" width="184" height="12" fill="#0891b2"/>
+    <text x="92" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">3. RECONCILIATION</text>
+    <text x="92" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#155e75">재조정 / Diff</text>
+    <text x="92" y="82" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">이전 트리 vs 새 트리 비교</text>
+    <text x="92" y="100" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">type·key 기반 변경 탐지</text>
+    <text x="92" y="116" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11" fill="#0e7490">(최소 변경 목록 산출)</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="660" y1="164" x2="693" y2="164" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: Commit Phase -->
+  <g transform="translate(698, 100)" filter="url(#shadow)">
+    <rect width="184" height="128" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+    <rect x="0" y="0" width="184" height="30" rx="12" fill="#ea580c"/>
+    <rect x="0" y="18" width="184" height="12" fill="#ea580c"/>
+    <text x="92" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">4. COMMIT PHASE</text>
+    <text x="92" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#9a3412">커밋 단계</text>
+    <text x="92" y="82" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">변경분만 Real DOM 반영</text>
+    <text x="92" y="100" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">useLayoutEffect 동기 실행</text>
+    <text x="92" y="116" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11" fill="#c2410c">(동기적 · 중단 불가)</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="882" y1="164" x2="915" y2="164" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5: Browser Paint -->
+  <g transform="translate(920, 100)" filter="url(#shadow)">
+    <rect width="164" height="128" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="0" y="0" width="164" height="30" rx="12" fill="#16a34a"/>
+    <rect x="0" y="18" width="164" height="12" fill="#16a34a"/>
+    <text x="82" y="20" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#ffffff">5. BROWSER PAINT</text>
+    <text x="82" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#166534">브라우저 페인트</text>
+    <text x="82" y="82" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">Layout &amp; Paint 수행</text>
+    <text x="82" y="100" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#334155">실제 화면 픽셀 갱신</text>
+    <text x="82" y="116" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11" fill="#15803d">이후 useEffect 실행</text>
+  </g>
+
+  <!-- Bracket for Pure / No DOM side-effects -->
+  <path d="M 254 246 L 254 256 L 660 256 L 660 246" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="457" y="274" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#6d28d9">
+    DOM 변경 없음 (메모리 내 순수 연산 · React 19 Concurrent 기능 동작 구간)
+  </text>
+
+  <!-- Return loop from Browser Paint to Trigger -->
+  <path d="M 1002 228 L 1002 296 Q 1002 308 990 308 L 138 308 Q 126 308 126 296 L 126 234" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-loop)"/>
+  <rect x="405" y="294" width="310" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="560" y="310" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">
+    사용자 이벤트 / 비동기 응답 → 다음 상태 변경으로 사이클 반복
+  </text>
+</svg>

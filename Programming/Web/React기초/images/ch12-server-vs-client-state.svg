@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" role="img" aria-label="클라이언트 상태와 서버 상태 비교 다이어그램">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Clean white background -->
+  <rect width="1080" height="460" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="540" y="38" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" font-size="20" font-weight="700" fill="#0f172a">
+    클라이언트 상태(Client State) vs 서버 상태(Server State)
+  </text>
+  <text x="540" y="62" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif" font-size="13" fill="#64748b">
+    소유권·동기화 방식·수명주기에 따라 상태 관리 도구를 분리하면 복잡도가 크게 줄어듭니다
+  </text>
+
+  <!-- Left Panel: Client State -->
+  <g transform="translate(40, 86)" filter="url(#card-shadow)">
+    <rect width="470" height="334" rx="14" fill="#f8fafc" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="0" y="0" width="470" height="44" rx="14" fill="#2563eb"/>
+    <rect x="0" y="28" width="470" height="16" fill="#2563eb"/>
+    <text x="235" y="28" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">
+      클라이언트 상태 (useState / Zustand)
+    </text>
+
+    <!-- Properties -->
+    <g transform="translate(24, 62)">
+      <rect width="422" height="72" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="16" y="24" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">특성</text>
+      <text x="16" y="44" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12" fill="#334155">• 브라우저 메모리가 유일한 진실의 원천(Source of Truth)</text>
+      <text x="16" y="62" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12" fill="#334155">• 동기적 읽기/쓰기 · 항상 최신 · 타인에 의해 변하지 않음</text>
+    </g>
+
+    <!-- Visual Flow -->
+    <g transform="translate(24, 154)">
+      <rect x="0" y="0" width="132" height="68" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="66" y="28" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">UI 컴포넌트</text>
+      <text x="66" y="48" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11" fill="#64748b">클릭 · 입력 · 토글</text>
+
+      <line x1="132" y1="26" x2="178" y2="26" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+      <line x1="178" y1="42" x2="132" y2="42" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+      <rect x="182" y="0" width="240" height="68" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="302" y="26" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">useState / Zustand Store</text>
+      <text x="302" y="48" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11" fill="#1e40af">동기 업데이트 &amp; 셀렉터 구독</text>
+    </g>
+
+    <!-- Examples -->
+    <g transform="translate(24, 240)">
+      <text x="0" y="16" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">대표 예시</text>
+      <rect x="0" y="26" width="128" height="32" rx="16" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="64" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#1e3a8a">모달 열림/닫힘</text>
+      <rect x="140" y="26" width="136" height="32" rx="16" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="208" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#1e3a8a">다크/라이트 테마</text>
+      <rect x="288" y="26" width="134" height="32" rx="16" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+      <text x="355" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#1e3a8a">사이드바 · 필터 탭</text>
+    </g>
+  </g>
+
+  <!-- Divider badge -->
+  <g transform="translate(518, 224)">
+    <circle cx="22" cy="22" r="22" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="22" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#475569">VS</text>
+  </g>
+
+  <!-- Right Panel: Server State -->
+  <g transform="translate(570, 86)" filter="url(#card-shadow)">
+    <rect width="470" height="334" rx="14" fill="#f8fafc" stroke="#10b981" stroke-width="2"/>
+    <rect x="0" y="0" width="470" height="44" rx="14" fill="#059669"/>
+    <rect x="0" y="28" width="470" height="16" fill="#059669"/>
+    <text x="235" y="28" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">
+      서버 상태 (TanStack Query)
+    </text>
+
+    <!-- Properties -->
+    <g transform="translate(24, 62)">
+      <rect width="422" height="72" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+      <text x="16" y="24" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#065f46">특성</text>
+      <text x="16" y="44" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12" fill="#334155">• 원격 DB/API가 원본이며 클라이언트는 캐시 스냅샷 보유</text>
+      <text x="16" y="62" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12" fill="#334155">• 비동기 · stale 가능 · 재요청/중복 제거/무효화 관리 필요</text>
+    </g>
+
+    <!-- Visual Flow -->
+    <g transform="translate(24, 154)">
+      <rect x="0" y="0" width="110" height="68" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+      <text x="55" y="28" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#065f46">UI 컴포넌트</text>
+      <text x="55" y="48" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#64748b">useQuery()</text>
+
+      <line x1="110" y1="26" x2="142" y2="26" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+      <line x1="142" y1="42" x2="110" y2="42" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+      <rect x="146" y="0" width="138" height="68" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+      <text x="215" y="23" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#064e3b">Query Cache</text>
+      <text x="215" y="41" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="10.5" fill="#047857">staleTime · gcTime</text>
+      <text x="215" y="56" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="10.5" fill="#047857">자동 재검증/무효화</text>
+
+      <line x1="284" y1="26" x2="318" y2="26" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr-gray)"/>
+      <line x1="318" y1="42" x2="284" y2="42" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr-gray)"/>
+
+      <rect x="322" y="0" width="100" height="68" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+      <text x="372" y="28" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1e293b">API / DB</text>
+      <text x="372" y="48" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="10.5" fill="#475569">원본 데이터</text>
+    </g>
+
+    <!-- Examples -->
+    <g transform="translate(24, 240)">
+      <text x="0" y="16" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">대표 예시</text>
+      <rect x="0" y="26" width="128" height="32" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="64" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#065f46">사용자 프로필</text>
+      <rect x="140" y="26" width="136" height="32" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="208" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#065f46">게시글 · 칸반 카드</text>
+      <rect x="288" y="26" width="134" height="32" rx="16" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="355" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="11.5" fill="#065f46">검색 결과 · 알림</text>
+    </g>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="540" y="444" text-anchor="middle" font-family="system-ui, -apple-system, 'Noto Sans KR', sans-serif" font-size="12" fill="#475569">
+    권장 원칙: API 응답 데이터를 Zustand/Context에 복사하지 말고 TanStack Query에 위임하세요.
+  </text>
+</svg>
