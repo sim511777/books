@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- White background -->
+  <rect width="920" height="480" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Spring IoC / DI 컨테이너 구조 (ApplicationContext)</text>
+  <text x="460" y="54" text-anchor="middle" font-size="12" fill="#64748b">컴포넌트 스캔, 빈 등록, 생성자 기반 의존성 주입 흐름</text>
+
+  <!-- Top Row: Metadata / Bean Registration -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="76" width="230" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="155" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">컴포넌트 스캔 &amp; 설정</text>
+    <text x="155" y="122" text-anchor="middle" font-size="11" fill="#475569">@Component / @Configuration / @Bean</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="345" y="76" width="230" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="460" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">BeanDefinition 등록</text>
+    <text x="460" y="122" text-anchor="middle" font-size="11" fill="#15803d">빈 이름 · 타입 · 스코프 · 의존성 정보</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="650" y="76" width="230" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="765" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">의존성 그래프 분석</text>
+    <text x="765" y="122" text-anchor="middle" font-size="11" fill="#1d4ed8">생성 순서 결정 &amp; 순환 참조 검증</text>
+  </g>
+
+  <line x1="270" y1="109" x2="342" y2="109" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="575" y1="109" x2="647" y2="109" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Down arrows into ApplicationContext -->
+  <line x1="460" y1="142" x2="460" y2="176" stroke="#15803d" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="472" y="164" font-size="10.5" fill="#15803d" font-weight="600">빈 생성 &amp; 주입</text>
+
+  <!-- Main ApplicationContext Container -->
+  <rect x="40" y="180" width="840" height="232" rx="14" fill="#f8fafc" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 4"/>
+  <rect x="60" y="168" width="290" height="26" rx="6" fill="#16a34a"/>
+  <text x="205" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ApplicationContext (Spring IoC 컨테이너)</text>
+
+  <!-- Bean Singleton Pool label -->
+  <text x="460" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">싱글톤 빈 레지스트리 (Singleton Bean Pool) — 생성자 주입 (Constructor Injection)</text>
+
+  <!-- OrderController Bean -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="242" width="206" height="106" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="76" y="242" width="206" height="28" rx="8" fill="#dbeafe"/>
+    <text x="179" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">@RestController</text>
+    <text x="179" y="290" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">OrderController</text>
+    <text x="179" y="311" text-anchor="middle" font-size="10.5" fill="#475569">private final OrderService service;</text>
+    <text x="179" y="330" text-anchor="middle" font-size="10" fill="#2563eb">HTTP 요청/응답 처리</text>
+  </g>
+
+  <!-- OrderService Bean -->
+  <g filter="url(#shadow)">
+    <rect x="357" y="242" width="206" height="106" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <rect x="357" y="242" width="206" height="28" rx="8" fill="#dcfce7"/>
+    <text x="460" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">@Service</text>
+    <text x="460" y="290" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">OrderService</text>
+    <text x="460" y="311" text-anchor="middle" font-size="10.5" fill="#475569">private final OrderRepository repo;</text>
+    <text x="460" y="330" text-anchor="middle" font-size="10" fill="#15803d">비즈니스 로직 · @Transactional</text>
+  </g>
+
+  <!-- OrderRepository Bean -->
+  <g filter="url(#shadow)">
+    <rect x="638" y="242" width="206" height="106" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="638" y="242" width="206" height="28" rx="8" fill="#ede9fe"/>
+    <text x="741" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">@Repository</text>
+    <text x="741" y="290" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">OrderRepository</text>
+    <text x="741" y="311" text-anchor="middle" font-size="10.5" fill="#475569">JpaRepository&lt;Order, Long&gt;</text>
+    <text x="741" y="330" text-anchor="middle" font-size="10" fill="#6d28d9">영속성 계층 · DB 접근</text>
+  </g>
+
+  <!-- Injection arrows -->
+  <line x1="282" y1="295" x2="353" y2="295" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="318" y="286" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">생성자 주입</text>
+
+  <line x1="563" y1="295" x2="634" y2="295" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="599" y="286" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">생성자 주입</text>
+
+  <!-- AOP Proxy note bar inside container -->
+  <rect x="76" y="366" width="768" height="30" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="460" y="385" text-anchor="middle" font-size="11" fill="#92400e">
+    ※ BeanPostProcessor가 초기화 시점에 AOP 프록시(@Transactional, @Async, @Cacheable 등)를 감싸 빈으로 등록합니다.
+  </text>
+
+  <!-- Bottom Lifecycle Summary -->
+  <rect x="40" y="428" width="840" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="460" y="451" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">
+    빈 생명주기:  인스턴스 생성  →  의존성 주입  →  초기화 콜백(@PostConstruct)  →  사용(애플리케이션 실행)  →  소멸 콜백(@PreDestroy)
+  </text>
+</svg>
