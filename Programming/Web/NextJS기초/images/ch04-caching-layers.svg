@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="Next.js 4계층 캐싱 아키텍처 다이어그램">
+  <defs>
+    <style>
+      .title { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .zone-title { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .card-num { font-family: "Consolas", "Fira Code", monospace; font-size: 12px; font-weight: 700; }
+      .card-title { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .card-sub { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .meta-label { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #334155; }
+      .meta-val { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .code { font-family: "Consolas", "Fira Code", monospace; font-size: 10.5px; fill: #1e293b; }
+      .flow-text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-miss" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <!-- White background -->
+  <rect width="920" height="480" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="460" y="34" text-anchor="middle" class="title">Next.js App Router 4계층 캐싱 구조</text>
+  <text x="460" y="56" text-anchor="middle" class="subtitle">요청 흐름(브라우저 → 서버 → 데이터 소스)과 각 캐시 계층의 저장 대상 및 무효화 방법</text>
+
+  <!-- Client Environment Container -->
+  <rect x="28" y="84" width="208" height="296" rx="14" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+  <rect x="28" y="84" width="208" height="34" rx="12" fill="#dcfce7"/>
+  <line x1="28" y1="118" x2="236" y2="118" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="132" y="106" text-anchor="middle" class="zone-title" fill="#047857">브라우저 (Client)</text>
+
+  <!-- Layer 4: Router Cache -->
+  <rect x="44" y="138" width="176" height="222" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="56" y="150" width="60" height="20" rx="10" fill="#dcfce7"/>
+  <text x="86" y="164" text-anchor="middle" class="card-num" fill="#065f46">Layer 4</text>
+  <text x="56" y="190" class="card-title">Router Cache</text>
+  <text x="56" y="208" class="card-sub">인메모리 클라이언트 캐시</text>
+  <line x1="56" y1="220" x2="208" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="238" class="meta-label">저장 대상</text>
+  <text x="56" y="254" class="meta-val">RSC Payload (세그먼트별)</text>
+  <text x="56" y="276" class="meta-label">유지 기간</text>
+  <text x="56" y="292" class="meta-val">사용자 세션 (Next.js 15:</text>
+  <text x="56" y="306" class="meta-val">Page 기본 staleTime = 0)</text>
+  <text x="56" y="328" class="meta-label">무효화</text>
+  <text x="56" y="344" class="code">router.refresh()</text>
+
+  <!-- Server Environment Container -->
+  <rect x="266" y="84" width="626" height="296" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+  <rect x="266" y="84" width="626" height="34" rx="12" fill="#eff6ff"/>
+  <line x1="266" y1="118" x2="892" y2="118" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="579" y="106" text-anchor="middle" class="zone-title" fill="#1d4ed8">Next.js 서버 (Server Runtime)</text>
+
+  <!-- Layer 3: Full Route Cache -->
+  <rect x="284" y="138" width="182" height="222" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="296" y="150" width="60" height="20" rx="10" fill="#dbeafe"/>
+  <text x="326" y="164" text-anchor="middle" class="card-num" fill="#1e40af">Layer 3</text>
+  <text x="296" y="190" class="card-title">Full Route Cache</text>
+  <text x="296" y="208" class="card-sub">정적 라우트 결과 캐시</text>
+  <line x1="296" y1="220" x2="454" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="296" y="238" class="meta-label">저장 대상</text>
+  <text x="296" y="254" class="meta-val">렌더링된 HTML + RSC Payload</text>
+  <text x="296" y="276" class="meta-label">유지 기간</text>
+  <text x="296" y="292" class="meta-val">영구 (재배포·재검증 전까지)</text>
+  <text x="296" y="306" class="meta-val">동적 함수 사용 시 우회</text>
+  <text x="296" y="328" class="meta-label">무효화</text>
+  <text x="296" y="344" class="code">revalidatePath/Tag()</text>
+
+  <!-- Layer 1: Request Memoization -->
+  <rect x="488" y="138" width="182" height="222" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <rect x="500" y="150" width="60" height="20" rx="10" fill="#e0e7ff"/>
+  <text x="530" y="164" text-anchor="middle" class="card-num" fill="#3730a3">Layer 1</text>
+  <text x="500" y="190" class="card-title">Request Memoization</text>
+  <text x="500" y="208" class="card-sub">단일 렌더 트리 중복 제거</text>
+  <line x1="500" y1="220" x2="658" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="500" y="238" class="meta-label">저장 대상</text>
+  <text x="500" y="254" class="meta-val">동일 URL·옵션의 GET 반환값</text>
+  <text x="500" y="276" class="meta-label">유지 기간</text>
+  <text x="500" y="292" class="meta-val">단일 React 렌더링 수명</text>
+  <text x="500" y="306" class="meta-val">(요청 완료 시 즉시 소멸)</text>
+  <text x="500" y="328" class="meta-label">제어</text>
+  <text x="500" y="344" class="code">React cache() / Signal</text>
+
+  <!-- Layer 2: Data Cache -->
+  <rect x="692" y="138" width="182" height="222" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+  <rect x="704" y="150" width="60" height="20" rx="10" fill="#e0f2fe"/>
+  <text x="734" y="164" text-anchor="middle" class="card-num" fill="#075985">Layer 2</text>
+  <text x="704" y="190" class="card-title">Data Cache</text>
+  <text x="704" y="208" class="card-sub">서버 간 영구 데이터 캐시</text>
+  <line x1="704" y1="220" x2="862" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="704" y="238" class="meta-label">저장 대상</text>
+  <text x="704" y="254" class="meta-val">fetch 응답 / unstable_cache</text>
+  <text x="704" y="276" class="meta-label">유지 기간</text>
+  <text x="704" y="292" class="meta-val">Next.js 15 기본값: no-store</text>
+  <text x="704" y="306" class="meta-val">(force-cache 시 영구 저장)</text>
+  <text x="704" y="328" class="meta-label">무효화</text>
+  <text x="704" y="344" class="code">revalidate / Tag()</text>
+
+  <!-- Arrows between layers -->
+  <line x1="220" y1="248" x2="282" y2="248" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="251" y="238" text-anchor="middle" class="flow-text">MISS</text>
+
+  <line x1="466" y1="248" x2="486" y2="248" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-miss)"/>
+  <line x1="670" y1="248" x2="690" y2="248" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-miss)"/>
+
+  <!-- Bottom note bar: Data source & Next.js 15 highlight -->
+  <rect x="28" y="400" width="600" height="58" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="46" y="424" class="meta-label" fill="#9a3412">Next.js 15 핵심 변경점</text>
+  <text x="46" y="444" class="meta-val" fill="#7c2d12">fetch() 요청, GET Route Handler, Client Router Cache(페이지)의 기본 동작이 "캐시 안 함(opt-in)"으로 바뀌어 예측 가능성이 높아졌습니다.</text>
+
+  <rect x="646" y="400" width="246" height="58" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="769" y="424" text-anchor="middle" class="card-title" fill="#1e293b">Data Source (MISS 시 호출)</text>
+  <text x="769" y="443" text-anchor="middle" class="meta-val">외부 REST API · Database · CMS</text>
+
+  <!-- Arrow from Data Cache to Data Source -->
+  <line x1="783" y1="360" x2="783" y2="398" stroke="#ea580c" stroke-width="2" marker-end="url(#arr-miss)"/>
+</svg>

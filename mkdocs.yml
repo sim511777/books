@@ -114,6 +114,7 @@ nav:
       - "Electron (TypeScript)": Electron/Electron기초/00-목차.md
   - 웹 개발:
       - "React (TypeScript)": Web/React기초/00-목차.md
+      - "Next.js (TypeScript)": Web/NextJS기초/00-목차.md
       - "FastAPI (Python)": Web/FastAPI기초/00-목차.md
       - "Spring Boot (Java)": Web/SpringBoot기초/00-목차.md
       - "ASP.NET Core (C#)": Web/ASPNetCore기초/00-목차.md
