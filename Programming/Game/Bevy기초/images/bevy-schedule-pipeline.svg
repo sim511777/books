@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <filter id="card" x="-2%" y="-4%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="470" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Bevy 스케줄 실행 파이프라인</text>
+  <text x="480" y="55" text-anchor="middle" font-size="12.5" fill="#64748b">앱 시작 시 1회 실행되는 Startup 스케줄과 매 프레임 반복되는 Main Loop 스케줄</text>
+
+  <!-- Section 1: Startup -->
+  <rect x="30" y="76" width="900" height="116" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.6"/>
+  <rect x="48" y="64" width="236" height="24" rx="6" fill="#0f766e"/>
+  <text x="166" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Startup 스케줄 (앱 시작 시 1회 실행)</text>
+
+  <!-- PreStartup -->
+  <g filter="url(#card)">
+    <rect x="92" y="106" width="210" height="62" rx="9" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6"/>
+    <text x="197" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">PreStartup</text>
+    <text x="197" y="152" text-anchor="middle" font-size="11" fill="#475569">에셋/설정 선행 초기화</text>
+  </g>
+  <line x1="302" y1="137" x2="368" y2="137" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Startup -->
+  <g filter="url(#card)">
+    <rect x="374" y="106" width="210" height="62" rx="9" fill="#0f766e" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="479" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Startup</text>
+    <text x="479" y="152" text-anchor="middle" font-size="11" fill="#ccfbf1">카메라·초기 엔티티 스폰</text>
+  </g>
+  <line x1="584" y1="137" x2="650" y2="137" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- PostStartup -->
+  <g filter="url(#card)">
+    <rect x="656" y="106" width="210" height="62" rx="9" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6"/>
+    <text x="761" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">PostStartup</text>
+    <text x="761" y="152" text-anchor="middle" font-size="11" fill="#475569">초기화 직후 의존성 정리</text>
+  </g>
+
+  <!-- Transition arrow down to Main Loop -->
+  <path d="M 761 168 L 761 206 L 106 206 L 106 244" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="372" y="196" width="160" height="20" rx="10" fill="#e2e8f0"/>
+  <text x="452" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">초기화 완료 → 메인 루프 진입</text>
+
+  <!-- Section 2: Main Loop -->
+  <rect x="30" y="228" width="900" height="220" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6"/>
+  <rect x="48" y="216" width="248" height="24" rx="6" fill="#2563eb"/>
+  <text x="172" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Main Loop 스케줄 (매 프레임 반복 실행)</text>
+
+  <!-- Stage boxes (7 stages across 860px) -->
+  <!-- Box width 108, gap 14 -> 7*108 + 6*14 = 756 + 84 = 840 (start x=60) -->
+  <g filter="url(#card)">
+    <rect x="52" y="256" width="108" height="66" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="106" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">First</text>
+    <text x="106" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">시간 갱신·이벤트</text>
+  </g>
+  <line x1="160" y1="289" x2="173" y2="289" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#card)">
+    <rect x="177" y="256" width="108" height="66" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+    <text x="231" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">PreUpdate</text>
+    <text x="231" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">입력·에셋 수신</text>
+  </g>
+  <line x1="285" y1="289" x2="298" y2="289" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#card)">
+    <rect x="302" y="256" width="114" height="66" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="359" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">StateTransition</text>
+    <text x="359" y="303" text-anchor="middle" font-size="9.5" fill="#92400e">OnExit / OnEnter</text>
+  </g>
+  <line x1="416" y1="289" x2="429" y2="289" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#card)">
+    <rect x="433" y="256" width="110" height="66" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="488" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">FixedMain</text>
+    <text x="488" y="303" text-anchor="middle" font-size="9.5" fill="#5b21b6">고정 시간(64Hz)</text>
+  </g>
+  <line x1="543" y1="289" x2="556" y2="289" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#card)">
+    <rect x="560" y="256" width="108" height="66" rx="8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="614" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Update</text>
+    <text x="614" y="303" text-anchor="middle" font-size="9.5" fill="#dbeafe">핵심 게임 로직</text>
+  </g>
+  <line x1="668" y1="289" x2="681" y2="289" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#card)">
+    <rect x="685" y="256" width="108" height="66" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+    <text x="739" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">PostUpdate</text>
+    <text x="739" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">Transform 전파</text>
+  </g>
+  <line x1="793" y1="289" x2="806" y2="289" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#card)">
+    <rect x="810" y="256" width="98" height="66" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="859" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Last</text>
+    <text x="859" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">프레임 마무리</text>
+  </g>
+
+  <!-- FixedMain inner detail callout -->
+  <line x1="488" y1="322" x2="488" y2="344" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <rect x="266" y="346" width="444" height="36" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="488" y="368" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b21b6">FixedFirst → FixedPreUpdate → FixedUpdate (물리) → FixedPostUpdate → FixedLast</text>
+
+  <!-- Loop back arrow Last -> First -->
+  <path d="M 859 322 L 859 412 L 106 412 L 106 326" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-loop)"/>
+  <rect x="404" y="401" width="160" height="22" rx="11" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="484" y="416" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">다음 프레임 (Next Frame)</text>
+
+  <!-- Render note -->
+  <text x="480" y="438" text-anchor="middle" font-size="10.5" fill="#64748b">※ 렌더링은 Main World에서 추출(Extract) 후 별도의 Render World(pipelined_rendering)에서 병렬 처리됩니다.</text>
+</svg>

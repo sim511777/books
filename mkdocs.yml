@@ -154,6 +154,7 @@ nav:
       - "Unity (C#)": Game/Unity기초/00-목차.md
       - "Godot 4 (GDScript)": Game/Godot기초/00-목차.md
       - "Unreal Engine 5 (C++)": Game/Unreal기초/00-목차.md
+      - "Bevy (Rust)": Game/Bevy기초/00-목차.md
   - 모바일 앱 개발:
       - "Flutter (Dart)": Flutter/Flutter기초/00-목차.md
       - "SwiftUI (Swift)": SwiftUI/SwiftUI기초/00-목차.md

@@ -137,6 +137,7 @@
 - **[Unity (C#)로 배우는 2D/3D 게임 개발 실무](Game/Unity기초/00-목차.md)** — Unity 6 LTS와 C#으로 GameObject/Component 아키텍처, MonoBehaviour 생명주기, New Input System, 2D Sprite/Tilemap, 3D URP 라이팅, Physics, Animator, uGUI·UI Toolkit, 오디오·파티클, Prefab/ScriptableObject 설계, Addressables, Cinemachine·NavMesh, 저장 시스템, 셰이더, Profiler 최적화, 테스트·빌드와 실전 3D 액션 플랫포머까지 다룹니다.
 - **[Godot 4 (GDScript)로 배우는 2D/3D 게임 개발 실무](Game/Godot기초/00-목차.md)** — Godot 4.3+와 GDScript 정적 타입 기반으로 노드·씬 트리, 시그널 설계, 입력·캐릭터 이동, 2D `TileMapLayer`·물리, AnimationPlayer/Tween, Control UI·테마, 3D 메시·라이팅, 오디오·파티클, 커스텀 Resource·Autoload, AI 내비게이션·상태 머신, 저장/로드, 셰이더, C#/GDExtension 개요, 성능 최적화·멀티플랫폼 내보내기와 실전 2D 액션 플랫포머까지 다룹니다.
 - **[Unreal Engine 5 (C++)로 배우는 고사양 3D 게임 개발 실무](Game/Unreal기초/00-목차.md)** — UE 5.4+와 C++20 기반으로 Actor/Component·UObject 아키텍처, 리플렉션과 GC, 블루프린트/C++ 하이브리드, Enhanced Input, Gameplay Framework, 콜리전·Physics 트레이스, Animation Blueprint, UMG/CommonUI, Lumen/Nanite·머티리얼, Niagara/MetaSound, BehaviorTree/EQS/StateTree, GAS 입문, DataAsset/SaveGame/서브시스템, 멀티플레이어 네트워킹, Unreal Insights 최적화, 자동화 테스트·패키징과 실전 3인칭 액션 어드벤처까지 다룹니다.
+- **[Bevy (Rust)로 배우는 ECS 기반 게임 개발 실무](Game/Bevy기초/00-목차.md)** — Bevy 0.15+와 Rust 기반으로 ECS 아키텍처, Required Components, `Query`/필터/`Commands`, `Resource`/`Event`/`States`, 스케줄 파이프라인, 입력·카메라, 2D/3D PBR 렌더링, Transform 계층·에셋 시스템, Avian 물리, 애니메이션·오디오, Flexbox UI, 커스텀 플러그인, WGSL 셰이더, 컴파일 최적화·WASM 배포와 실전 2D 탑다운 슈터까지 다룹니다.
 
 ## 모바일 앱 개발
 
