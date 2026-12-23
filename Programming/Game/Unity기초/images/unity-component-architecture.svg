@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- White Background -->
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Unity GameObject와 Component 아키텍처</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#64748b">상속 대신 조합(Composition)을 중심으로 한 씬 · 오브젝트 · 에셋 관계도</text>
+
+  <!-- Scene Outer Box -->
+  <rect x="34" y="88" width="560" height="432" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="52" y="102" width="170" height="28" rx="6" fill="#334155"/>
+  <text x="137" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Scene (예: MainStage)</text>
+  <text x="236" y="120" font-size="11.5" fill="#475569">Hierarchy 창에 배치된 런타임 월드</text>
+
+  <!-- GameObject Container -->
+  <g filter="url(#card-shadow)">
+    <rect x="64" y="148" width="500" height="346" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <rect x="82" y="162" width="215" height="30" rx="6" fill="#2563eb"/>
+  <text x="189" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">GameObject ("Player")</text>
+  <text x="312" y="181" font-size="11" fill="#1e40af">Tag · Layer · Active 상태 보유</text>
+
+  <!-- Mandatory Transform -->
+  <g filter="url(#card-shadow)">
+    <rect x="92" y="210" width="444" height="58" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="114" y="236" font-size="14" font-weight="700" fill="#854d0e">Transform (필수 컴포넌트)</text>
+    <text x="114" y="255" font-size="11.5" fill="#713f12">Position · Rotation · Scale 및 부모-자식(Parent-Child) 계층 관리</text>
+    <rect x="444" y="222" width="76" height="24" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+    <text x="482" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">제거 불가</text>
+  </g>
+
+  <!-- Attached Components Grid -->
+  <text x="92" y="294" font-size="12" font-weight="700" fill="#1e3a8a">장착된 컴포넌트 (Components · 자유롭게 추가/제거)</text>
+
+  <!-- Collider -->
+  <g filter="url(#card-shadow)">
+    <rect x="92" y="308" width="212" height="72" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="92" y="308" width="8" height="72" rx="4" fill="#059669"/>
+    <text x="114" y="334" font-size="13.5" font-weight="700" fill="#065f46">CapsuleCollider</text>
+    <text x="114" y="352" font-size="11" fill="#475569">충돌 범위·트리거 판정</text>
+    <text x="114" y="368" font-size="10.5" fill="#059669">물리 경계 데이터</text>
+  </g>
+
+  <!-- Rigidbody -->
+  <g filter="url(#card-shadow)">
+    <rect x="324" y="308" width="212" height="72" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+    <rect x="324" y="308" width="8" height="72" rx="4" fill="#0891b2"/>
+    <text x="346" y="334" font-size="13.5" font-weight="700" fill="#155e75">Rigidbody</text>
+    <text x="346" y="352" font-size="11" fill="#475569">중력·질량·힘·속도 시뮬레이션</text>
+    <text x="346" y="368" font-size="10.5" fill="#0891b2">물리 엔진 연동</text>
+  </g>
+
+  <!-- MeshRenderer -->
+  <g filter="url(#card-shadow)">
+    <rect x="92" y="398" width="212" height="72" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+    <rect x="92" y="398" width="8" height="72" rx="4" fill="#ea580c"/>
+    <text x="114" y="424" font-size="13.5" font-weight="700" fill="#9a3412">MeshRenderer</text>
+    <text x="114" y="442" font-size="11" fill="#475569">메시·머티리얼 화면 출력</text>
+    <text x="114" y="458" font-size="10.5" fill="#ea580c">MeshFilter와 함께 동작</text>
+  </g>
+
+  <!-- Custom MonoBehaviour -->
+  <g filter="url(#card-shadow)">
+    <rect x="324" y="398" width="212" height="72" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="324" y="398" width="8" height="72" rx="4" fill="#7c3aed"/>
+    <text x="346" y="424" font-size="13.5" font-weight="700" fill="#5b21b6">PlayerController</text>
+    <text x="346" y="442" font-size="11" fill="#475569">사용자 정의 MonoBehaviour</text>
+    <text x="346" y="458" font-size="10.5" fill="#7c3aed">C# 게임 로직 스크립트</text>
+  </g>
+
+  <!-- Right Column: Project Assets -->
+  <rect x="650" y="88" width="276" height="432" rx="14" fill="#fafafa" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="668" y="102" width="166" height="28" rx="6" fill="#475569"/>
+  <text x="751" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Project 에셋 (디스크)</text>
+
+  <!-- Prefab Card -->
+  <g filter="url(#card-shadow)">
+    <rect x="676" y="164" width="224" height="132" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="788" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">Prefab (.prefab)</text>
+    <text x="788" y="214" text-anchor="middle" font-size="11.5" fill="#475569">Player.prefab</text>
+    <line x1="696" y1="228" x2="880" y2="228" stroke="#ddd6fe" stroke-width="1.5"/>
+    <text x="788" y="249" text-anchor="middle" font-size="11" fill="#334155">오브젝트 계층 + 컴포넌트 구성</text>
+    <text x="788" y="266" text-anchor="middle" font-size="11" fill="#334155">설정값을 재사용 가능한 템플릿으로 저장</text>
+    <text x="788" y="284" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c3aed">Instantiate()로 런타임 생성</text>
+  </g>
+
+  <!-- ScriptableObject Card -->
+  <g filter="url(#card-shadow)">
+    <rect x="676" y="346" width="224" height="136" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="788" y="374" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">ScriptableObject (.asset)</text>
+    <text x="788" y="396" text-anchor="middle" font-size="11.5" fill="#475569">PlayerStatsSO.asset</text>
+    <line x1="696" y1="410" x2="880" y2="410" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="788" y="431" text-anchor="middle" font-size="11" fill="#334155">최대 체력 · 이동 속도 · 공격력 등</text>
+    <text x="788" y="448" text-anchor="middle" font-size="11" fill="#334155">공유 데이터를 씬과 분리해 보관</text>
+    <text x="788" y="466" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d97706">메모리 중복 제거 · 밸런싱 용이</text>
+  </g>
+
+  <!-- Arrows connecting GameObject / Component <-> Prefab & ScriptableObject -->
+  <path d="M 564 230 L 670 230" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <rect x="577" y="198" width="84" height="24" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="619" y="214" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">생성 / 적용</text>
+
+  <path d="M 536 434 L 670 434" fill="none" stroke="#d97706" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <rect x="577" y="402" width="84" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="619" y="418" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">데이터 참조</text>
+
+  <!-- Footer -->
+  <text x="480" y="544" text-anchor="middle" font-size="11" fill="#94a3b8">Unity (C#)로 배우는 2D/3D 게임 개발 실무 · 그림 2-1</text>
+</svg>

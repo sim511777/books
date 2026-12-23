@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- White Background -->
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Unity MonoBehaviour 생명주기 루프 (Unity 6 LTS)</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#64748b">초기화 → 물리·프레임 루프 → 렌더링 → 비활성화·해제 흐름</text>
+
+  <!-- Phase 1: Initialization -->
+  <rect x="30" y="88" width="900" height="96" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="48" y="110" font-size="12" font-weight="700" fill="#1d4ed8">1단계 · 초기화 (Initialization)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="122" width="190" height="48" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="165" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Awake()</text>
+    <text x="165" y="160" text-anchor="middle" font-size="11" fill="#475569">인스턴스 생성 직후 1회</text>
+  </g>
+
+  <line x1="260" y1="146" x2="365" y2="146" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="375" y="122" width="190" height="48" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="470" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">OnEnable()</text>
+    <text x="470" y="160" text-anchor="middle" font-size="11" fill="#475569">활성화될 때마다 호출</text>
+  </g>
+
+  <line x1="565" y1="146" x2="670" y2="146" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="680" y="122" width="190" height="48" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="775" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Start()</text>
+    <text x="775" y="160" text-anchor="middle" font-size="11" fill="#475569">첫 프레임 직전 1회</text>
+  </g>
+
+  <!-- Connector to Phase 2 -->
+  <path d="M 775 170 L 775 198 L 155 198 L 155 232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Phase 2: Game Loop & Rendering -->
+  <rect x="30" y="210" width="900" height="172" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="48" y="232" font-size="12" font-weight="700" fill="#047857">2단계 · 물리 / 게임 루프 / 렌더링 (반복 실행)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="250" width="200" height="62" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <text x="155" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">FixedUpdate / Physics</text>
+    <text x="155" y="292" text-anchor="middle" font-size="11" fill="#475569">고정 간격(기본 0.02초)</text>
+    <text x="155" y="305" text-anchor="middle" font-size="10.5" fill="#059669">Rigidbody · 충돌 · 트리거</text>
+  </g>
+
+  <line x1="255" y1="281" x2="290" y2="281" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="300" y="250" width="180" height="62" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <text x="390" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Update()</text>
+    <text x="390" y="292" text-anchor="middle" font-size="11" fill="#475569">매 프레임 1회</text>
+    <text x="390" y="305" text-anchor="middle" font-size="10.5" fill="#059669">입력 · 로직 · deltaTime</text>
+  </g>
+
+  <line x1="480" y1="281" x2="515" y2="281" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="525" y="250" width="180" height="62" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <text x="615" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">LateUpdate()</text>
+    <text x="615" y="292" text-anchor="middle" font-size="11" fill="#475569">Update 완료 후 호출</text>
+    <text x="615" y="305" text-anchor="middle" font-size="10.5" fill="#059669">카메라 추적 · 후처리 보정</text>
+  </g>
+
+  <line x1="705" y1="281" x2="740" y2="281" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="750" y="250" width="155" height="62" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <text x="827" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">Rendering</text>
+    <text x="827" y="292" text-anchor="middle" font-size="11" fill="#475569">카메라 컬링 · 그리기</text>
+    <text x="827" y="305" text-anchor="middle" font-size="10.5" fill="#0d9488">URP / UI / Post-FX</text>
+  </g>
+
+  <!-- Loop back arrow -->
+  <path d="M 827 312 L 827 352 L 155 352 L 155 319" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-green)"/>
+  <rect x="395" y="340" width="170" height="22" rx="11" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="480" y="355" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">다음 프레임으로 반복</text>
+
+  <!-- Note about coroutine -->
+  <text x="480" y="374" text-anchor="middle" font-size="10.5" fill="#475569">※ 코루틴(yield return null)은 Update 이후, WaitForFixedUpdate는 물리 스텝 직후에 재개됩니다.</text>
+
+  <!-- Connector to Phase 3 -->
+  <path d="M 827 382 L 827 400 L 310 400 L 310 426" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Phase 3: Decommissioning -->
+  <rect x="30" y="408" width="900" height="102" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="48" y="430" font-size="12" font-weight="700" fill="#b91c1c">3단계 · 비활성화 및 해제 (Decommissioning)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="200" y="444" width="220" height="50" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="310" y="466" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">OnDisable()</text>
+    <text x="310" y="483" text-anchor="middle" font-size="11" fill="#475569">비활성화·파괴 전 이벤트 해제</text>
+  </g>
+
+  <line x1="420" y1="469" x2="530" y2="469" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="444" width="220" height="50" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="650" y="466" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">OnDestroy()</text>
+    <text x="650" y="483" text-anchor="middle" font-size="11" fill="#475569">오브젝트 파괴·씬 언로드 시 1회</text>
+  </g>
+
+  <!-- Re-enable loop hint -->
+  <path d="M 200 469 L 125 469 L 125 146 L 63 146" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.7"/>
+  <rect x="64" y="454" width="110" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="119" y="467" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">재활성화 시</text>
+  <text x="119" y="479" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">OnEnable() 복귀</text>
+
+  <!-- Footer -->
+  <text x="480" y="528" text-anchor="middle" font-size="11" fill="#94a3b8">Unity (C#)로 배우는 2D/3D 게임 개발 실무 · 그림 3-1</text>
+</svg>
