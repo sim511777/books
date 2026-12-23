@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="580" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Kubernetes 클러스터 아키텍처</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#64748b">컨트롤 플레인(Control Plane)과 워커 노드(Worker Node)의 핵심 컴포넌트 및 통신 구조</text>
+
+  <!-- Client / kubectl -->
+  <rect x="28" y="218" width="128" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="92" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">사용자 / CI/CD</text>
+  <text x="92" y="269" text-anchor="middle" font-size="12" fill="#475569">kubectl / API 클라이언트</text>
+  <text x="92" y="287" text-anchor="middle" font-size="11" fill="#64748b">HTTPS (REST / Watch)</text>
+
+  <!-- Control Plane Container -->
+  <rect x="200" y="88" width="320" height="404" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="200" y="88" width="320" height="40" rx="14" fill="#2563eb"/>
+  <rect x="200" y="114" width="320" height="14" fill="#2563eb"/>
+  <text x="360" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">컨트롤 플레인 (Control Plane)</text>
+
+  <!-- kube-apiserver -->
+  <rect x="224" y="148" width="272" height="72" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="360" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">kube-apiserver</text>
+  <text x="360" y="198" text-anchor="middle" font-size="11.5" fill="#475569">모든 요청의 단일 진입점 · 인증/인가 · 검증</text>
+
+  <!-- etcd -->
+  <rect x="224" y="256" width="272" height="66" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="360" y="283" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">etcd (분산 키-값 저장소)</text>
+  <text x="360" y="303" text-anchor="middle" font-size="11.5" fill="#713f12">클러스터 전체 상태 및 오브젝트 영구 저장</text>
+
+  <!-- kube-scheduler -->
+  <rect x="224" y="346" width="130" height="70" rx="9" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="289" y="373" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">kube-scheduler</text>
+  <text x="289" y="392" text-anchor="middle" font-size="11" fill="#475569">최적 노드 선정</text>
+  <text x="289" y="406" text-anchor="middle" font-size="10.5" fill="#64748b">(필터링·점수화)</text>
+
+  <!-- kube-controller-manager -->
+  <rect x="366" y="346" width="130" height="70" rx="9" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="431" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">kube-controller-</text>
+  <text x="431" y="385" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">manager</text>
+  <text x="431" y="404" text-anchor="middle" font-size="10.5" fill="#64748b">선언적 상태 조정 루프</text>
+
+  <!-- cloud-controller-manager -->
+  <rect x="224" y="432" width="272" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="360" y="452" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">cloud-controller-manager (선택)</text>
+  <text x="360" y="467" text-anchor="middle" font-size="10.5" fill="#64748b">클라우드 로드밸런서·노드·라우트 연동</text>
+
+  <!-- Worker Node 1 -->
+  <rect x="576" y="88" width="356" height="196" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="576" y="88" width="356" height="36" rx="14" fill="#16a34a"/>
+  <rect x="576" y="110" width="356" height="14" fill="#16a34a"/>
+  <text x="754" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">워커 노드 1 (Worker Node 1)</text>
+
+  <!-- Node 1 components -->
+  <rect x="594" y="138" width="102" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+  <text x="645" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">kubelet</text>
+  <text x="645" y="177" text-anchor="middle" font-size="10" fill="#475569">Pod 수명주기 관리</text>
+
+  <rect x="706" y="138" width="102" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+  <text x="757" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">kube-proxy</text>
+  <text x="757" y="177" text-anchor="middle" font-size="10" fill="#475569">네트워크 규칙 관리</text>
+
+  <rect x="818" y="138" width="96" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+  <text x="866" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">containerd</text>
+  <text x="866" y="177" text-anchor="middle" font-size="10" fill="#475569">컨테이너 런타임</text>
+
+  <!-- Node 1 Pods -->
+  <rect x="594" y="204" width="152" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="670" y="227" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Pod A</text>
+  <rect x="606" y="236" width="60" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="636" y="251" text-anchor="middle" font-size="10" fill="#166534">app</text>
+  <rect x="674" y="236" width="60" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="704" y="251" text-anchor="middle" font-size="10" fill="#166534">sidecar</text>
+
+  <rect x="762" y="204" width="152" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="838" y="227" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Pod B</text>
+  <rect x="794" y="236" width="88" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="838" y="251" text-anchor="middle" font-size="10" fill="#166534">api-server</text>
+
+  <!-- Worker Node 2 -->
+  <rect x="576" y="296" width="356" height="196" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="576" y="296" width="356" height="36" rx="14" fill="#16a34a"/>
+  <rect x="576" y="318" width="356" height="14" fill="#16a34a"/>
+  <text x="754" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">워커 노드 2 (Worker Node 2)</text>
+
+  <!-- Node 2 components -->
+  <rect x="594" y="346" width="102" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+  <text x="645" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">kubelet</text>
+  <text x="645" y="385" text-anchor="middle" font-size="10" fill="#475569">Pod 수명주기 관리</text>
+
+  <rect x="706" y="346" width="102" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+  <text x="757" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">kube-proxy</text>
+  <text x="757" y="385" text-anchor="middle" font-size="10" fill="#475569">네트워크 규칙 관리</text>
+
+  <rect x="818" y="346" width="96" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+  <text x="866" y="368" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">containerd</text>
+  <text x="866" y="385" text-anchor="middle" font-size="10" fill="#475569">컨테이너 런타임</text>
+
+  <!-- Node 2 Pods -->
+  <rect x="594" y="412" width="152" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="670" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Pod C</text>
+  <rect x="626" y="444" width="88" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="670" y="459" text-anchor="middle" font-size="10" fill="#166534">web-frontend</text>
+
+  <rect x="762" y="412" width="152" height="62" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="838" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Pod D</text>
+  <rect x="794" y="444" width="88" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="838" y="459" text-anchor="middle" font-size="10" fill="#166534">worker-job</text>
+
+  <!-- Arrows -->
+  <!-- Client -> kube-apiserver -->
+  <path d="M 156 260 L 184 260 L 184 184 L 222 184" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- kube-apiserver <-> etcd -->
+  <line x1="360" y1="220" x2="360" y2="254" stroke="#475569" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- kube-scheduler -> kube-apiserver -->
+  <path d="M 289 346 L 289 334 L 214 334 L 214 198 L 222 198" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- kube-controller-manager -> kube-apiserver -->
+  <path d="M 431 346 L 431 334 L 506 334 L 506 198 L 498 198" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- kube-apiserver -> Node 1 kubelet & kube-proxy -->
+  <path d="M 496 168 L 592 168" fill="none" stroke="#2563eb" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+
+  <!-- kube-apiserver -> Node 2 kubelet & kube-proxy -->
+  <path d="M 496 184 L 548 184 L 548 371 L 592 371" fill="none" stroke="#2563eb" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
+
+  <!-- Footer Legend -->
+  <rect x="200" y="516" width="732" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="224" y1="538" x2="262" y2="538" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="272" y="542" font-size="11.5" fill="#334155">API 통신 (HTTPS / Watch)</text>
+  <line x1="440" y1="538" x2="478" y2="538" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="488" y="542" font-size="11.5" fill="#334155">내부 상태 동기화 및 제어</text>
+  <rect x="668" y="529" width="18" height="18" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="694" y="542" font-size="11.5" fill="#334155">워크로드 실행 단위 (Pod / 컨테이너)</text>
+</svg>
