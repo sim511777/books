@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 320" width="980" height="320" font-family="'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00684A"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="980" height="320" fill="#FFFFFF" rx="8"/>
+  <rect x="1" y="1" width="978" height="318" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="8"/>
+
+  <!-- Header -->
+  <text x="490" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">MongoDB Aggregation Pipeline 데이터 처리 흐름</text>
+  <text x="490" y="60" text-anchor="middle" font-size="12.5" fill="#64748B">각 Stage는 이전 단계의 출력 문서를 스트림으로 받아 필터링 · 조인 · 펼치기 · 집계 · 정렬 · 투영을 순차 수행</text>
+
+  <!-- Pipeline Track Line -->
+  <line x1="70" y1="158" x2="910" y2="158" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Stage 0: Collection -->
+  <g filter="url(#card-shadow)">
+    <rect x="20" y="106" width="98" height="104" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
+    <rect x="20" y="106" width="98" height="28" rx="10" fill="#334155"/>
+    <rect x="20" y="122" width="98" height="12" fill="#334155"/>
+    <text x="69" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Collection</text>
+    <text x="69" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">orders</text>
+    <text x="69" y="175" text-anchor="middle" font-size="9.5" fill="#475569">원본 문서 집합</text>
+    <text x="69" y="191" text-anchor="middle" font-size="9.5" fill="#64748B">(예: 100만 건)</text>
+  </g>
+  <line x1="118" y1="158" x2="138" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 1: $match -->
+  <g filter="url(#card-shadow)">
+    <rect x="142" y="106" width="98" height="104" rx="10" fill="#ECFDF5" stroke="#00684A" stroke-width="1.6"/>
+    <rect x="142" y="106" width="98" height="28" rx="10" fill="#00684A"/>
+    <rect x="142" y="122" width="98" height="12" fill="#00684A"/>
+    <text x="191" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">$match</text>
+    <text x="191" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">조건 필터링</text>
+    <text x="191" y="175" text-anchor="middle" font-size="9.5" fill="#047857">인덱스 활용 가능</text>
+    <text x="191" y="191" text-anchor="middle" font-size="9.5" fill="#065F46">데이터 조기 축소</text>
+  </g>
+  <line x1="240" y1="158" x2="260" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 2: $lookup -->
+  <g filter="url(#card-shadow)">
+    <rect x="264" y="106" width="98" height="104" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+    <rect x="264" y="106" width="98" height="28" rx="10" fill="#1D4ED8"/>
+    <rect x="264" y="122" width="98" height="12" fill="#1D4ED8"/>
+    <text x="313" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">$lookup</text>
+    <text x="313" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">컬렉션 조인</text>
+    <text x="313" y="175" text-anchor="middle" font-size="9.5" fill="#1D4ED8">Left Outer Join</text>
+    <text x="313" y="191" text-anchor="middle" font-size="9.5" fill="#1E40AF">users / products</text>
+  </g>
+  <line x1="362" y1="158" x2="382" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 3: $unwind -->
+  <g filter="url(#card-shadow)">
+    <rect x="386" y="106" width="98" height="104" rx="10" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
+    <rect x="386" y="106" width="98" height="28" rx="10" fill="#6D28D9"/>
+    <rect x="386" y="122" width="98" height="12" fill="#6D28D9"/>
+    <text x="435" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">$unwind</text>
+    <text x="435" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#4C1D95">배열 펼치기</text>
+    <text x="435" y="175" text-anchor="middle" font-size="9.5" fill="#6D28D9">원소별 문서 분리</text>
+    <text x="435" y="191" text-anchor="middle" font-size="9.5" fill="#5B21B6">$items 배열 해제</text>
+  </g>
+  <line x1="484" y1="158" x2="504" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 4: $group -->
+  <g filter="url(#card-shadow)">
+    <rect x="508" y="106" width="98" height="104" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+    <rect x="508" y="106" width="98" height="28" rx="10" fill="#D97706"/>
+    <rect x="508" y="122" width="98" height="12" fill="#D97706"/>
+    <text x="557" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">$group</text>
+    <text x="557" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#78350F">그룹화 · 집계</text>
+    <text x="557" y="175" text-anchor="middle" font-size="9.5" fill="#B45309">$sum · $avg</text>
+    <text x="557" y="191" text-anchor="middle" font-size="9.5" fill="#92400E">$count · $push</text>
+  </g>
+  <line x1="606" y1="158" x2="626" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 5: $sort -->
+  <g filter="url(#card-shadow)">
+    <rect x="630" y="106" width="98" height="104" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+    <rect x="630" y="106" width="98" height="28" rx="10" fill="#0F766E"/>
+    <rect x="630" y="122" width="98" height="12" fill="#0F766E"/>
+    <text x="679" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">$sort</text>
+    <text x="679" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#134E4A">정렬</text>
+    <text x="679" y="175" text-anchor="middle" font-size="9.5" fill="#0F766E">오름(1) / 내림(-1)</text>
+    <text x="679" y="191" text-anchor="middle" font-size="9.5" fill="#115E59">매출액 상위 정렬</text>
+  </g>
+  <line x1="728" y1="158" x2="748" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 6: $project -->
+  <g filter="url(#card-shadow)">
+    <rect x="752" y="106" width="98" height="104" rx="10" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+    <rect x="752" y="106" width="98" height="28" rx="10" fill="#BE123C"/>
+    <rect x="752" y="122" width="98" height="12" fill="#BE123C"/>
+    <text x="801" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">$project</text>
+    <text x="801" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#881337">필드 투영 · 가공</text>
+    <text x="801" y="175" text-anchor="middle" font-size="9.5" fill="#BE123C">필드 선택 / 제외</text>
+    <text x="801" y="191" text-anchor="middle" font-size="9.5" fill="#9F1239">계산 필드 생성</text>
+  </g>
+  <line x1="850" y1="158" x2="870" y2="158" stroke="#00684A" stroke-width="2" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Stage 7: Result Documents -->
+  <g filter="url(#card-shadow)">
+    <rect x="874" y="106" width="88" height="104" rx="10" fill="#0F172A" stroke="#0F172A" stroke-width="1.6"/>
+    <text x="918" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#34D399">Result</text>
+    <text x="918" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">최종 문서</text>
+    <rect x="886" y="164" width="64" height="7" rx="2" fill="#475569"/>
+    <rect x="886" y="176" width="52" height="7" rx="2" fill="#64748B"/>
+    <rect x="886" y="188" width="58" height="7" rx="2" fill="#34D399" opacity="0.85"/>
+  </g>
+
+  <!-- Performance Hint Bar -->
+  <rect x="20" y="238" width="942" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="34" y="253" width="54" height="24" rx="5" fill="#00684A"/>
+  <text x="61" y="269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">TIP</text>
+  <text x="102" y="262" font-size="11.5" font-weight="700" fill="#0F172A">파이프라인 최적화 원칙 (MongoDB 7.0 / 8.0)</text>
+  <text x="102" y="281" font-size="11" fill="#475569">1) $match와 $sort는 가능한 파이프라인 앞단에 배치해 인덱스를 활용하세요.   2) $lookup 전 문서 수를 줄여 메모리·디스크 부하를 최소화하세요.   3) $group 결과를 정렬한 뒤 필요한 필드만 $project로 반환하세요.</text>
+</svg>

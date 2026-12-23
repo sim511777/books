@@ -123,6 +123,7 @@ nav:
       - "ASP.NET Core (C#)": Web/ASPNetCore기초/00-목차.md
   - 데이터베이스:
       - "PostgreSQL": Database/PostgreSQL기초/00-목차.md
+      - "MongoDB": Database/MongoDB기초/00-목차.md
       - "Redis": Database/Redis기초/00-목차.md
   - 클라우드와 DevOps:
       - "Docker": DevOps/Docker기초/00-목차.md

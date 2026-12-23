@@ -90,6 +90,7 @@
 ## 데이터베이스
 
 - **[PostgreSQL로 배우는 실무 데이터베이스](Database/PostgreSQL기초/00-목차.md)** — PostgreSQL 16/17 아키텍처와 데이터 타입, UPSERT/`MERGE`, CTE·윈도우 함수, JSONB·인덱스(B-Tree/GIN/GiST/BRIN), `EXPLAIN (ANALYZE, BUFFERS)`, MVCC·락·`VACUUM`, 파티셔닝, PL/pgSQL·RLS, 백업·복제·성능 튜닝(PgBouncer)까지 다룹니다.
+- **[MongoDB로 배우는 문서 지향 NoSQL 실무](Database/MongoDB기초/00-목차.md)** — MongoDB 7.0/8.0 아키텍처와 BSON 모델, CRUD·업데이트 연산자, 스키마 설계 패턴(Bucket/Outlier/Computed/Subset), 복합 인덱스·ESR 규칙, Aggregation Pipeline(`$lookup`/`$facet`/`$setWindowFields`), 다중 문서 트랜잭션, Change Streams·시계열 컬렉션, 전문 검색·벡터 검색, Replica Set/Sharding, 보안·모니터링·백업과 실전 이커머스 데이터 플랫폼까지 다룹니다.
 - **[Redis로 배우는 인메모리 데이터 저장소 실무](Database/Redis기초/00-목차.md)** — Redis 7.x 단일 스레드 이벤트 루프, String/Hash/List/Set/Sorted Set/Bitmap/HyperLogLog/Geo, 캐싱 전략과 장애 대응(Stampede/Penetration/Avalanche), 세션·레이트 리미팅·분산 락, Lua 스크립트·Streams, RDB/AOF·Eviction, Sentinel/Cluster 운영과 실전 선착순 주문 프로젝트까지 다룹니다.
 
 ## 클라우드와 DevOps
