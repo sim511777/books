@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#333"/>
+    </marker>
+    <marker id="sig" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#d6336c"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Godot SceneTree 구조</text>
+
+  <rect x="350" y="50" width="200" height="40" rx="8" fill="#e7f1ff" stroke="#2f6fdb" stroke-width="2"/>
+  <text x="450" y="76" text-anchor="middle" font-size="15" fill="#123">SceneTree (메인 루프)</text>
+
+  <rect x="350" y="120" width="200" height="40" rx="8" fill="#e7f1ff" stroke="#2f6fdb" stroke-width="2"/>
+  <text x="450" y="146" text-anchor="middle" font-size="15" fill="#123">root (Viewport)</text>
+
+  <rect x="350" y="190" width="200" height="40" rx="8" fill="#fff4d6" stroke="#e0a100" stroke-width="2"/>
+  <text x="450" y="216" text-anchor="middle" font-size="15" fill="#321">Main 씬 (현재 씬)</text>
+
+  <rect x="60" y="290" width="170" height="44" rx="8" fill="#e6f7ea" stroke="#2f9e44" stroke-width="2"/>
+  <text x="145" y="317" text-anchor="middle" font-size="15" fill="#132">Node2D (월드 2D)</text>
+
+  <rect x="365" y="290" width="170" height="44" rx="8" fill="#f1e8ff" stroke="#7048e8" stroke-width="2"/>
+  <text x="450" y="317" text-anchor="middle" font-size="15" fill="#213">Node3D (월드 3D)</text>
+
+  <rect x="670" y="290" width="170" height="44" rx="8" fill="#ffe8e8" stroke="#e03131" stroke-width="2"/>
+  <text x="755" y="317" text-anchor="middle" font-size="15" fill="#312">Control (UI)</text>
+
+  <rect x="20" y="410" width="150" height="70" rx="8" fill="#ffffff" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="95" y="435" text-anchor="middle" font-size="14" font-weight="bold" fill="#132">Player.tscn</text>
+  <text x="95" y="455" text-anchor="middle" font-size="12" fill="#333">CharacterBody2D</text>
+  <text x="95" y="472" text-anchor="middle" font-size="12" fill="#333">(인스턴스 씬)</text>
+
+  <rect x="200" y="410" width="150" height="70" rx="8" fill="#ffffff" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="275" y="435" text-anchor="middle" font-size="14" font-weight="bold" fill="#132">Enemy.tscn</text>
+  <text x="275" y="455" text-anchor="middle" font-size="12" fill="#333">CharacterBody2D</text>
+  <text x="275" y="472" text-anchor="middle" font-size="12" fill="#333">(인스턴스 씬)</text>
+
+  <rect x="400" y="410" width="150" height="50" rx="8" fill="#ffffff" stroke="#7048e8" stroke-width="2"/>
+  <text x="475" y="440" text-anchor="middle" font-size="13" fill="#213">MeshInstance3D</text>
+
+  <rect x="690" y="410" width="150" height="50" rx="8" fill="#ffffff" stroke="#e03131" stroke-width="2"/>
+  <text x="765" y="440" text-anchor="middle" font-size="13" fill="#312">Label (HUD 점수)</text>
+
+  <g stroke="#333" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="450" y1="90" x2="450" y2="118"/>
+    <line x1="450" y1="160" x2="450" y2="188"/>
+    <path d="M430,230 L145,288"/>
+    <line x1="450" y1="230" x2="450" y2="288"/>
+    <path d="M470,230 L755,288"/>
+    <path d="M110,334 L95,408"/>
+    <path d="M180,334 L275,408"/>
+    <line x1="450" y1="334" x2="475" y2="408"/>
+    <line x1="755" y1="334" x2="765" y2="408"/>
+  </g>
+
+  <g stroke="#d6336c" stroke-width="2.5" fill="none" marker-end="url(#sig)">
+    <path d="M170,445 C190,520 600,540 700,462" />
+    <path d="M200,430 C185,400 185,400 170,430" stroke-dasharray="3,3"/>
+  </g>
+  <text x="440" y="535" text-anchor="middle" font-size="13" fill="#d6336c">시그널: Player.health_changed → HUD Label 갱신</text>
+  <text x="450" y="552" text-anchor="middle" font-size="11" fill="#666">실선 화살표 = 부모→자식, 점선 상자 = 인스턴스된 서브 씬, 분홍 화살표 = 시그널</text>
+</svg>

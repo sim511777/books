@@ -135,6 +135,7 @@
 - **[raylib로 배우는 게임 프로그래밍](Raylib/Raylib기초/00-목차.md)** — C 언어 기반의 간단하고 빠른 게임/그래픽스 라이브러리 raylib로 게임 루프, 입력 처리, 텍스처/애니메이션, 충돌 감지, 오디오, 2D/3D 카메라, 셰이더, 게임 상태 관리, 파티클, 실전 미니 게임 제작까지 다룹니다.
 - **[MonoGame으로 배우는 C# 게임 프로그래밍](MonoGame/MonoGame기초/00-목차.md)** — XNA의 정신을 계승한 C#/.NET 기반 크로스플랫폼 게임 프레임워크 MonoGame으로 Game 클래스 수명주기, 콘텐츠 파이프라인, SpriteBatch, 입력 처리, 충돌 감지, 오디오, 카메라, 3D 기초, 게임 상태 관리, 실전 미니 게임 제작까지 다룹니다.
 - **[Unity (C#)로 배우는 2D/3D 게임 개발 실무](Game/Unity기초/00-목차.md)** — Unity 6 LTS와 C#으로 GameObject/Component 아키텍처, MonoBehaviour 생명주기, New Input System, 2D Sprite/Tilemap, 3D URP 라이팅, Physics, Animator, uGUI·UI Toolkit, 오디오·파티클, Prefab/ScriptableObject 설계, Addressables, Cinemachine·NavMesh, 저장 시스템, 셰이더, Profiler 최적화, 테스트·빌드와 실전 3D 액션 플랫포머까지 다룹니다.
+- **[Godot 4 (GDScript)로 배우는 2D/3D 게임 개발 실무](Game/Godot기초/00-목차.md)** — Godot 4.3+와 GDScript 정적 타입 기반으로 노드·씬 트리, 시그널 설계, 입력·캐릭터 이동, 2D `TileMapLayer`·물리, AnimationPlayer/Tween, Control UI·테마, 3D 메시·라이팅, 오디오·파티클, 커스텀 Resource·Autoload, AI 내비게이션·상태 머신, 저장/로드, 셰이더, C#/GDExtension 개요, 성능 최적화·멀티플랫폼 내보내기와 실전 2D 액션 플랫포머까지 다룹니다.
 
 ## 모바일 앱 개발
 
