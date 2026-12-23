@@ -114,6 +114,7 @@ nav:
       - "Electron (TypeScript)": Electron/Electron기초/00-목차.md
   - 데이터베이스:
       - "PostgreSQL": Database/PostgreSQL기초/00-목차.md
+      - "Redis": Database/Redis기초/00-목차.md
   - 클라우드와 DevOps:
       - "Docker": DevOps/Docker기초/00-목차.md
   - 개발 도구와 환경:

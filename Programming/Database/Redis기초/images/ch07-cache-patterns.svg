@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="Segoe UI, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- White background -->
+  <rect width="920" height="500" fill="#ffffff"/>
+
+  <!-- Main Title -->
+  <text x="460" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">주요 캐싱 패턴 4가지 비교 (읽기 / 쓰기 전략)</text>
+  <text x="460" y="52" text-anchor="middle" font-size="12" fill="#64748b">Cache-Aside · Read-Through · Write-Through · Write-Back (Write-Behind)</text>
+
+  <!-- ==================== 1. Cache-Aside (Top Left) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="72" width="424" height="194" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+  </g>
+  <rect x="24" y="72" width="424" height="32" rx="12" fill="#dbeafe"/>
+  <rect x="24" y="92" width="424" height="12" fill="#dbeafe"/>
+  <text x="42" y="93" font-size="13.5" font-weight="700" fill="#1e3a8a">1. Cache-Aside (Lazy Loading)</text>
+  <text x="432" y="93" text-anchor="end" font-size="10.5" font-weight="600" fill="#2563eb">실무 최다 사용</text>
+
+  <!-- Boxes -->
+  <rect x="44" y="138" width="84" height="44" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="86" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">App</text>
+
+  <rect x="194" y="122" width="90" height="40" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="239" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Redis</text>
+
+  <rect x="336" y="158" width="90" height="44" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="381" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">DB</text>
+
+  <!-- Arrows -->
+  <line x1="128" y1="146" x2="191" y2="136" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <text x="158" y="131" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e40af">① 조회</text>
+
+  <line x1="191" y1="150" x2="128" y2="160" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-b)"/>
+  <text x="159" y="167" text-anchor="middle" font-size="9" fill="#475569">Miss</text>
+
+  <line x1="128" y1="176" x2="333" y2="188" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <text x="239" y="198" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e40af">② Miss 시 DB 조회</text>
+
+  <path d="M 86 138 Q 130 108 192 126" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arr-b)"/>
+  <text x="145" y="114" text-anchor="middle" font-size="9.5" fill="#1e40af">③ SET (TTL)</text>
+
+  <!-- Summary text -->
+  <text x="44" y="232" font-size="10.5" fill="#334155">• 앱이 캐시와 DB를 직접 제어 (장애 시 DB 폴백 용이)</text>
+  <text x="44" y="250" font-size="10.5" fill="#475569">• 단점: 첫 요청 지연(Cold Miss), 캐시-DB 정합성 관리 필요</text>
+
+  <!-- ==================== 2. Read-Through (Top Right) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="472" y="72" width="424" height="194" rx="12" fill="#f8fafc" stroke="#86efac" stroke-width="1.5"/>
+  </g>
+  <rect x="472" y="72" width="424" height="32" rx="12" fill="#dcfce7"/>
+  <rect x="472" y="92" width="424" height="12" fill="#dcfce7"/>
+  <text x="490" y="93" font-size="13.5" font-weight="700" fill="#166534">2. Read-Through</text>
+  <text x="880" y="93" text-anchor="end" font-size="10.5" font-weight="600" fill="#15803d">캐시 계층 추상화</text>
+
+  <!-- Boxes -->
+  <rect x="496" y="142" width="84" height="44" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="538" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">App</text>
+
+  <rect x="642" y="142" width="96" height="44" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="690" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Cache Layer</text>
+  <text x="690" y="177" text-anchor="middle" font-size="9.5" fill="#b91c1c">(Redis + Loader)</text>
+
+  <rect x="794" y="142" width="84" height="44" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="836" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">DB</text>
+
+  <!-- Arrows -->
+  <line x1="580" y1="158" x2="639" y2="158" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <text x="610" y="150" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">① 조회</text>
+
+  <line x1="738" y1="156" x2="791" y2="156" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <text x="764" y="148" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">② Miss 시</text>
+
+  <line x1="791" y1="172" x2="738" y2="172" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-g)"/>
+  <text x="764" y="186" text-anchor="middle" font-size="9" fill="#475569">③ 적재</text>
+
+  <line x1="639" y1="174" x2="580" y2="174" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-g)"/>
+  <text x="610" y="188" text-anchor="middle" font-size="9" fill="#475569">④ 반환</text>
+
+  <!-- Summary text -->
+  <text x="492" y="232" font-size="10.5" fill="#334155">• 앱은 캐시만 호출하고, 캐시 계층이 DB 조회·적재를 대행</text>
+  <text x="492" y="250" font-size="10.5" fill="#475569">• 단점: 별도 프록시/라이브러리 필요, 캐시 장애 영향 큼</text>
+
+  <!-- ==================== 3. Write-Through (Bottom Left) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="282" width="424" height="194" rx="12" fill="#f8fafc" stroke="#fcd34d" stroke-width="1.5"/>
+  </g>
+  <rect x="24" y="282" width="424" height="32" rx="12" fill="#fef3c7"/>
+  <rect x="24" y="302" width="424" height="12" fill="#fef3c7"/>
+  <text x="42" y="303" font-size="13.5" font-weight="700" fill="#92400e">3. Write-Through</text>
+  <text x="432" y="303" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">높은 정합성</text>
+
+  <!-- Boxes -->
+  <rect x="44" y="352" width="84" height="44" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="86" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">App</text>
+
+  <rect x="190" y="352" width="96" height="44" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="238" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Cache Layer</text>
+  <text x="238" y="387" text-anchor="middle" font-size="9.5" fill="#b91c1c">(Redis)</text>
+
+  <rect x="342" y="352" width="84" height="44" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="384" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">DB</text>
+
+  <!-- Arrows -->
+  <line x1="128" y1="366" x2="187" y2="366" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-o)"/>
+  <text x="157" y="358" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">① 쓰기</text>
+
+  <line x1="286" y1="366" x2="339" y2="366" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-o)"/>
+  <text x="312" y="358" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">② 동기 쓰기</text>
+
+  <line x1="339" y1="384" x2="131" y2="384" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-o)"/>
+  <text x="238" y="410" text-anchor="middle" font-size="9.5" fill="#78350f">③ 캐시·DB 모두 성공 후 완료 응답</text>
+
+  <!-- Summary text -->
+  <text x="44" y="442" font-size="10.5" fill="#334155">• 쓰기 시 캐시와 DB를 동시에 갱신해 항상 최신 상태 유지</text>
+  <text x="44" y="460" font-size="10.5" fill="#475569">• 단점: 모든 쓰기에 지연 추가, 읽지 않을 데이터도 캐시에 적재</text>
+
+  <!-- ==================== 4. Write-Back (Bottom Right) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="472" y="282" width="424" height="194" rx="12" fill="#f8fafc" stroke="#c4b5fd" stroke-width="1.5"/>
+  </g>
+  <rect x="472" y="282" width="424" height="32" rx="12" fill="#ede9fe"/>
+  <rect x="472" y="302" width="424" height="12" fill="#ede9fe"/>
+  <text x="490" y="303" font-size="13.5" font-weight="700" fill="#5b21b6">4. Write-Back (Write-Behind)</text>
+  <text x="880" y="303" text-anchor="end" font-size="10.5" font-weight="600" fill="#6d28d9">최고 쓰기 성능</text>
+
+  <!-- Boxes -->
+  <rect x="496" y="352" width="84" height="44" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="538" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">App</text>
+
+  <rect x="642" y="352" width="96" height="44" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="690" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Cache / Queue</text>
+  <text x="690" y="387" text-anchor="middle" font-size="9.5" fill="#b91c1c">(Redis)</text>
+
+  <rect x="794" y="352" width="84" height="44" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="836" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">DB</text>
+
+  <!-- Arrows -->
+  <line x1="580" y1="366" x2="639" y2="366" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <text x="610" y="358" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5b21b6">① 쓰기</text>
+
+  <line x1="639" y1="382" x2="580" y2="382" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-p)"/>
+  <text x="610" y="397" text-anchor="middle" font-size="9" fill="#6d28d9">② 즉시 응답</text>
+
+  <line x1="738" y1="374" x2="791" y2="374" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-p)"/>
+  <text x="765" y="364" text-anchor="middle" font-size="9" font-weight="600" fill="#5b21b6">③ 비동기</text>
+  <text x="765" y="390" text-anchor="middle" font-size="8.8" fill="#6d28d9">배치 반영</text>
+
+  <!-- Summary text -->
+  <text x="492" y="442" font-size="10.5" fill="#334155">• 캐시에만 쓰고 즉시 응답, 일정 주기로 DB에 일괄 반영</text>
+  <text x="492" y="460" font-size="10.5" fill="#475569">• 단점: DB 반영 전 캐시 장애 시 데이터 유실 위험 (조회수·로그 적합)</text>
+</svg>
