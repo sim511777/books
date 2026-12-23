@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Vue 3 반응성 시스템 동작 흐름도">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f9e6b"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#35495e"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 20px; font-weight: 700; fill: #1e293b; }
+    .subtitle { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 13px; fill: #64748b; }
+    .box-title { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+    .box-sub { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 12px; fill: #475569; }
+    .code { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 12px; fill: #0f766e; font-weight: 600; }
+    .label { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 600; }
+    .phase { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; }
+    .legend { font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+
+  <!-- White Background -->
+  <rect width="960" height="440" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="38" text-anchor="middle" class="title">Vue 3 반응성 시스템 (Proxy 기반 track / trigger)</text>
+  <text x="480" y="60" text-anchor="middle" class="subtitle">의존성 자동 추적(track)과 정밀한 변경 알림(trigger)을 통한 효율적인 DOM 패치</text>
+
+  <!-- Phase 1 Background Band -->
+  <rect x="28" y="84" width="904" height="130" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <rect x="44" y="96" width="176" height="24" rx="12" fill="#2f9e6b"/>
+  <text x="132" y="112" text-anchor="middle" class="phase" fill="#ffffff">1단계: 초기 실행 &amp; 의존성 추적</text>
+
+  <!-- Box 1: ref / reactive Proxy -->
+  <rect x="48" y="132" width="190" height="66" rx="10" fill="#ffffff" stroke="#42b883" stroke-width="2" filter="url(#shadow)"/>
+  <text x="143" y="156" text-anchor="middle" class="box-title">반응형 상태 (Proxy)</text>
+  <text x="143" y="176" text-anchor="middle" class="code">ref() / reactive()</text>
+  <text x="143" y="191" text-anchor="middle" class="box-sub">속성 읽기(get) 가로채기</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="238" y1="165" x2="294" y2="165" stroke="#2f9e6b" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="266" y="156" text-anchor="middle" class="label" fill="#2f9e6b">get()</text>
+
+  <!-- Box 2: track (Dependency) -->
+  <rect x="298" y="132" width="190" height="66" rx="10" fill="#ffffff" stroke="#42b883" stroke-width="2" filter="url(#shadow)"/>
+  <text x="393" y="156" text-anchor="middle" class="box-title">track (의존성 수집)</text>
+  <text x="393" y="176" text-anchor="middle" class="code">WeakMap → Map → Set</text>
+  <text x="393" y="191" text-anchor="middle" class="box-sub">현재 실행 중인 Effect 등록</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="488" y1="165" x2="544" y2="165" stroke="#2f9e6b" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="516" y="156" text-anchor="middle" class="label" fill="#2f9e6b">구독</text>
+
+  <!-- Box 3: render / computed -->
+  <rect x="548" y="132" width="190" height="66" rx="10" fill="#ffffff" stroke="#35495e" stroke-width="2" filter="url(#shadow)"/>
+  <text x="643" y="156" text-anchor="middle" class="box-title">render / computed</text>
+  <text x="643" y="176" text-anchor="middle" class="code">ReactiveEffect</text>
+  <text x="643" y="191" text-anchor="middle" class="box-sub">캐싱된 계산값 &amp; VNode 생성</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="738" y1="165" x2="782" y2="165" stroke="#35495e" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 4: Initial DOM -->
+  <rect x="786" y="132" width="128" height="66" rx="10" fill="#ffffff" stroke="#35495e" stroke-width="2" filter="url(#shadow)"/>
+  <text x="850" y="159" text-anchor="middle" class="box-title">초기 DOM</text>
+  <text x="850" y="179" text-anchor="middle" class="box-sub">브라우저 마운트</text>
+
+  <!-- Phase 2 Background Band -->
+  <rect x="28" y="242" width="904" height="136" rx="12" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <rect x="44" y="254" width="188" height="24" rx="12" fill="#d97706"/>
+  <text x="138" y="270" text-anchor="middle" class="phase" fill="#ffffff">2단계: 상태 변경 &amp; 화면 갱신</text>
+
+  <!-- Box 5: State Change -->
+  <rect x="48" y="294" width="190" height="66" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <text x="143" y="318" text-anchor="middle" class="box-title">상태 변경 (set)</text>
+  <text x="143" y="338" text-anchor="middle" class="code">count.value++</text>
+  <text x="143" y="353" text-anchor="middle" class="box-sub">이벤트·API 응답 등으로 수정</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="238" y1="327" x2="294" y2="327" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="266" y="318" text-anchor="middle" class="label" fill="#b45309">set()</text>
+
+  <!-- Box 6: trigger -->
+  <rect x="298" y="294" width="190" height="66" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <text x="393" y="318" text-anchor="middle" class="box-title">trigger (변경 알림)</text>
+  <text x="393" y="338" text-anchor="middle" class="code">queueJob(effect)</text>
+  <text x="393" y="353" text-anchor="middle" class="box-sub">의존 Effect만 마이크로태스크 큐</text>
+
+  <!-- Arrow 6 -> 7 -->
+  <line x1="488" y1="327" x2="544" y2="327" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="516" y="318" text-anchor="middle" class="label" fill="#b45309">재실행</text>
+
+  <!-- Box 7: Re-render & Diff -->
+  <rect x="548" y="294" width="190" height="66" rx="10" fill="#ffffff" stroke="#35495e" stroke-width="2" filter="url(#shadow)"/>
+  <text x="643" y="318" text-anchor="middle" class="box-title">가상 DOM 비교 (Diff)</text>
+  <text x="643" y="338" text-anchor="middle" class="code">patch(oldVNode, new)</text>
+  <text x="643" y="353" text-anchor="middle" class="box-sub">PatchFlag로 동적 노드만 탐색</text>
+
+  <!-- Arrow 7 -> 8 -->
+  <line x1="738" y1="327" x2="782" y2="327" stroke="#35495e" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 8: DOM Patch -->
+  <rect x="786" y="294" width="128" height="66" rx="10" fill="#eaf7f1" stroke="#2f9e6b" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="850" y="321" text-anchor="middle" class="box-title">DOM 패치</text>
+  <text x="850" y="341" text-anchor="middle" class="box-sub">변경 부분만 최소 반영</text>
+
+  <!-- Vertical dashed connection between track and trigger -->
+  <line x1="393" y1="198" x2="393" y2="290" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-slate)"/>
+  <rect x="333" y="218" width="120" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="393" y="232" text-anchor="middle" class="label" fill="#475569">의존성 맵(deps) 조회</text>
+
+  <!-- Footer Legend -->
+  <rect x="28" y="394" width="904" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="52" cy="409" r="5" fill="#42b883"/>
+  <text x="64" y="413" class="legend">반응성 코어 (Proxy get / track)</text>
+  <circle cx="290" cy="409" r="5" fill="#d97706"/>
+  <text x="302" y="413" class="legend">변경 감지 및 스케줄러 (Proxy set / trigger)</text>
+  <circle cx="590" cy="409" r="5" fill="#35495e"/>
+  <text x="602" y="413" class="legend">렌더러 &amp; 가상 DOM (computed / patch)</text>
+</svg>
