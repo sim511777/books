@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="PyTorch 표준 학습 루프 다이어그램">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="340" fill="#FFFFFF" rx="12"/>
+  <rect x="16" y="16" width="1088" height="308" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+
+  <!-- Title -->
+  <text x="560" y="50" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700" fill="#0F172A">PyTorch 표준 학습 루프 (Training &amp; Validation Loop)</text>
+  <text x="560" y="72" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" fill="#475569">에폭(Epoch)마다 미니배치 단위로 순전파 · 손실 계산 · 역전파 · 파라미터 갱신을 반복한 뒤 검증 및 체크포인트 저장</text>
+
+  <!-- Row 1: Main Loop Group -->
+  <rect x="34" y="96" width="888" height="148" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="6,4" stroke-width="1.5" rx="10"/>
+  <text x="50" y="116" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12" font-weight="600" fill="#2563EB">train() 모드 · 미니배치 반복 (for x, y in train_loader)</text>
+
+  <!-- Box 1: DataLoader -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="132" width="124" height="82" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="110" y="159" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">1. DataLoader</text>
+    <text x="110" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#1E40AF">(x, y).to(device)</text>
+    <text x="110" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">배치 로딩 · 전처리</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="172" y1="173" x2="196" y2="173" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 2: Forward -->
+  <g filter="url(#shadow)">
+    <rect x="198" y="132" width="126" height="82" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+    <text x="261" y="159" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#312E81">2. Forward</text>
+    <text x="261" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#3730A3">logits = model(x)</text>
+    <text x="261" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">연산 그래프 생성</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="324" y1="173" x2="348" y2="173" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 3: Loss -->
+  <g filter="url(#shadow)">
+    <rect x="350" y="132" width="124" height="82" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="412" y="159" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#7F1D1D">3. Loss 계산</text>
+    <text x="412" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#991B1B">criterion(logits, y)</text>
+    <text x="412" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">스칼라 손실 측정</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="474" y1="173" x2="498" y2="173" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Box 4: zero_grad -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="132" width="124" height="82" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+    <text x="562" y="159" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#7C2D12">4. 기울기 초기화</text>
+    <text x="562" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#9A3412">zero_grad()</text>
+    <text x="562" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">누적 grad 방지</text>
+  </g>
+
+  <!-- Arrow 4->5 -->
+  <line x1="624" y1="173" x2="648" y2="173" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Box 5: backward -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="132" width="124" height="82" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+    <text x="712" y="159" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#713F12">5. 역전파</text>
+    <text x="712" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#854D0E">loss.backward()</text>
+    <text x="712" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">Autograd 미분</text>
+  </g>
+
+  <!-- Arrow 5->6 -->
+  <line x1="774" y1="173" x2="798" y2="173" stroke="#EA580C" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Box 6: optimizer.step -->
+  <g filter="url(#shadow)">
+    <rect x="800" y="132" width="110" height="82" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+    <text x="855" y="159" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#14532D">6. 가중치 갱신</text>
+    <text x="855" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#166534">optimizer.step()</text>
+    <text x="855" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">파라미터 업데이트</text>
+  </g>
+
+  <!-- Feedback Loop Arrow: step -> DataLoader -->
+  <path d="M 855 214 L 855 234 L 110 234 L 110 216" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-slate)"/>
+  <rect x="392" y="224" width="176" height="18" fill="#FFFFFF"/>
+  <text x="480" y="237" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">다음 미니배치 반복 (Gradient Accumulation 가능)</text>
+
+  <!-- Arrow 6 -> Validation & Checkpoint -->
+  <line x1="922" y1="173" x2="948" y2="173" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Box 7: Validation & Checkpoint -->
+  <g filter="url(#shadow)">
+    <rect x="950" y="114" width="136" height="118" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.8"/>
+    <text x="1018" y="140" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">7. 검증 &amp; 저장</text>
+    <text x="1018" y="162" text-anchor="middle" font-family="Consolas, monospace" font-size="10.8" fill="#334155">model.eval()</text>
+    <text x="1018" y="179" text-anchor="middle" font-family="Consolas, monospace" font-size="10.8" fill="#334155">torch.inference_mode()</text>
+    <text x="1018" y="198" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#475569">성능 평가 · 스케줄러</text>
+    <text x="1018" y="216" text-anchor="middle" font-family="Consolas, monospace" font-size="10.8" fill="#1D4ED8">torch.save(ckpt)</text>
+  </g>
+
+  <!-- Bottom Legend / Key Notes -->
+  <rect x="34" y="264" width="1052" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="58" cy="286" r="6" fill="#2563EB"/>
+  <text x="72" y="290" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12" fill="#334155">순전파 (Forward Pass): 입력 텐서가 계층을 통과하며 동적 연산 그래프(DAG)를 구성</text>
+  <circle cx="510" cy="286" r="6" fill="#EA580C"/>
+  <text x="524" y="290" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12" fill="#334155">역전파 (Backward Pass): Autograd가 연쇄법칙으로 ∇Loss를 계산 후 파라미터 갱신</text>
+  <text x="1068" y="290" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#64748B">PyTorch 2.4+</text>
+</svg>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="Transformer 인코더 블록 아키텍처 다이어그램">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="560" fill="#FFFFFF" rx="12"/>
+  <rect x="16" y="16" width="888" height="528" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" rx="10"/>
+
+  <!-- Title -->
+  <text x="460" y="48" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700" fill="#0F172A">Transformer 기본 아키텍처 (Self-Attention 블록)</text>
+  <text x="460" y="70" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" fill="#475569">토큰 임베딩과 위치 인코딩 결합 후, Multi-Head Self-Attention과 Feed Forward 계층을 잔차 연결(Residual)로 N회 적층</text>
+
+  <!-- Left Flow: Bottom-to-Top Representation -->
+  <!-- Input Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="468" width="260" height="48" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="245" y="490" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">입력 토큰 ID 시퀀스</text>
+    <text x="245" y="507" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#1E40AF">shape: (batch, seq_len)</text>
+  </g>
+
+  <!-- Arrow Input -> Embed -->
+  <line x1="245" y1="468" x2="245" y2="442" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Token Embedding + Positional Encoding -->
+  <g filter="url(#card-shadow)">
+    <rect x="95" y="388" width="300" height="52" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+    <text x="245" y="411" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#312E81">Token Embedding + Positional Encoding</text>
+    <text x="245" y="429" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#3730A3">shape: (batch, seq_len, d_model)</text>
+  </g>
+
+  <!-- Outer Block Container (× N) -->
+  <rect x="52" y="138" width="398" height="230" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-dasharray="6,4" stroke-width="1.6"/>
+  <rect x="380" y="126" width="54" height="22" rx="6" fill="#334155"/>
+  <text x="407" y="141" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">× N</text>
+
+  <!-- Arrow Embed -> MHA -->
+  <line x1="245" y1="388" x2="245" y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Multi-Head Self-Attention -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="294" width="260" height="52" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+    <text x="245" y="317" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#7C2D12">Multi-Head Self-Attention</text>
+    <text x="245" y="335" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#9A3412">Q, K, V 투영 · Scaled Dot-Product</text>
+  </g>
+
+  <!-- Residual Connection 1 -->
+  <path d="M 245 364 L 78 364 L 78 265 L 112 265" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <circle cx="245" cy="364" r="3.5" fill="#059669"/>
+  <text x="72" y="318" text-anchor="end" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" font-weight="600" fill="#047857" transform="rotate(-90 72 318)">잔차 연결</text>
+
+  <!-- Arrow MHA -> Add & Norm 1 -->
+  <line x1="245" y1="294" x2="245" y2="282" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Add & Norm 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="248" width="260" height="32" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+    <text x="245" y="269" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">Add &amp; Norm (LayerNorm)</text>
+  </g>
+
+  <!-- Arrow Add & Norm 1 -> FFN -->
+  <line x1="245" y1="248" x2="245" y2="226" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Feed Forward -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="182" width="260" height="42" rx="8" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.8"/>
+    <text x="245" y="201" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#713F12">Feed Forward (MLP)</text>
+    <text x="245" y="216" text-anchor="middle" font-family="Consolas, monospace" font-size="10.8" fill="#854D0E">Linear → GELU/ReLU → Linear</text>
+  </g>
+
+  <!-- Residual Connection 2 -->
+  <path d="M 245 236 L 78 236 L 78 160 L 112 160" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <circle cx="245" cy="236" r="3.5" fill="#059669"/>
+
+  <!-- Arrow FFN -> Add & Norm 2 -->
+  <line x1="245" y1="182" x2="245" y2="177" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Add & Norm 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="144" width="260" height="32" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+    <text x="245" y="165" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">Add &amp; Norm (LayerNorm)</text>
+  </g>
+
+  <!-- Arrow Add & Norm 2 -> Linear Head -->
+  <line x1="245" y1="144" x2="245" y2="122" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- Linear Head -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="84" width="260" height="36" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="245" y="107" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" font-weight="700" fill="#7F1D1D">Linear Head → 분류 / 토큰 로짓</text>
+  </g>
+
+  <!-- Right Panel: Scaled Dot-Product Attention Detail -->
+  <rect x="492" y="138" width="380" height="378" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="682" y="168" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="15" font-weight="700" fill="#0F172A">핵심 연산: Scaled Dot-Product Attention</text>
+
+  <!-- Formula Box -->
+  <rect x="518" y="186" width="328" height="58" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="682" y="211" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1E293B">Attention(Q, K, V) =</text>
+  <text x="682" y="232" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#0F172A">softmax((Q · Kᵀ) / √d_k) · V</text>
+
+  <!-- Q, K, V Step Diagram -->
+  <rect x="526" y="266" width="84" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="568" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">Query (Q)</text>
+
+  <rect x="640" y="266" width="84" height="36" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="682" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#9A3412">Key (K)</text>
+
+  <rect x="754" y="266" width="84" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="796" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#065F46">Value (V)</text>
+
+  <!-- Connectors -->
+  <line x1="568" y1="302" x2="610" y2="328" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="682" y1="302" x2="640" y2="328" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- MatMul & Scale -->
+  <rect x="546" y="330" width="158" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="625" y="353" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12" font-weight="600" fill="#312E81">MatMul · Scale (÷√d_k)</text>
+
+  <line x1="625" y1="366" x2="625" y2="388" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Mask & Softmax -->
+  <rect x="546" y="390" width="158" height="36" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="625" y="413" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12" font-weight="600" fill="#7F1D1D">Mask (선택) · Softmax</text>
+
+  <!-- V down to Final MatMul -->
+  <path d="M 796 302 L 796 446 L 748 446" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="625" y1="426" x2="625" y2="444" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Weighted Sum -->
+  <rect x="546" y="446" width="200" height="40" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.7"/>
+  <text x="646" y="470" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="12.5" font-weight="700" fill="#14532D">가중합 출력 (MatMul with V)</text>
+
+  <!-- Connecting Dashed Arrow from MHA to Detail Panel -->
+  <line x1="375" y1="320" x2="492" y2="320" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- PyTorch Tip Note -->
+  <rect x="492" y="84" width="380" height="38" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="682" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="11.3" fill="#1E40AF">F.scaled_dot_product_attention(q, k, v)</text>
+</svg>
