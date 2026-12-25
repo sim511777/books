@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" font-family="'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="400" fill="#FFFFFF" rx="8"/>
+  <rect x="1" y="1" width="1098" height="398" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="8"/>
+
+  <!-- Header -->
+  <text x="550" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">scikit-learn 파이프라인 아키텍처</text>
+  <text x="550" y="60" text-anchor="middle" font-size="13" fill="#64748B">전처리부터 모델 학습·예측까지 단일 Estimator로 캡슐화하여 데이터 누수(Data Leakage)를 원천 차단</text>
+
+  <!-- Outer Pipeline dashed frame -->
+  <rect x="195" y="84" width="690" height="236" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="212" y="104" font-size="12" font-weight="700" fill="#475569">Pipeline (단일 fit / transform / predict 인터페이스)</text>
+
+  <!-- Node 1: Raw DataFrame -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="148" width="136" height="108" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="28" y="148" width="136" height="30" rx="10" fill="#334155"/>
+    <rect x="28" y="168" width="136" height="10" fill="#334155"/>
+    <text x="96" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">원본 DataFrame</text>
+    <text x="96" y="198" text-anchor="middle" font-size="12" fill="#1E293B">수치형 컬럼</text>
+    <text x="96" y="217" text-anchor="middle" font-size="12" fill="#1E293B">범주형 컬럼</text>
+    <text x="96" y="236" text-anchor="middle" font-size="11" fill="#64748B">(결측치 · 이상치 포함)</text>
+  </g>
+
+  <!-- ColumnTransformer Container -->
+  <rect x="216" y="116" width="330" height="186" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="216" y="116" width="330" height="28" rx="10" fill="#EFF6FF"/>
+  <rect x="216" y="134" width="330" height="10" fill="#EFF6FF"/>
+  <text x="381" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1D4ED8">ColumnTransformer (컬럼별 병렬 전처리)</text>
+
+  <!-- Numeric Branch Box -->
+  <g filter="url(#shadow)">
+    <rect x="232" y="156" width="134" height="58" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+    <text x="299" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">수치형: SimpleImputer</text>
+    <text x="299" y="197" text-anchor="middle" font-size="10.5" fill="#3B82F6">strategy="median"</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="394" y="156" width="136" height="58" rx="7" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
+    <text x="462" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">StandardScaler</text>
+    <text x="462" y="197" text-anchor="middle" font-size="10.5" fill="#1D4ED8">/ RobustScaler</text>
+  </g>
+
+  <!-- Categorical Branch Box -->
+  <g filter="url(#shadow)">
+    <rect x="232" y="230" width="134" height="58" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="299" y="251" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115E59">범주형: SimpleImputer</text>
+    <text x="299" y="271" text-anchor="middle" font-size="10.5" fill="#0F766E">most_frequent / constant</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="394" y="230" width="136" height="58" rx="7" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="1.2"/>
+    <text x="462" y="251" text-anchor="middle" font-size="11.5" font-weight="700" fill="#134E4A">OneHotEncoder</text>
+    <text x="462" y="271" text-anchor="middle" font-size="10.5" fill="#0F766E">/ TargetEncoder</text>
+  </g>
+
+  <!-- Arrows from Raw DataFrame to branches -->
+  <path d="M 164 190 L 188 190 L 188 185 L 229 185" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 164 214 L 188 214 L 188 259 L 229 259" fill="none" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- Arrows inside ColumnTransformer -->
+  <line x1="366" y1="185" x2="391" y2="185" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="366" y1="259" x2="391" y2="259" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+
+  <!-- Node 3: Feature Selection -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="156" width="134" height="106" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="645" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">특성 선택</text>
+    <text x="645" y="200" text-anchor="middle" font-size="11" fill="#78350F">(Feature Selection)</text>
+    <line x1="594" y1="212" x2="696" y2="212" stroke="#F59E0B" stroke-width="1"/>
+    <text x="645" y="230" text-anchor="middle" font-size="10.5" fill="#92400E">VarianceThreshold</text>
+    <text x="645" y="247" text-anchor="middle" font-size="10.5" fill="#92400E">SelectFromModel</text>
+  </g>
+
+  <!-- Merge arrows to Feature Selection -->
+  <path d="M 530 185 L 556 185 L 556 202 L 575 202" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 530 259 L 556 259 L 556 218 L 575 218" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: Estimator -->
+  <g filter="url(#shadow)">
+    <rect x="740" y="156" width="128" height="106" rx="10" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="804" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">추정기 (Estimator)</text>
+    <text x="804" y="200" text-anchor="middle" font-size="11" fill="#6D28D9">최종 예측 모델</text>
+    <line x1="756" y1="212" x2="852" y2="212" stroke="#A78BFA" stroke-width="1"/>
+    <text x="804" y="230" text-anchor="middle" font-size="10.5" fill="#5B21B6">LogisticRegression</text>
+    <text x="804" y="247" text-anchor="middle" font-size="10.5" fill="#5B21B6">HistGB / RandomForest</text>
+  </g>
+
+  <!-- Arrow Feature Selection -> Estimator -->
+  <line x1="712" y1="209" x2="737" y2="209" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 5a: Cross-Validation -->
+  <g filter="url(#shadow)">
+    <rect x="916" y="130" width="156" height="68" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="994" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">교차 검증 (CV)</text>
+    <text x="994" y="176" text-anchor="middle" font-size="11" fill="#047857">cross_validate()</text>
+    <text x="994" y="191" text-anchor="middle" font-size="10" fill="#059669">폴드별 독립 fit/transform</text>
+  </g>
+
+  <!-- Node 5b: Predict -->
+  <g filter="url(#shadow)">
+    <rect x="916" y="220" width="156" height="68" rx="9" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+    <text x="994" y="246" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9F1239">추론 / 예측</text>
+    <text x="994" y="266" text-anchor="middle" font-size="11" fill="#BE123C">predict / predict_proba</text>
+    <text x="994" y="281" text-anchor="middle" font-size="10" fill="#E11D48">운영 환경 동일 변환 보장</text>
+  </g>
+
+  <!-- Arrows Estimator -> Outputs -->
+  <path d="M 868 196 L 896 196 L 896 164 L 913 164" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 868 222 L 896 222 L 896 254 L 913 254" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Bottom info bar -->
+  <rect x="28" y="340" width="1044" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="550" y="364" text-anchor="middle" font-size="12" fill="#334155">
+    <tspan font-weight="700" fill="#1D4ED8">Tip (scikit-learn 1.2+):</tspan>
+    <tspan dx="6">pipe.set_output(transform="pandas")를 활성화하면 모든 변환 단계에서 컬럼명과 인덱스가 DataFrame 형태로 보존됩니다.</tspan>
+  </text>
+</svg>

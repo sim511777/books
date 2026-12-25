@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="440" fill="#FFFFFF" rx="8"/>
+  <rect x="1" y="1" width="1098" height="438" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="8"/>
+
+  <!-- Title -->
+  <text x="550" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">교차 검증(Cross-Validation) 및 최종 평가 워크플로</text>
+  <text x="550" y="57" text-anchor="middle" font-size="13" fill="#64748B">테스트 세트는 최종 1회 평가 전까지 완전히 봉인하고, 학습 세트 내부에서만 5-Fold Stratified CV와 튜닝 수행</text>
+
+  <!-- Step 1: Full Dataset Split -->
+  <text x="40" y="92" font-size="12" font-weight="700" fill="#334155">1단계 · 데이터 분할 (Train / Test Split)</text>
+  <rect x="40" y="102" width="1020" height="42" rx="6" fill="#E2E8F0"/>
+  <!-- Train 80% -->
+  <rect x="40" y="102" width="816" height="42" rx="6" fill="#2563EB"/>
+  <text x="448" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">학습 세트 (Train Set, 80%) — 전처리 · CV · 하이퍼파라미터 튜닝 전용</text>
+  <!-- Test 20% -->
+  <rect x="862" y="102" width="198" height="42" rx="6" fill="#DC2626"/>
+  <text x="961" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">테스트 세트 (Test, 20%)</text>
+  <text x="961" y="137" text-anchor="middle" font-size="10.5" fill="#FEE2E2">최종 평가까지 절대 참조 금지</text>
+
+  <!-- Arrow down from Train to CV box -->
+  <line x1="448" y1="144" x2="448" y2="170" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 2: 5-Fold Stratified CV Container -->
+  <rect x="40" y="174" width="816" height="154" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="58" y="196" font-size="12.5" font-weight="700" fill="#1E293B">2단계 · 학습 세트 내부 5-Fold Stratified Cross-Validation (클래스 비율 유지)</text>
+
+  <!-- Legend -->
+  <rect x="615" y="184" width="14" height="14" rx="3" fill="#3B82F6"/>
+  <text x="635" y="195" font-size="11" fill="#334155">학습 폴드 (4/5)</text>
+  <rect x="735" y="184" width="14" height="14" rx="3" fill="#F59E0B"/>
+  <text x="755" y="195" font-size="11" fill="#334155">검증 폴드 (1/5)</text>
+
+  <!-- 5 Folds Grid: x starts at 118, total width 660 -> each fold width 128, gap 5 -->
+  <!-- Fold 1 -->
+  <text x="64" y="224" font-size="11.5" font-weight="600" fill="#334155">Fold 1</text>
+  <rect x="118" y="210" width="128" height="19" rx="3" fill="#F59E0B"/>
+  <text x="182" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Val</text>
+  <rect x="251" y="210" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="384" y="210" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="517" y="210" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="650" y="210" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <text x="790" y="224" font-size="11" fill="#475569">→ 점수 s₁</text>
+
+  <!-- Fold 2 -->
+  <text x="64" y="247" font-size="11.5" font-weight="600" fill="#334155">Fold 2</text>
+  <rect x="118" y="233" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="251" y="233" width="128" height="19" rx="3" fill="#F59E0B"/>
+  <text x="315" y="247" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Val</text>
+  <rect x="384" y="233" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="517" y="233" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="650" y="233" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <text x="790" y="247" font-size="11" fill="#475569">→ 점수 s₂</text>
+
+  <!-- Fold 3 -->
+  <text x="64" y="270" font-size="11.5" font-weight="600" fill="#334155">Fold 3</text>
+  <rect x="118" y="256" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="251" y="256" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="384" y="256" width="128" height="19" rx="3" fill="#F59E0B"/>
+  <text x="448" y="270" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Val</text>
+  <rect x="517" y="256" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="650" y="256" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <text x="790" y="270" font-size="11" fill="#475569">→ 점수 s₃</text>
+
+  <!-- Fold 4 -->
+  <text x="64" y="293" font-size="11.5" font-weight="600" fill="#334155">Fold 4</text>
+  <rect x="118" y="279" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="251" y="279" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="384" y="279" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="517" y="279" width="128" height="19" rx="3" fill="#F59E0B"/>
+  <text x="581" y="293" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Val</text>
+  <rect x="650" y="279" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <text x="790" y="293" font-size="11" fill="#475569">→ 점수 s₄</text>
+
+  <!-- Fold 5 -->
+  <text x="64" y="316" font-size="11.5" font-weight="600" fill="#334155">Fold 5</text>
+  <rect x="118" y="302" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="251" y="302" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="384" y="302" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="517" y="302" width="128" height="19" rx="3" fill="#3B82F6"/>
+  <rect x="650" y="302" width="128" height="19" rx="3" fill="#F59E0B"/>
+  <text x="714" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Val</text>
+  <text x="790" y="316" font-size="11" fill="#475569">→ 점수 s₅</text>
+
+  <!-- Arrow from CV down to Step 3 -->
+  <line x1="205" y1="328" x2="205" y2="352" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Hyperparameter Tuning -->
+  <g filter="url(#sh)">
+    <rect x="40" y="356" width="330" height="62" rx="9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+    <text x="205" y="381" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">3단계 · 하이퍼파라미터 튜닝</text>
+    <text x="205" y="401" text-anchor="middle" font-size="11" fill="#78350F">CV 평균 점수 mean(s₁…s₅) 최대화 조합 선택</text>
+  </g>
+
+  <!-- Arrow Step 3 -> Step 4 -->
+  <line x1="370" y1="387" x2="430" y2="387" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 4: Refit on Full Train -->
+  <g filter="url(#sh)">
+    <rect x="434" y="356" width="330" height="62" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="599" y="381" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">4단계 · 전체 Train으로 재학습 (Refit)</text>
+    <text x="599" y="401" text-anchor="middle" font-size="11" fill="#1D4ED8">최적 파라미터로 학습 세트 80% 전체 fit()</text>
+  </g>
+
+  <!-- Arrow Step 4 -> Step 5 -->
+  <line x1="764" y1="387" x2="824" y2="387" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 5: Final Test Evaluation -->
+  <g filter="url(#sh)">
+    <rect x="828" y="356" width="232" height="62" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="944" y="381" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">5단계 · 최종 Test 평가</text>
+    <text x="944" y="401" text-anchor="middle" font-size="11" fill="#B91C1C">일반화 성능 단 1회 측정·보고</text>
+  </g>
+
+  <!-- Red dashed arrow from Test Set down to Final Test Evaluation -->
+  <path d="M 961 144 L 961 352" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-red)"/>
+  <rect x="898" y="232" width="126" height="36" rx="5" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="961" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">봉인 해제</text>
+  <text x="961" y="262" text-anchor="middle" font-size="10" fill="#991B1B">(튜닝 종료 후 1회)</text>
+</svg>
