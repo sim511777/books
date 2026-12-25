@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,9 L5,1 L9,9 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1 L5,9 L9,1 Z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="500" fill="#ffffff" rx="12"/>
+  <rect x="1" y="1" width="918" height="498" fill="none" stroke="#e2e8f0" stroke-width="1.5" rx="12"/>
+
+  <!-- Title -->
+  <text x="460" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">테스트 피라미드 (Test Pyramid)</text>
+  <text x="460" y="66" text-anchor="middle" font-size="13" fill="#64748b">빠르고 격리된 단위 테스트를 탄탄한 기반으로 삼고, 상위 계층으로 갈수록 비중을 줄이는 전략</text>
+
+  <!-- Left Axis: 비용 / 실행 시간 / 취약성 증가 -->
+  <line x1="115" y1="408" x2="115" y2="118" stroke="#475569" stroke-width="2" marker-end="url(#arrowUp)"/>
+  <rect x="28" y="218" width="76" height="84" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="66" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">비용 ↑</text>
+  <text x="66" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">실행 시간 ↑</text>
+  <text x="66" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">신뢰도* ↑</text>
+  <text x="115" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">높음</text>
+  <text x="115" y="428" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">낮음</text>
+
+  <!-- Pyramid Shapes (centered around x=420) -->
+  <!-- Top: E2E / UI Tests -->
+  <g filter="url(#shadow)">
+    <polygon points="420,105 335,205 505,205" fill="#f97316" stroke="#ea580c" stroke-width="1.5"/>
+  </g>
+  <text x="420" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">E2E / UI 테스트</text>
+  <text x="420" y="187" text-anchor="middle" font-size="11" fill="#ffedd5">~10% · 느림 · 적게</text>
+
+  <!-- Middle: Integration Tests -->
+  <g filter="url(#shadow)">
+    <polygon points="325,217 515,217 585,317 255,317" fill="#0ea5e9" stroke="#0284c7" stroke-width="1.5"/>
+  </g>
+  <text x="420" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">통합 테스트 (Integration Tests)</text>
+  <text x="420" y="284" text-anchor="middle" font-size="12" fill="#e0f2fe">~20% · DB / API / 외부 연동 검증</text>
+
+  <!-- Base: Unit Tests -->
+  <g filter="url(#shadow)">
+    <polygon points="245,329 595,329 665,429 175,429" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+  </g>
+  <text x="420" y="374" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">단위 테스트 (Unit Tests)</text>
+  <text x="420" y="398" text-anchor="middle" font-size="13" fill="#d1fae5">~70% · 빠름 · 격리됨 · 많이 작성</text>
+
+  <!-- Right Axis: 실행 속도 / 수량 / 유지보수성 -->
+  <line x1="725" y1="118" x2="725" y2="408" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <rect x="738" y="218" width="154" height="84" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="815" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">실행 속도 ↑ (ms 단위)</text>
+  <text x="815" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">테스트 수량 ↑</text>
+  <text x="815" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">원인 파악 용이 ↑</text>
+  <text x="725" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">적음</text>
+  <text x="725" y="428" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">많음</text>
+
+  <!-- Connector Hints -->
+  <line x1="512" y1="168" x2="575" y2="168" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="582" y="164" font-size="11.5" font-weight="600" fill="#c2410c">핵심 사용자 시나리오</text>
+  <text x="582" y="180" font-size="11" fill="#64748b">결제, 로그인 등 종단 간 흐름</text>
+
+  <!-- Footer Note -->
+  <text x="460" y="472" text-anchor="middle" font-size="11.5" fill="#64748b">* 신뢰도(Confidence): 실제 운영 환경과 유사하게 동작함을 보장하는 정도 · 비율(70/20/10)은 절대 규칙이 아닌 참고 기준</text>
+</svg>
