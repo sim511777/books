@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="888" height="468" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="460" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">JavaScript 프로토타입 체인 (Prototype Chain)</text>
+  <text x="460" y="76" text-anchor="middle" font-size="13" fill="#475569">인스턴스 → 생성자/클래스 prototype → Object.prototype → null (속성 탐색 경로)</text>
+
+  <!-- Class / Constructor Box (Top) -->
+  <rect x="275" y="108" width="230" height="106" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="275" y="108" width="230" height="32" rx="10" fill="#7c3aed"/>
+  <rect x="275" y="126" width="230" height="14" fill="#7c3aed"/>
+  <text x="390" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">class User / function User()</text>
+  <text x="292" y="160" font-size="11.5" fill="#4c1d95">• prototype ──────────┐</text>
+  <text x="292" y="180" font-size="11.5" fill="#4c1d95">• static create(name)</text>
+  <text x="292" y="200" font-size="11" fill="#6d28d9">ES6 class는 프로토타입의 문법적 설탕</text>
+
+  <!-- ES6 Syntax Note Box -->
+  <rect x="550" y="114" width="326" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="568" y="138" font-size="12" font-weight="700" fill="#1d4ed8">예시 코드 (ES2024+)</text>
+  <text x="568" y="158" font-family="'Consolas', 'D2Coding', monospace" font-size="11" fill="#1e293b">class User {</text>
+  <text x="568" y="174" font-family="'Consolas', 'D2Coding', monospace" font-size="11" fill="#1e293b">  constructor(name) { this.name = name; }</text>
+  <text x="568" y="190" font-family="'Consolas', 'D2Coding', monospace" font-size="11" fill="#1e293b">  greet() { return `안녕, ${this.name}`; }</text>
+  <text x="568" y="202" font-family="'Consolas', 'D2Coding', monospace" font-size="11" fill="#1e293b">}</text>
+
+  <!-- Chain Nodes (Middle Row) -->
+  <!-- 1. Instance -->
+  <rect x="44" y="276" width="190" height="122" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="44" y="276" width="190" height="32" rx="10" fill="#2563eb"/>
+  <rect x="44" y="294" width="190" height="14" fill="#2563eb"/>
+  <text x="139" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">user (인스턴스)</text>
+  <text x="60" y="328" font-size="11.5" font-weight="600" fill="#1e293b">name: "Minji"</text>
+  <text x="60" y="348" font-size="11" fill="#475569">role: "member"</text>
+  <rect x="58" y="362" width="162" height="24" rx="5" fill="#dbeafe"/>
+  <text x="139" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">[[Prototype]] 링크</text>
+
+  <!-- 2. User.prototype -->
+  <rect x="295" y="276" width="194" height="122" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="295" y="276" width="194" height="32" rx="10" fill="#0d9488"/>
+  <rect x="295" y="294" width="194" height="14" fill="#0d9488"/>
+  <text x="392" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">User.prototype</text>
+  <text x="311" y="328" font-size="11.5" font-weight="600" fill="#1e293b">constructor: User</text>
+  <text x="311" y="348" font-size="11.5" font-weight="600" fill="#0f766e">greet: function()</text>
+  <rect x="309" y="362" width="166" height="24" rx="5" fill="#ccfbf1"/>
+  <text x="392" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">[[Prototype]] 링크</text>
+
+  <!-- 3. Object.prototype -->
+  <rect x="550" y="276" width="194" height="122" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="550" y="276" width="194" height="32" rx="10" fill="#475569"/>
+  <rect x="550" y="294" width="194" height="14" fill="#475569"/>
+  <text x="647" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Object.prototype</text>
+  <text x="566" y="328" font-size="11.5" fill="#1e293b">toString: function()</text>
+  <text x="566" y="348" font-size="11.5" fill="#1e293b">hasOwnProperty()</text>
+  <rect x="564" y="362" width="166" height="24" rx="5" fill="#e2e8f0"/>
+  <text x="647" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">[[Prototype]] 링크</text>
+
+  <!-- 4. null -->
+  <rect x="798" y="308" width="80" height="58" rx="29" fill="#fee2e2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+  <text x="838" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">null</text>
+  <text x="838" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">체인의 끝</text>
+
+  <!-- Arrows -->
+  <!-- User -> User.prototype -->
+  <line x1="365" y1="214" x2="365" y2="272" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <text x="318" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">.prototype</text>
+
+  <!-- User.prototype -> User (constructor) -->
+  <line x1="419" y1="276" x2="419" y2="218" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowTeal)"/>
+  <text x="464" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">.constructor</text>
+
+  <!-- new User() arrow -->
+  <path d="M 275 162 L 139 162 L 139 272" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowBlue)"/>
+  <text x="200" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">new User("Minji")</text>
+
+  <!-- Chain arrows -->
+  <line x1="234" y1="337" x2="291" y2="337" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="264" y="328" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">상속</text>
+
+  <line x1="489" y1="337" x2="546" y2="337" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <text x="519" y="328" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">상속</text>
+
+  <line x1="744" y1="337" x2="794" y2="337" stroke="#475569" stroke-width="2.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Lookup Guide Banner -->
+  <rect x="44" y="422" width="832" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="460" y="441" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">속성 탐색 예: user.toString() 호출 시</text>
+  <text x="460" y="458" text-anchor="middle" font-size="11" fill="#475569">1) user 자체 속성 탐색(없음) → 2) User.prototype 탐색(없음) → 3) Object.prototype.toString 발견 후 실행 (null까지 없으면 undefined)</text>
+</svg>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="888" height="528" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="460" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">JavaScript 런타임과 이벤트 루프 (Event Loop)</text>
+  <text x="460" y="76" text-anchor="middle" font-size="13" fill="#475569">단일 스레드 콜 스택 · 비동기 호스트 API (Web APIs / libuv) · 마이크로태스크 우선 처리 구조</text>
+
+  <!-- JS Engine Container -->
+  <rect x="44" y="102" width="440" height="236" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="62" y="124" font-size="13" font-weight="700" fill="#1d4ed8">JavaScript 엔진 (V8 / SpiderMonkey / JavaScriptCore)</text>
+
+  <!-- Memory Heap -->
+  <rect x="64" y="140" width="180" height="178" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="64" y="140" width="180" height="34" rx="10" fill="#dbeafe"/>
+  <rect x="64" y="160" width="180" height="14" fill="#dbeafe"/>
+  <text x="154" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Memory Heap</text>
+  <text x="154" y="198" text-anchor="middle" font-size="12" fill="#334155">객체, 배열, 함수 등</text>
+  <text x="154" y="216" text-anchor="middle" font-size="12" fill="#334155">동적 메모리 할당 영역</text>
+  <rect x="86" y="236" width="136" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="154" y="253" text-anchor="middle" font-size="11" fill="#1e40af">{ user: "Minji" }</text>
+  <rect x="86" y="270" width="136" height="26" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="154" y="287" text-anchor="middle" font-size="11" fill="#1e40af">[1, 2, 3, 4]</text>
+
+  <!-- Call Stack -->
+  <rect x="272" y="140" width="192" height="178" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#cardShadow)"/>
+  <rect x="272" y="140" width="192" height="34" rx="10" fill="#2563eb"/>
+  <rect x="272" y="160" width="192" height="14" fill="#2563eb"/>
+  <text x="368" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Call Stack (LIFO)</text>
+  <rect x="292" y="186" width="152" height="32" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="368" y="207" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">console.log("시작")</text>
+  <rect x="292" y="226" width="152" height="32" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="368" y="247" text-anchor="middle" font-size="12" font-weight="600" fill="#312e81">fetchUser()</text>
+  <rect x="292" y="266" width="152" height="32" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="368" y="287" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Global Execution</text>
+
+  <!-- Web APIs / libuv -->
+  <rect x="548" y="102" width="328" height="236" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="548" y="102" width="328" height="38" rx="12" fill="#059669"/>
+  <rect x="548" y="124" width="328" height="16" fill="#059669"/>
+  <text x="712" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">호스트 환경: Web APIs / Node.js libuv</text>
+
+  <rect x="572" y="156" width="132" height="44" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="638" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Timers</text>
+  <text x="638" y="192" text-anchor="middle" font-size="10.5" fill="#047857">setTimeout / Interval</text>
+
+  <rect x="720" y="156" width="132" height="44" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="786" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Network I/O</text>
+  <text x="786" y="192" text-anchor="middle" font-size="10.5" fill="#047857">fetch / HTTP / Socket</text>
+
+  <rect x="572" y="214" width="132" height="44" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="638" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">DOM / Events</text>
+  <text x="638" y="250" text-anchor="middle" font-size="10.5" fill="#047857">click / scroll / input</text>
+
+  <rect x="720" y="214" width="132" height="44" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="786" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">File System</text>
+  <text x="786" y="250" text-anchor="middle" font-size="10.5" fill="#047857">fs.readFile (libuv)</text>
+
+  <rect x="572" y="272" width="280" height="46" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="712" y="292" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064e3b">비동기 작업 완료 시 콜백을 큐로 전달</text>
+  <text x="712" y="308" text-anchor="middle" font-size="10.5" fill="#065f46">Promise 후속 처리 → Microtask / 타이머·I/O → Macrotask</text>
+
+  <!-- Event Loop Hub -->
+  <circle cx="152" cy="436" r="56" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" filter="url(#cardShadow)"/>
+  <path d="M 122 436 A 30 30 0 1 1 152 466" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowAmber)"/>
+  <text x="152" y="432" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Event Loop</text>
+  <text x="152" y="448" text-anchor="middle" font-size="10.5" fill="#b45309">이벤트 루프</text>
+
+  <!-- Microtask Queue -->
+  <rect x="272" y="378" width="604" height="58" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="272" y="378" width="166" height="58" rx="10" fill="#7c3aed"/>
+  <rect x="424" y="378" width="14" height="58" fill="#7c3aed"/>
+  <text x="355" y="403" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Microtask Queue</text>
+  <text x="355" y="421" text-anchor="middle" font-size="10.5" fill="#ede9fe">우선순위 1 · 전부 비움</text>
+
+  <rect x="456" y="391" width="132" height="32" rx="6" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="522" y="412" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5b21b6">Promise.then()</text>
+  <rect x="598" y="391" width="132" height="32" rx="6" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="664" y="412" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5b21b6">queueMicrotask</text>
+  <rect x="740" y="391" width="118" height="32" rx="6" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+  <text x="799" y="412" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5b21b6">async await 후속</text>
+
+  <!-- Macrotask Queue -->
+  <rect x="272" y="454" width="604" height="58" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <rect x="272" y="454" width="166" height="58" rx="10" fill="#ea580c"/>
+  <rect x="424" y="454" width="14" height="58" fill="#ea580c"/>
+  <text x="355" y="479" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Macrotask Queue</text>
+  <text x="355" y="497" text-anchor="middle" font-size="10.5" fill="#ffedd5">우선순위 2 · 1개씩 실행</text>
+
+  <rect x="456" y="467" width="132" height="32" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="522" y="488" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a3412">setTimeout()</text>
+  <rect x="598" y="467" width="132" height="32" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="664" y="488" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a3412">setInterval()</text>
+  <rect x="740" y="467" width="118" height="32" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="799" y="488" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a3412">I/O · UI 이벤트</text>
+
+  <!-- Arrows -->
+  <!-- Call Stack -> Web APIs -->
+  <line x1="464" y1="226" x2="544" y2="226" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+  <text x="504" y="216" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">비동기 위임</text>
+
+  <!-- Web APIs -> Microtask Queue -->
+  <path d="M 799 338 L 799 374" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Web APIs -> Macrotask Queue -->
+  <path d="M 860 338 L 860 444 L 844 452" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Microtask Queue -> Event Loop -->
+  <line x1="272" y1="407" x2="206" y2="418" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Macrotask Queue -> Event Loop -->
+  <line x1="272" y1="483" x2="204" y2="458" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Event Loop -> Call Stack -->
+  <path d="M 152 380 L 152 354 L 368 354 L 368 322" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <text x="260" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Call Stack이 비면 push</text>
+
+  <!-- Footer Note -->
+  <text x="460" y="534" text-anchor="middle" font-size="11.5" fill="#64748b">실행 순서: 동기 코드(Call Stack) → Microtask Queue 전체 → Macrotask Queue 1개 → (렌더링 기회) → 반복</text>
+</svg>
