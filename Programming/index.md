@@ -163,6 +163,10 @@
 - **[단위 테스트와 TDD 실무 — pytest · JUnit 5 · GoogleTest · xUnit](ComputerScience/단위테스트와TDD/00-목차.md)** — 테스트 피라미드·F.I.R.S.T.·AAA, Red-Green-Refactor TDD 사이클, 테스트 더블(Dummy/Stub/Spy/Mock/Fake), 의존성 분리·경계값 분석·파라미터화 테스트, 예외·비동기·속성 기반 테스트(Hypothesis), pytest/JUnit 5/GoogleTest/xUnit 4대 프레임워크 실전, Testcontainers 통합 테스트, 레거시 특성화 테스트, 커버리지·뮤테이션 테스트, CI/Flaky 관리와 실전 주문 결제 모듈 TDD 프로젝트까지 다룹니다.
 - **[정규 표현식과 텍스트 처리 실무](ComputerScience/정규표현식과텍스트처리/00-목차.md)** — 메타문자·수량자(탐욕/게으른/소유적), 앵커·그룹/역참조·전후방 탐색, 유니코드·한글 매칭, 실전 레시피, NFA/DFA 엔진 원리와 ReDoS 방어, `grep`/`ripgrep`/`sed`/`awk` CLI 파이프라인, Python `re`/`regex` 및 JS/Go/Rust 비교, CSV/JSON/로그 파싱, UTF-8/BOM/한글 정규화와 실전 웹 서버 로그 분석 파이프라인까지 다룹니다.
 
+## 특화 분야
+
+- **[임베디드 / MCU 프로그래밍 실무 (C / Rust)](Specialized/임베디드MCU기초/00-목차.md)** — ARM Cortex-M 메모리 맵과 링커 스크립트, `volatile`/MMIO 레지스터 제어, GPIO·타이머/PWM·NVIC 인터럽트, UART 링 버퍼·I2C/SPI·ADC/DAC, DMA·저전력 모드, FreeRTOS 태스크/동기화, 임베디드 Rust(`#![no_std]`/`embedded-hal`/Embassy), SWD/OpenOCD/`probe-rs` 디버깅, 워치독·부트로더/OTA와 실전 스마트 온습도 모니터 노드까지 다룹니다.
+
 ## 문학
 
 - **[데미안 (헤르만 헤세)](Literature/Demian/00-목차.md)** — 에밀 싱클레어의 청춘 이야기를 담은 헤르만 헤세의 대표작 *Demian* (Project Gutenberg eBook #74222, 1923 영문 퍼블릭 도메인 판본)을 프롤로그부터 8장까지 한국어로 완역했습니다.

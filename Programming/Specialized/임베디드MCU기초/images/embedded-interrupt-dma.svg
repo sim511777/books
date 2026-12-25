@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" width="1000" height="410" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- White Background -->
+  <rect width="1000" height="410" fill="#ffffff" rx="12"/>
+  <rect x="1" y="1" width="998" height="408" fill="none" stroke="#e2e8f0" stroke-width="1.5" rx="12"/>
+
+  <!-- Title -->
+  <text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">인터럽트 + DMA 기반 고속 데이터 수집 파이프라인</text>
+  <text x="500" y="60" text-anchor="middle" font-size="12.5" fill="#64748b">CPU 개입을 최소화하여 실시간성을 확보하는 임베디드 I/O 아키텍처</text>
+
+  <!-- Step 1: Sensor / UART Peripheral -->
+  <g transform="translate(32, 108)">
+    <rect width="150" height="92" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="8"/>
+    <text x="75" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">센서 / UART</text>
+    <text x="75" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">주변장치 (Peripheral)</text>
+    <line x1="16" y1="58" x2="134" y2="58" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="75" y="76" text-anchor="middle" font-size="10.5" fill="#1d4ed8">RX 데이터 레지스터 (DR)</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="184" y1="154" x2="226" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-b)"/>
+  <text x="205" y="143" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2563eb">DMA</text>
+  <text x="205" y="170" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2563eb">요청</text>
+
+  <!-- Step 2: DMA Controller -->
+  <g transform="translate(230, 108)">
+    <rect width="156" height="92" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" rx="8"/>
+    <text x="78" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">DMA 컨트롤러</text>
+    <text x="78" y="47" text-anchor="middle" font-size="11" fill="#047857">(Circular Mode)</text>
+    <line x1="16" y1="58" x2="140" y2="58" stroke="#a7f3d0" stroke-width="1"/>
+    <text x="78" y="76" text-anchor="middle" font-size="10.5" fill="#065f46">CPU 없이 버스 직접 전송</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="388" y1="154" x2="430" y2="154" stroke="#059669" stroke-width="2" marker-end="url(#arrow-g)"/>
+  <text x="409" y="143" text-anchor="middle" font-size="9.5" font-weight="600" fill="#059669">자동</text>
+  <text x="409" y="170" text-anchor="middle" font-size="9.5" font-weight="600" fill="#059669">기록</text>
+
+  <!-- Step 3: SRAM Ring Buffer -->
+  <g transform="translate(434, 96)">
+    <rect width="192" height="116" fill="#f0fdf4" stroke="#059669" stroke-width="1.8" rx="8"/>
+    <text x="96" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">SRAM 링 버퍼</text>
+    <!-- Half / Full visual bar -->
+    <rect x="16" y="38" width="80" height="36" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" rx="3"/>
+    <text x="56" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">전반부</text>
+    <text x="56" y="67" text-anchor="middle" font-size="9.5" fill="#15803d">[0 ~ N/2-1]</text>
+    <rect x="96" y="38" width="80" height="36" fill="#86efac" stroke="#16a34a" stroke-width="1.2" rx="3"/>
+    <text x="136" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">후반부</text>
+    <text x="136" y="67" text-anchor="middle" font-size="9.5" fill="#15803d">[N/2 ~ N-1]</text>
+    <text x="96" y="96" text-anchor="middle" font-size="10.5" fill="#047857">더블 버퍼링으로 데이터 유실 방지</text>
+  </g>
+
+  <!-- Step 4: Half / Complete IRQ arrow down -->
+  <path d="M 530 214 L 530 250 L 340 250 L 340 264" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-a)"/>
+  <rect x="380" y="236" width="142" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1" rx="12"/>
+  <text x="451" y="252" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Half / Complete IRQ</text>
+
+  <!-- Step 5: NVIC -->
+  <g transform="translate(244, 268)">
+    <rect width="192" height="86" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" rx="8"/>
+    <text x="96" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">NVIC</text>
+    <text x="96" y="45" text-anchor="middle" font-size="10.5" fill="#b45309">인터럽트 우선순위 중재</text>
+    <line x1="18" y1="56" x2="174" y2="56" stroke="#fde68a" stroke-width="1"/>
+    <text x="96" y="73" text-anchor="middle" font-size="10" fill="#92400e">Preempt / Sub Priority</text>
+  </g>
+
+  <!-- Arrow NVIC -> CPU Core ISR -->
+  <line x1="438" y1="311" x2="494" y2="311" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-a)"/>
+  <text x="466" y="301" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">예외 진입</text>
+
+  <!-- Step 6: CPU Core ISR -->
+  <g transform="translate(498, 268)">
+    <rect width="196" height="86" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" rx="8"/>
+    <text x="98" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">CPU 코어 ISR</text>
+    <text x="98" y="45" text-anchor="middle" font-size="10.5" fill="#6d28d9">초고속·최소 작업 수행</text>
+    <line x1="18" y1="56" x2="178" y2="56" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="98" y="73" text-anchor="middle" font-size="10" fill="#5b21b6">플래그 설정 / 큐 알림 (Notify)</text>
+  </g>
+
+  <!-- Arrow ISR -> Main Loop / RTOS Task -->
+  <line x1="696" y1="311" x2="752" y2="311" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-p)"/>
+  <text x="724" y="301" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">신호 전달</text>
+
+  <!-- Step 7: Main Loop / RTOS Task -->
+  <g transform="translate(756, 268)">
+    <rect width="212" height="86" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" rx="8"/>
+    <text x="106" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">메인 루프 / RTOS 태스크</text>
+    <text x="106" y="45" text-anchor="middle" font-size="10.5" fill="#1e40af">비동기 후처리 (Heavy Work)</text>
+    <line x1="18" y1="56" x2="194" y2="56" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="106" y="73" text-anchor="middle" font-size="10" fill="#1d4ed8">패킷 파싱 · 필터링 · 전송 · 저장</text>
+  </g>
+
+  <!-- Direct data read dashed line from SRAM Ring Buffer to Main Loop -->
+  <path d="M 628 154 L 862 154 L 862 264" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-g)"/>
+  <rect x="688" y="138" width="128" height="22" fill="#ffffff" stroke="#a7f3d0" stroke-width="1" rx="11"/>
+  <text x="752" y="153" text-anchor="middle" font-size="10" font-weight="600" fill="#047857">버퍼 블록 일괄 읽기</text>
+
+  <!-- Benefit Badge -->
+  <g transform="translate(32, 268)">
+    <rect width="184" height="86" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+    <text x="92" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">핵심 설계 이점</text>
+    <text x="16" y="48" font-size="10.5" fill="#334155">• CPU 부하 대폭 감소</text>
+    <text x="16" y="66" font-size="10.5" fill="#334155">• 전송 중 Sleep 모드 가능</text>
+  </g>
+
+  <!-- Footer Note -->
+  <text x="500" y="388" text-anchor="middle" font-size="11" fill="#64748b">※ 인터럽트(ISR) 안에서는 블로킹 대기나 무거운 연산을 피하고, 메인 루프나 RTOS 태스크로 처리를 위임하는 것이 정석입니다.</text>
+</svg>
