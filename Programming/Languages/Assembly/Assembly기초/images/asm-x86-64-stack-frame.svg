@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" width="880" height="510" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif">
+  <rect width="880" height="510" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="440" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">x86-64 System V AMD64 스택 프레임 구조</text>
+  <text x="440" y="56" text-anchor="middle" font-size="12.5" fill="#64748b">스택은 높은 주소(High Address)에서 낮은 주소(Low Address) 방향으로 성장 | CALL 직전 RSP는 16바이트 정렬</text>
+
+  <!-- Growth direction arrow on left -->
+  <line x1="78" y1="92" x2="78" y2="452" stroke="#2563eb" stroke-width="3"/>
+  <polygon points="78,464 70,446 86,446" fill="#2563eb"/>
+  <text x="78" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">높은 주소</text>
+  <text x="78" y="484" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">낮은 주소</text>
+  <text x="42" y="276" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb" transform="rotate(-90 42 276)">스택 성장 방향 (PUSH 시 RSP 감소)</text>
+
+  <!-- Offset column header -->
+  <text x="200" y="88" text-anchor="end" font-size="12" font-weight="700" fill="#475569">RBP 기준 오프셋</text>
+  <text x="410" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">메모리 슬롯 (8바이트 단위)</text>
+  <text x="640" y="88" text-anchor="start" font-size="12" font-weight="700" fill="#475569">설명</text>
+
+  <!-- Stack Frame Boxes -->
+  <!-- Caller Frame -->
+  <rect x="220" y="102" width="380" height="44" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="410" y="129" text-anchor="middle" font-size="13.5" font-weight="600" fill="#334155">호출자(Caller)의 지역 변수 및 이전 프레임</text>
+  <text x="620" y="129" font-size="12" fill="#475569">호출 함수가 사용 중인 영역</text>
+
+  <!-- Stack Args (7th, 8th...) -->
+  <rect x="220" y="146" width="380" height="44" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="206" y="173" text-anchor="end" font-size="12.5" font-family="Consolas, monospace" fill="#0369a1">[RBP + 16..]</text>
+  <text x="410" y="173" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0c4a6e">스택 전달 인자 (7번째 인자 이상)</text>
+  <text x="620" y="173" font-size="12" fill="#334155">1~6번째 인자는 RDI, RSI, RDX, RCX, R8, R9</text>
+
+  <!-- Return Address -->
+  <rect x="220" y="190" width="380" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="206" y="217" text-anchor="end" font-size="12.5" font-family="Consolas, monospace" fill="#b45309">[RBP + 8]</text>
+  <text x="410" y="217" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">복귀 주소 (Return Address / RIP)</text>
+  <text x="620" y="217" font-size="12" fill="#334155">CALL 명령어가 자동으로 PUSH (RET 시 POP)</text>
+
+  <!-- Saved RBP -->
+  <rect x="220" y="234" width="380" height="44" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="206" y="261" text-anchor="end" font-size="12.5" font-weight="700" font-family="Consolas, monospace" fill="#15803d">[RBP + 0]</text>
+  <text x="410" y="261" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">저장된 호출자의 RBP (Saved RBP)</text>
+  <text x="620" y="261" font-size="12" font-weight="600" fill="#15803d">◀ RBP (현재 프레임 기준 포인터)</text>
+
+  <!-- Local Variable 1 -->
+  <rect x="220" y="278" width="380" height="44" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="206" y="305" text-anchor="end" font-size="12.5" font-family="Consolas, monospace" fill="#6d28d9">[RBP - 8]</text>
+  <text x="410" y="305" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4c1d95">지역 변수 1 / 저장된 Callee-Saved 레지스터</text>
+  <text x="620" y="305" font-size="12" fill="#334155">RBX, R12~R15 보존 시 저장</text>
+
+  <!-- Local Variable 2 & padding -->
+  <rect x="220" y="322" width="380" height="52" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="206" y="353" text-anchor="end" font-size="12.5" font-family="Consolas, monospace" fill="#6d28d9">[RBP - 16..]</text>
+  <text x="410" y="346" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4c1d95">지역 변수 2 / 버퍼 / 정렬 패딩</text>
+  <text x="410" y="365" text-anchor="middle" font-size="11.5" fill="#6d28d9">(예: sub rsp, 32 로 프레임 공간 확보)</text>
+  <text x="620" y="353" font-size="12" font-weight="600" fill="#6d28d9">◀ RSP (스택 최상단 포인터)</text>
+
+  <!-- Red Zone -->
+  <rect x="220" y="382" width="380" height="72" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="206" y="422" text-anchor="end" font-size="12.5" font-family="Consolas, monospace" fill="#be123c">[RSP - 128]</text>
+  <text x="410" y="413" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">Red Zone (128바이트 보호 영역)</text>
+  <text x="410" y="434" text-anchor="middle" font-size="11.5" fill="#be123c">리프(Leaf) 함수가 RSP를 줄이지 않고 임시 데이터 저장 가능</text>
+  <text x="620" y="413" font-size="12" fill="#9f1239">System V AMD64 전용 규칙</text>
+  <text x="620" y="432" font-size="11.5" fill="#be123c">(시그널 핸들러가 덮어쓰지 않음)</text>
+
+  <!-- Frame bracket indicator -->
+  <path d="M 118 234 L 110 234 L 110 374 L 118 374" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text x="104" y="308" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">현재</text>
+  <text x="104" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">프레임</text>
+
+  <!-- Alignment note bar -->
+  <rect x="220" y="466" width="380" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="410" y="485" text-anchor="middle" font-size="11.5" fill="#475569">정렬 팁: 프롤로그 종료 시 RSP % 16 == 0 을 유지해야 SSE(movaps) 및 libc 호출이 안전</text>
+</svg>
