@@ -123,6 +123,7 @@
 ## 데이터 과학과 머신러닝
 
 - **[Python으로 배우는 머신러닝](MachineLearning/머신러닝기초/00-목차.md)** — scikit-learn 중심으로 선형/로지스틱 회귀, 모델 평가와 전처리, k-NN·SVM·결정 트리·앙상블, 군집화와 차원 축소를 다루고, 원리가 중요한 알고리즘은 NumPy로 직접 구현합니다. PyTorch로 신경망 기초, CNN, RNN까지 딥러닝 입문을 거쳐 ML 파이프라인과 배포, 엔드투엔드 실전 프로젝트로 마무리합니다.
+- **[NumPy와 Pandas로 배우는 데이터 처리와 탐색적 분석](MachineLearning/NumPyPandas기초/00-목차.md)** — Python 3.12, NumPy 2.x, Pandas 2.2+ 기준으로 `ndarray`·인덱싱·브로드캐스팅·선형대수/난수, `Series`/`DataFrame`, CSV/Parquet/SQL 입출력, `loc`/`iloc`/`query`, 결측치·문자열·범주형·날짜 처리, `GroupBy`, `merge`/`concat`, `pivot`/`melt`, 시계열 리샘플링·윈도우 함수, EDA 시각화, Copy-on-Write·Polars 비교와 실전 커머스 RFM·코호트 매출 분석까지 다룹니다.
 
 ## 산업 자동화
 

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="560" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="460" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">NumPy 브로드캐스팅(Broadcasting) 형상 확장 원리</text>
+  <text x="460" y="60" text-anchor="middle" font-size="13" fill="#64748b">서로 다른 shape의 배열도 차원 규칙을 만족하면 메모리 복사 없이 원소별 연산이 수행됩니다</text>
+
+  <!-- ==================== CASE 1 ==================== -->
+  <rect x="28" y="82" width="864" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="44" y="96" width="84" height="24" rx="12" fill="#2563eb"/>
+  <text x="86" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">사례 1</text>
+  <text x="140" y="113" font-size="14" font-weight="700" fill="#1e293b">2차원 + 1차원: (3, 3) + (3,) → (3, 3)</text>
+  <text x="44" y="135" font-size="12" fill="#64748b">1차원 배열 (3,)이 왼쪽에 축 1을 추가해 (1, 3)으로 정렬된 뒤, 행(axis=0) 방향으로 3회 가상 확장</text>
+
+  <!-- Matrix A (3,3) -->
+  <g transform="translate(88, 152)">
+    <text x="63" y="-6" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">A: (3, 3)</text>
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="20" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">0</text>
+    <rect x="43" y="0" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="63" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">0</text>
+    <rect x="86" y="0" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="106" y="21" text-anchor="middle" font-size="13" fill="#1e3a8a">0</text>
+    <!-- Row 1 -->
+    <rect x="0" y="35" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="20" y="56" text-anchor="middle" font-size="13" fill="#1e3a8a">10</text>
+    <rect x="43" y="35" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="63" y="56" text-anchor="middle" font-size="13" fill="#1e3a8a">10</text>
+    <rect x="86" y="35" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="106" y="56" text-anchor="middle" font-size="13" fill="#1e3a8a">10</text>
+    <!-- Row 2 -->
+    <rect x="0" y="70" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="20" y="91" text-anchor="middle" font-size="13" fill="#1e3a8a">20</text>
+    <rect x="43" y="70" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="63" y="91" text-anchor="middle" font-size="13" fill="#1e3a8a">20</text>
+    <rect x="86" y="70" width="40" height="32" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="106" y="91" text-anchor="middle" font-size="13" fill="#1e3a8a">20</text>
+  </g>
+
+  <!-- Plus sign -->
+  <text x="275" y="212" text-anchor="middle" font-size="24" font-weight="700" fill="#475569">+</text>
+
+  <!-- Vector B (3,) expanded to (3,3) -->
+  <g transform="translate(338, 152)">
+    <text x="63" y="-6" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">b: (3,) → (1, 3)</text>
+    <!-- Actual Row 0 -->
+    <rect x="0" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="20" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">1</text>
+    <rect x="43" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="63" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">2</text>
+    <rect x="86" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="106" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">3</text>
+    <!-- Broadcasted Row 1 -->
+    <rect x="0" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="20" y="56" text-anchor="middle" font-size="13" fill="#059669">1</text>
+    <rect x="43" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="63" y="56" text-anchor="middle" font-size="13" fill="#059669">2</text>
+    <rect x="86" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="106" y="56" text-anchor="middle" font-size="13" fill="#059669">3</text>
+    <!-- Broadcasted Row 2 -->
+    <rect x="0" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="20" y="91" text-anchor="middle" font-size="13" fill="#059669">1</text>
+    <rect x="43" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="63" y="91" text-anchor="middle" font-size="13" fill="#059669">2</text>
+    <rect x="86" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="106" y="91" text-anchor="middle" font-size="13" fill="#059669">3</text>
+    <!-- Expansion arrow label -->
+    <line x1="138" y1="16" x2="138" y2="86" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="148" y="56" font-size="11" font-weight="600" fill="#059669">가상 확장</text>
+    <text x="148" y="71" font-size="10" fill="#64748b">(복사 없음)</text>
+  </g>
+
+  <!-- Equals sign -->
+  <text x="602" y="212" text-anchor="middle" font-size="24" font-weight="700" fill="#475569">=</text>
+
+  <!-- Result Matrix C (3,3) -->
+  <g transform="translate(664, 152)">
+    <text x="63" y="-6" text-anchor="middle" font-size="12" font-weight="600" fill="#7c3aed">결과: (3, 3)</text>
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="20" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">1</text>
+    <rect x="43" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="63" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">2</text>
+    <rect x="86" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="106" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">3</text>
+    <!-- Row 1 -->
+    <rect x="0" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="20" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">11</text>
+    <rect x="43" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="63" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">12</text>
+    <rect x="86" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="106" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">13</text>
+    <!-- Row 2 -->
+    <rect x="0" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="20" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">21</text>
+    <rect x="43" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="63" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">22</text>
+    <rect x="86" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="106" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">23</text>
+  </g>
+
+  <!-- ==================== CASE 2 ==================== -->
+  <rect x="28" y="294" width="864" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="44" y="308" width="84" height="24" rx="12" fill="#0891b2"/>
+  <text x="86" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">사례 2</text>
+  <text x="140" y="325" font-size="14" font-weight="700" fill="#1e293b">열 벡터 + 행 벡터: (3, 1) + (1, 4) → (3, 4)</text>
+  <text x="44" y="347" font-size="12" fill="#64748b">양쪽 배열의 크기가 1인 축이 상대방 축의 크기에 맞춰 동시에 확장되어 격자(outer sum) 형태가 생성됩니다</text>
+
+  <!-- Col vector (3,1) expanded to (3,4) -->
+  <g transform="translate(68, 364)">
+    <text x="84" y="-6" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">col: (3, 1) → (3, 4)</text>
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="40" height="32" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="20" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">0</text>
+    <rect x="43" y="0" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="63" y="21" text-anchor="middle" font-size="13" fill="#2563eb">0</text>
+    <rect x="86" y="0" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="106" y="21" text-anchor="middle" font-size="13" fill="#2563eb">0</text>
+    <rect x="129" y="0" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="149" y="21" text-anchor="middle" font-size="13" fill="#2563eb">0</text>
+    <!-- Row 1 -->
+    <rect x="0" y="35" width="40" height="32" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="20" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">10</text>
+    <rect x="43" y="35" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="63" y="56" text-anchor="middle" font-size="13" fill="#2563eb">10</text>
+    <rect x="86" y="35" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="106" y="56" text-anchor="middle" font-size="13" fill="#2563eb">10</text>
+    <rect x="129" y="35" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="149" y="56" text-anchor="middle" font-size="13" fill="#2563eb">10</text>
+    <!-- Row 2 -->
+    <rect x="0" y="70" width="40" height="32" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="20" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">20</text>
+    <rect x="43" y="70" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="63" y="91" text-anchor="middle" font-size="13" fill="#2563eb">20</text>
+    <rect x="86" y="70" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="106" y="91" text-anchor="middle" font-size="13" fill="#2563eb">20</text>
+    <rect x="129" y="70" width="40" height="32" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-dasharray="4,2"/>
+    <text x="149" y="91" text-anchor="middle" font-size="13" fill="#2563eb">20</text>
+    <text x="84" y="117" text-anchor="middle" font-size="10.5" fill="#2563eb">열(axis=1) 방향으로 확장 →</text>
+  </g>
+
+  <!-- Plus sign -->
+  <text x="282" y="424" text-anchor="middle" font-size="24" font-weight="700" fill="#475569">+</text>
+
+  <!-- Row vector (1,4) expanded to (3,4) -->
+  <g transform="translate(328, 364)">
+    <text x="84" y="-6" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">row: (1, 4) → (3, 4)</text>
+    <!-- Actual Row 0 -->
+    <rect x="0" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="20" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">1</text>
+    <rect x="43" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="63" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">2</text>
+    <rect x="86" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="106" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">3</text>
+    <rect x="129" y="0" width="40" height="32" rx="4" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+    <text x="149" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">4</text>
+    <!-- Ghost Row 1 -->
+    <rect x="0" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="20" y="56" text-anchor="middle" font-size="13" fill="#059669">1</text>
+    <rect x="43" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="63" y="56" text-anchor="middle" font-size="13" fill="#059669">2</text>
+    <rect x="86" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="106" y="56" text-anchor="middle" font-size="13" fill="#059669">3</text>
+    <rect x="129" y="35" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="149" y="56" text-anchor="middle" font-size="13" fill="#059669">4</text>
+    <!-- Ghost Row 2 -->
+    <rect x="0" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="20" y="91" text-anchor="middle" font-size="13" fill="#059669">1</text>
+    <rect x="43" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="63" y="91" text-anchor="middle" font-size="13" fill="#059669">2</text>
+    <rect x="86" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="106" y="91" text-anchor="middle" font-size="13" fill="#059669">3</text>
+    <rect x="129" y="70" width="40" height="32" rx="4" fill="#ecfdf5" stroke="#34d399" stroke-dasharray="4,2"/>
+    <text x="149" y="91" text-anchor="middle" font-size="13" fill="#059669">4</text>
+    <text x="84" y="117" text-anchor="middle" font-size="10.5" fill="#059669">↓ 행(axis=0) 방향으로 확장</text>
+  </g>
+
+  <!-- Equals sign -->
+  <text x="580" y="424" text-anchor="middle" font-size="24" font-weight="700" fill="#475569">=</text>
+
+  <!-- Result Matrix (3,4) -->
+  <g transform="translate(636, 364)">
+    <text x="84" y="-6" text-anchor="middle" font-size="12" font-weight="600" fill="#7c3aed">결과: (3, 4)</text>
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="20" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">1</text>
+    <rect x="43" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="63" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">2</text>
+    <rect x="86" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="106" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">3</text>
+    <rect x="129" y="0" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="149" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">4</text>
+    <!-- Row 1 -->
+    <rect x="0" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="20" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">11</text>
+    <rect x="43" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="63" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">12</text>
+    <rect x="86" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="106" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">13</text>
+    <rect x="129" y="35" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="149" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">14</text>
+    <!-- Row 2 -->
+    <rect x="0" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="20" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">21</text>
+    <rect x="43" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="63" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">22</text>
+    <rect x="86" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="106" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">23</text>
+    <rect x="129" y="70" width="40" height="32" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+    <text x="149" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#4c1d95">24</text>
+  </g>
+
+  <!-- Rule Summary Footer -->
+  <rect x="28" y="502" width="864" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="46" y="529" font-size="12" fill="#1e3a8a">
+    <tspan font-weight="700">핵심 규칙:</tspan>
+    두 배열의 shape을 뒤(오른쪽) 축부터 비교했을 때 ① 두 차원의 크기가 같거나 ② 둘 중 하나가 1이면 호환됩니다. 차원 수가 부족하면 왼쪽에 1을 채워 비교합니다.
+  </text>
+</svg>
