@@ -41,6 +41,7 @@
 | Odin | 데이터 지향 설계와 명시적 메모리를 갖춘 C 대안 언어 | [Odin 기초부터 응용까지](Languages/Odin/Odin기초/00-목차.md) |
 | Erlang | 통신·분산·내결함성 시스템을 위한 BEAM/OTP 함수형 언어 | [Erlang 기초부터 응용까지](Languages/Erlang/Erlang기초/00-목차.md) |
 | JavaScript | 웹 플랫폼의 표준 언어이자 풀스택 동적 스크립트 언어 (ES2024+) | [JavaScript (ES2024+) 기초부터 응용까지](Languages/JavaScript/JavaScript기초/00-목차.md) |
+| MATLAB / Octave | 수치해석·신호처리·공학 계산과 시각화를 위한 행렬 기반 언어 | [MATLAB / Octave 기초부터 응용까지](Languages/MATLAB/MATLAB기초/00-목차.md) |
 
 ## 소프트웨어 설계
 
