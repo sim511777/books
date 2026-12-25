@@ -161,6 +161,7 @@
 - **[컴파일러 / 인터프리터 직접 만들기](ComputerScience/컴파일러와인터프리터/00-목차.md)** — Python 3.12+ 기반으로 LoxMini 언어 명세, 렉서, EBNF·재귀 하강/Pratt 파서, AST·트리워크 인터프리터, 스코프·클로저·함수 호출, 정적 타입 체커, TAC IR·상수 폴딩, 스택 기반 바이트코드 VM·컴파일러·점프 패칭, Mark-and-Sweep GC, 에러 보고/복구, JIT/LLVM 개요와 완성 언어 벤치마크 프로젝트까지 다룹니다.
 - **[소프트웨어 아키텍처 실무 — 클린 아키텍처 · DDD · MSA](ComputerScience/소프트웨어아키텍처/00-목차.md)** — 품질 속성과 ADR, 응집도/결합도·SOLID, 계층형 → 클린/헥사고날 아키텍처, DDD 전략적/전술적 설계(Bounded Context/ACL/Entity/VO/Aggregate/도메인 이벤트), CQRS·이벤트 소싱, 모듈러 모놀리스·점진적 분리, MSA·동기/비동기 통신, Saga·Transactional Outbox, 회복탄력성(서킷 브레이커/멱등성), 아키텍처 테스트·거버넌스와 실전 커머스 플랫폼 설계까지 다룹니다.
 - **[단위 테스트와 TDD 실무 — pytest · JUnit 5 · GoogleTest · xUnit](ComputerScience/단위테스트와TDD/00-목차.md)** — 테스트 피라미드·F.I.R.S.T.·AAA, Red-Green-Refactor TDD 사이클, 테스트 더블(Dummy/Stub/Spy/Mock/Fake), 의존성 분리·경계값 분석·파라미터화 테스트, 예외·비동기·속성 기반 테스트(Hypothesis), pytest/JUnit 5/GoogleTest/xUnit 4대 프레임워크 실전, Testcontainers 통합 테스트, 레거시 특성화 테스트, 커버리지·뮤테이션 테스트, CI/Flaky 관리와 실전 주문 결제 모듈 TDD 프로젝트까지 다룹니다.
+- **[정규 표현식과 텍스트 처리 실무](ComputerScience/정규표현식과텍스트처리/00-목차.md)** — 메타문자·수량자(탐욕/게으른/소유적), 앵커·그룹/역참조·전후방 탐색, 유니코드·한글 매칭, 실전 레시피, NFA/DFA 엔진 원리와 ReDoS 방어, `grep`/`ripgrep`/`sed`/`awk` CLI 파이프라인, Python `re`/`regex` 및 JS/Go/Rust 비교, CSV/JSON/로그 파싱, UTF-8/BOM/한글 정규화와 실전 웹 서버 로그 분석 파이프라인까지 다룹니다.
 
 ## 문학
 
