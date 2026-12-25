@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" width="980" height="300" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="sig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="mod-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <!-- White Background -->
+  <rect x="0" y="0" width="980" height="300" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="490" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">오디오 DSP 신호 처리 체인 (Signal Chain)</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12.5" fill="#64748b">processBlock() 내부에서 버퍼 단위로 순차 실행되는 대표적 신스 / 이펙트 파이프라인</text>
+
+  <!-- Outer Signal Chain Container -->
+  <rect x="20" y="76" width="940" height="164" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Stage 1: Audio / MIDI Input -->
+  <rect x="36" y="106" width="128" height="84" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="100" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Audio / MIDI</text>
+  <text x="100" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Input</text>
+  <text x="100" y="176" text-anchor="middle" font-size="10.5" fill="#475569">입력 버퍼 · 노트</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="164" y1="148" x2="188" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#sig-arrow)"/>
+
+  <!-- Stage 2: Oscillator / Filter -->
+  <rect x="192" y="106" width="136" height="84" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="260" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">Oscillator / Filter</text>
+  <text x="260" y="157" text-anchor="middle" font-size="10.5" fill="#475569">파형 생성 · LPF/HPF</text>
+  <text x="260" y="174" text-anchor="middle" font-size="10.5" fill="#64748b">주파수 음색 조각</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="328" y1="148" x2="352" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#sig-arrow)"/>
+
+  <!-- Stage 3: Dynamics (Compressor) -->
+  <rect x="356" y="106" width="136" height="84" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="424" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Dynamics</text>
+  <text x="424" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">(Compressor)</text>
+  <text x="424" y="175" text-anchor="middle" font-size="10.5" fill="#475569">음량 균형 · 어택/릴리스</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="492" y1="148" x2="516" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#sig-arrow)"/>
+
+  <!-- Stage 4: Delay / Reverb -->
+  <rect x="520" y="106" width="136" height="84" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="588" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Delay / Reverb</text>
+  <text x="588" y="157" text-anchor="middle" font-size="10.5" fill="#78350f">공간감 · 잔향 · 에코</text>
+  <text x="588" y="174" text-anchor="middle" font-size="10.5" fill="#b45309">Dry / Wet 믹스</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="656" y1="148" x2="680" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#sig-arrow)"/>
+
+  <!-- Stage 5: Gain / Limiter -->
+  <rect x="684" y="106" width="124" height="84" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="746" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Gain / Limiter</text>
+  <text x="746" y="157" text-anchor="middle" font-size="10.5" fill="#7f1d1d">출력 게인 조정</text>
+  <text x="746" y="174" text-anchor="middle" font-size="10.5" fill="#b91c1c">클리핑 방지 (0 dBFS)</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="808" y1="148" x2="832" y2="148" stroke="#334155" stroke-width="2" marker-end="url(#sig-arrow)"/>
+
+  <!-- Stage 6: Stereo Output Buffer -->
+  <rect x="836" y="106" width="110" height="84" rx="9" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  <text x="891" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Stereo Output</text>
+  <text x="891" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Buffer</text>
+  <text x="891" y="176" text-anchor="middle" font-size="10.5" fill="#475569">Ch 0 (L) · Ch 1 (R)</text>
+
+  <!-- Modulation / Parameter Annotation Bar -->
+  <line x1="260" y1="218" x2="746" y2="218" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="260" y1="218" x2="260" y2="194" stroke="#6366f1" stroke-width="1.2" marker-end="url(#mod-arrow)"/>
+  <line x1="424" y1="218" x2="424" y2="194" stroke="#6366f1" stroke-width="1.2" marker-end="url(#mod-arrow)"/>
+  <line x1="588" y1="218" x2="588" y2="194" stroke="#6366f1" stroke-width="1.2" marker-end="url(#mod-arrow)"/>
+  <line x1="746" y1="218" x2="746" y2="194" stroke="#6366f1" stroke-width="1.2" marker-end="url(#mod-arrow)"/>
+  <rect x="370" y="207" width="260" height="22" rx="4" fill="#f8fafc"/>
+  <text x="500" y="222" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">APVTS 파라미터 · SmoothedValue · LFO / ADSR 제어</text>
+
+  <!-- Footer -->
+  <text x="490" y="272" text-anchor="middle" font-size="11.5" fill="#475569">각 단계는 <tspan font-family="Consolas, monospace" font-weight="600" fill="#0f172a">juce::dsp::ProcessContextReplacing&lt;float&gt;</tspan> 또는 샘플 루프를 통해 인플레이스(In-place)로 처리하여 메모리 복사를 최소화합니다.</text>
+</svg>

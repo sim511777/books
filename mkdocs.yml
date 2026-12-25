@@ -179,3 +179,4 @@ nav:
       - "정규 표현식과 텍스트 처리": ComputerScience/정규표현식과텍스트처리/00-목차.md
   - 특화 분야:
       - "임베디드 / MCU (C / Rust)": Specialized/임베디드MCU기초/00-목차.md
+      - "JUCE (C++ 오디오/VST3)": Specialized/JUCE오디오개발/00-목차.md

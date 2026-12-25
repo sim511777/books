@@ -166,6 +166,7 @@
 ## 특화 분야
 
 - **[임베디드 / MCU 프로그래밍 실무 (C / Rust)](Specialized/임베디드MCU기초/00-목차.md)** — ARM Cortex-M 메모리 맵과 링커 스크립트, `volatile`/MMIO 레지스터 제어, GPIO·타이머/PWM·NVIC 인터럽트, UART 링 버퍼·I2C/SPI·ADC/DAC, DMA·저전력 모드, FreeRTOS 태스크/동기화, 임베디드 Rust(`#![no_std]`/`embedded-hal`/Embassy), SWD/OpenOCD/`probe-rs` 디버깅, 워치독·부트로더/OTA와 실전 스마트 온습도 모니터 노드까지 다룹니다.
+- **[JUCE (C++)로 배우는 오디오 애플리케이션 & VST3 플러그인 개발](Specialized/JUCE오디오개발/00-목차.md)** — JUCE 8 / C++20 / CMake 기반으로 디지털 오디오·버퍼, 컴포넌트/LookAndFeel UI, 실시간 오디오 스레드 안전성과 Lock-Free, `AudioProcessor`와 APVTS, 오실레이터·필터(`juce_dsp`)·딜레이/리버브/컴프레서, MIDI·`Synthesiser`, 상태 저장/프리셋, FFT 스펙트럼 시각화, VST3/AU/Standalone 빌드·`pluginval`, SIMD 최적화와 실전 신스+이펙트 플러그인 프로젝트까지 다룹니다.
 
 ## 문학
 

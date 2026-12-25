@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- White Background -->
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">JUCE 오디오 플러그인 아키텍처 (듀얼 스레드 모델)</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#64748b">실시간 오디오 스레드와 메시지(UI) 스레드의 엄격한 분리 및 Lock-Free 데이터 동기화</text>
+
+  <!-- DAW Host Top Bar -->
+  <rect x="40" y="84" width="880" height="68" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="480" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">DAW 호스트 (Ableton Live, Logic Pro, Cubase, Reaper 등)</text>
+  <text x="230" y="134" text-anchor="middle" font-size="12" fill="#475569">오디오 버퍼 · MIDI 이벤트 · 트랜스포트 정보 전달</text>
+  <text x="730" y="134" text-anchor="middle" font-size="12" fill="#475569">윈도우 생성 · 마우스/키보드 입력 · 오토메이션</text>
+
+  <!-- Divider inside DAW -->
+  <line x1="480" y1="98" x2="480" y2="142" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Left Container: Real-time Audio Thread -->
+  <rect x="40" y="190" width="360" height="260" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="190" width="360" height="40" rx="12" fill="#2563eb"/>
+  <rect x="40" y="216" width="360" height="14" fill="#2563eb"/>
+  <text x="220" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">오디오 스레드 (Real-time / High Priority)</text>
+
+  <!-- AudioProcessor Box -->
+  <rect x="64" y="248" width="312" height="92" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="220" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">AudioProcessor</text>
+  <text x="220" y="297" text-anchor="middle" font-size="12" fill="#334155">processBlock(AudioBuffer&lt;float&gt;&amp;, MidiBuffer&amp;)</text>
+  <text x="220" y="319" text-anchor="middle" font-size="11.5" fill="#64748b">DSP 연산 · 필터 · 신스 보이스 · 이펙트 처리</text>
+
+  <!-- Constraints Box -->
+  <rect x="64" y="356" width="312" height="76" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="220" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Lock-Free 실시간 제약 (필수)</text>
+  <text x="220" y="399" text-anchor="middle" font-size="11" fill="#1e3a8a">• 메모리 동적 할당(new/malloc) 금지</text>
+  <text x="220" y="418" text-anchor="middle" font-size="11" fill="#1e3a8a">• Mutex/Lock, 파일 I/O, 시스템 콜 금지</text>
+
+  <!-- Center Bridge: Thread-Safe Synchronization -->
+  <rect x="424" y="216" width="112" height="214" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="480" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">스레드 안전</text>
+  <text x="480" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">연결 계층</text>
+
+  <rect x="436" y="272" width="88" height="40" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="480" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">APVTS</text>
+  <text x="480" y="304" text-anchor="middle" font-size="9.5" fill="#78350f">파라미터 트리</text>
+
+  <rect x="436" y="324" width="88" height="40" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="480" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">std::atomic</text>
+  <text x="480" y="356" text-anchor="middle" font-size="9.5" fill="#78350f">단일 값/미터</text>
+
+  <rect x="436" y="376" width="88" height="40" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="480" y="394" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">Lock-Free</text>
+  <text x="480" y="408" text-anchor="middle" font-size="9.5" fill="#78350f">FIFO / AbstractFifo</text>
+
+  <!-- Right Container: Message / UI Thread -->
+  <rect x="560" y="190" width="360" height="260" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="560" y="190" width="360" height="40" rx="12" fill="#059669"/>
+  <rect x="560" y="216" width="360" height="14" fill="#059669"/>
+  <text x="740" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">메시지 / UI 스레드 (Main Thread)</text>
+
+  <!-- AudioProcessorEditor Box -->
+  <rect x="584" y="248" width="312" height="92" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <text x="740" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">AudioProcessorEditor</text>
+  <text x="740" y="297" text-anchor="middle" font-size="12" fill="#334155">Slider · Button · ComboBox · LookAndFeel</text>
+  <text x="740" y="319" text-anchor="middle" font-size="11.5" fill="#64748b">paint() · resized() · 파형/스펙트럼 시각화</text>
+
+  <!-- UI Details Box -->
+  <rect x="584" y="356" width="312" height="76" rx="8" fill="#d1fae5" stroke="#34d399" stroke-width="1"/>
+  <text x="740" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">UI 및 비실시간 작업</text>
+  <text x="740" y="399" text-anchor="middle" font-size="11" fill="#064e3b">• Timer / VBlank 주기적 화면 갱신 (30~60 FPS)</text>
+  <text x="740" y="418" text-anchor="middle" font-size="11" fill="#064e3b">• 프리셋 파일 I/O, XML/ValueTree 직렬화</text>
+
+  <!-- Vertical Arrows: DAW <-> Threads -->
+  <line x1="220" y1="152" x2="220" y2="186" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <line x1="740" y1="152" x2="740" y2="186" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+
+  <!-- Horizontal Arrows: Audio Thread <-> Bridge <-> UI Thread -->
+  <line x1="400" y1="292" x2="432" y2="292" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+  <line x1="528" y1="292" x2="560" y2="292" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+
+  <line x1="400" y1="344" x2="432" y2="344" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+  <line x1="528" y1="344" x2="560" y2="344" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+
+  <line x1="400" y1="396" x2="432" y2="396" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+  <line x1="528" y1="396" x2="560" y2="396" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+
+  <!-- Footer Note -->
+  <rect x="40" y="468" width="880" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="480" y="489" text-anchor="middle" font-size="11.5" fill="#475569">핵심 원칙: AudioProcessor는 Editor가 없어도(Headless) 독립 실행 가능해야 하며, Editor는 Processor의 수명에 종속됩니다.</text>
+</svg>
