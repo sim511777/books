@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 0 L 9 0 L 5 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-restart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a90533"/>
+    </marker>
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <!-- White Background -->
+  <rect width="960" height="590" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">OTP 감독 트리 (Supervision Tree)와 재시작 전략</text>
+  <text x="480" y="54" text-anchor="middle" font-size="12.5" fill="#475569">장애는 격리하고, 상태가 오염된 프로세스는 감독자가 깨끗한 초기 상태로 자동 복구한다</text>
+
+  <!-- Root Application Supervisor -->
+  <g transform="translate(300, 80)">
+    <rect width="360" height="90" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="2" filter="url(#card-shadow)"/>
+    <text x="180" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Root Application Supervisor</text>
+    <text x="180" y="45" text-anchor="middle" font-size="11.5" fill="#cbd5e1">my_app_sup  (최상위 감독자)</text>
+    <rect x="85" y="56" width="190" height="22" rx="11" fill="#a90533"/>
+    <text x="180" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">전략: one_for_one</text>
+  </g>
+
+  <!-- Root Strategy Callout -->
+  <rect x="684" y="92" width="242" height="62" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="698" y="113" font-size="11" font-weight="700" fill="#9f1239">one_for_one</text>
+  <text x="698" y="130" font-size="10.5" fill="#475569">중단된 자식 프로세스 하나만 재시작</text>
+  <text x="698" y="145" font-size="10" fill="#64748b">다른 하위 감독자는 영향 없음</text>
+  <line x1="660" y1="125" x2="684" y2="125" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Connectors Root -> Sub-Supervisors -->
+  <path d="M 420 170 L 420 202 L 295 202 L 295 228" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-down)"/>
+  <path d="M 540 170 L 540 202 L 735 202 L 735 228" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-down)"/>
+
+  <!-- Left Sub-Supervisor (rest_for_one) -->
+  <g transform="translate(135, 232)">
+    <rect width="320" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#card-shadow)"/>
+    <text x="160" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Sub-Supervisor: core_sup</text>
+    <rect x="65" y="34" width="190" height="22" rx="11" fill="#2563eb"/>
+    <text x="160" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">전략: rest_for_one</text>
+    <text x="160" y="73" text-anchor="middle" font-size="10.5" fill="#1e40af">중단된 자식 + 그 이후 시작된 자식 모두 재시작</text>
+  </g>
+
+  <!-- Right Sub-Supervisor (one_for_one) -->
+  <g transform="translate(595, 232)">
+    <rect width="280" height="86" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" filter="url(#card-shadow)"/>
+    <text x="140" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">Sub-Supervisor: worker_sup</text>
+    <rect x="45" y="34" width="190" height="22" rx="11" fill="#0d9488"/>
+    <text x="140" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">전략: one_for_one</text>
+    <text x="140" y="73" text-anchor="middle" font-size="10.5" fill="#0f766e">독립된 작업 워커를 개별 재시작</text>
+  </g>
+
+  <!-- Connectors core_sup -> 3 Workers -->
+  <path d="M 225 318 L 225 352 L 105 352 L 105 378" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+  <path d="M 295 318 L 295 378" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+  <path d="M 365 318 L 365 352 L 485 352 L 485 378" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- Highlight Box for rest_for_one effect -->
+  <rect x="205" y="370" width="368" height="114" rx="10" fill="#fff1f2" fill-opacity="0.55" stroke="#a90533" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="389" y="476" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">예: ② cache_mgr 중단 시 → ②와 ③ 함께 재시작 (① db_conn 유지)</text>
+
+  <!-- Worker 1: db_conn -->
+  <g transform="translate(28, 382)">
+    <rect width="154" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.8" filter="url(#card-shadow)"/>
+    <circle cx="20" cy="20" r="10" fill="#1e293b"/>
+    <text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+    <text x="38" y="24" font-size="12" font-weight="700" fill="#0f172a">db_conn</text>
+    <rect x="16" y="34" width="122" height="18" rx="4" fill="#e2e8f0"/>
+    <text x="77" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">gen_server</text>
+    <text x="77" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">restart: permanent</text>
+  </g>
+
+  <!-- Worker 2: cache_mgr -->
+  <g transform="translate(218, 382)">
+    <rect width="154" height="72" rx="8" fill="#ffffff" stroke="#a90533" stroke-width="2" filter="url(#card-shadow)"/>
+    <circle cx="20" cy="20" r="10" fill="#a90533"/>
+    <text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+    <text x="38" y="24" font-size="12" font-weight="700" fill="#9f1239">cache_mgr</text>
+    <rect x="16" y="34" width="122" height="18" rx="4" fill="#ffe4e6"/>
+    <text x="77" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">gen_server</text>
+    <text x="77" y="64" text-anchor="middle" font-size="9.5" fill="#be123c">장애 발생 지점 (예시)</text>
+  </g>
+
+  <!-- Dependency arrow 2 -> 3 -->
+  <line x1="372" y1="418" x2="404" y2="418" stroke="#a90533" stroke-width="1.8" marker-end="url(#arrow-restart)"/>
+
+  <!-- Worker 3: session_fsm -->
+  <g transform="translate(408, 382)">
+    <rect width="154" height="72" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#card-shadow)"/>
+    <circle cx="20" cy="20" r="10" fill="#d97706"/>
+    <text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+    <text x="38" y="24" font-size="12" font-weight="700" fill="#92400e">session_fsm</text>
+    <rect x="16" y="34" width="122" height="18" rx="4" fill="#fef3c7"/>
+    <text x="77" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">gen_statem</text>
+    <text x="77" y="64" text-anchor="middle" font-size="9.5" fill="#b45309">restart: transient</text>
+  </g>
+
+  <!-- Connectors worker_sup -> 2 Workers -->
+  <path d="M 700 318 L 700 352 L 668 352 L 668 378" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+  <path d="M 770 318 L 770 352 L 842 352 L 842 378" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-down)"/>
+
+  <!-- Worker 4: job_worker_1 -->
+  <g transform="translate(596, 382)">
+    <rect width="144" height="72" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" filter="url(#card-shadow)"/>
+    <text x="72" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">job_worker_1</text>
+    <rect x="14" y="34" width="116" height="18" rx="4" fill="#ccfbf1"/>
+    <text x="72" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">gen_server</text>
+    <text x="72" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">restart: temporary</text>
+  </g>
+
+  <!-- Worker 5: job_worker_2 -->
+  <g transform="translate(768, 382)">
+    <rect width="144" height="72" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" filter="url(#card-shadow)"/>
+    <text x="72" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">job_worker_2</text>
+    <rect x="14" y="34" width="116" height="18" rx="4" fill="#ccfbf1"/>
+    <text x="72" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">gen_server</text>
+    <text x="72" y="64" text-anchor="middle" font-size="9.5" fill="#64748b">restart: temporary</text>
+  </g>
+
+  <!-- Bottom Policy Legend Box -->
+  <rect x="28" y="502" width="904" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="48" y="524" font-size="11.5" font-weight="700" fill="#0f172a">재시작 강도 (Restart Intensity)</text>
+  <text x="48" y="544" font-size="10.5" fill="#475569">intensity =&gt; 3, period =&gt; 5  →  5초 내 3회 초과 중단 시 하위 감독자도 스스로 종료하여 상위 감독자에게 복구 에스컬레이션</text>
+
+  <line x1="600" y1="512" x2="600" y2="550" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="618" y="524" font-size="11.5" font-weight="700" fill="#0f172a">자식 재시작 유형 (Restart Type)</text>
+  <text x="618" y="544" font-size="10.5" fill="#475569">permanent: 항상 | transient: 비정상 종료 시 | temporary: 재시작 안 함</text>
+
+  <!-- Footer -->
+  <text x="480" y="578" text-anchor="middle" font-size="10.5" fill="#94a3b8">Erlang 기초부터 OTP까지 — OTP 감독 트리(Supervision Tree) 다이어그램</text>
+</svg>
