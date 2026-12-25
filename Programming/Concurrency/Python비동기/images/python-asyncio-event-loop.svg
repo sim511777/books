@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Python asyncio 이벤트 루프 아키텍처</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#64748b">단일 스레드에서 논블로킹 I/O와 코루틴 스위칭을 조율하는 핵심 구조</text>
+
+  <!-- Single Thread Outer Boundary -->
+  <rect x="30" y="82" width="600" height="418" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 4"/>
+  <rect x="46" y="71" width="168" height="24" rx="6" fill="#1e293b"/>
+  <text x="130" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">단일 스레드 (Main Thread)</text>
+
+  <!-- Event Loop Core Box -->
+  <rect x="52" y="106" width="556" height="372" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
+  <text x="330" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">Event Loop (이벤트 루프 · _run_once() 사이클)</text>
+
+  <!-- 1. Ready Queue -->
+  <rect x="76" y="156" width="230" height="106" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="76" y="156" width="230" height="28" rx="10" fill="#2563eb"/>
+  <rect x="76" y="172" width="230" height="12" fill="#2563eb"/>
+  <text x="191" y="175" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">1. Ready Queue (준비 큐)</text>
+  <rect x="94" y="198" width="56" height="28" rx="5" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="122" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Handle A</text>
+  <rect x="160" y="198" width="56" height="28" rx="5" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="188" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Handle B</text>
+  <rect x="226" y="198" width="56" height="28" rx="5" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="254" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Handle C</text>
+  <text x="191" y="248" text-anchor="middle" font-size="11" fill="#475569">collections.deque · 즉시 실행 대기</text>
+
+  <!-- 2. Timer Heap -->
+  <rect x="354" y="156" width="230" height="106" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="354" y="156" width="230" height="28" rx="10" fill="#d97706"/>
+  <rect x="354" y="172" width="230" height="12" fill="#d97706"/>
+  <text x="469" y="175" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">2. Scheduled Heap (타이머 힙)</text>
+  <text x="469" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">TimerHandle (최소 힙 / heapq)</text>
+  <text x="469" y="226" text-anchor="middle" font-size="11" fill="#475569">call_later() · call_at() · sleep()</text>
+  <text x="469" y="248" text-anchor="middle" font-size="11" fill="#64748b">만료된 항목 → Ready Queue 이동</text>
+
+  <!-- Timer Heap -> Ready Queue arrow -->
+  <path d="M 354 209 L 310 209" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="331" y="200" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">만료</text>
+
+  <!-- 3. Task Step / Coroutine Execution -->
+  <rect x="76" y="300" width="230" height="114" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="76" y="300" width="230" height="28" rx="10" fill="#0d9488"/>
+  <rect x="76" y="316" width="230" height="12" fill="#0d9488"/>
+  <text x="191" y="319" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">3. Task Step 실행</text>
+  <text x="191" y="350" text-anchor="middle" font-size="12" font-weight="600" fill="#115e59">coro.send(None) 호출</text>
+  <text x="191" y="370" text-anchor="middle" font-size="11" fill="#475569">await 지점까지 동기 코드 실행</text>
+  <text x="191" y="390" text-anchor="middle" font-size="11" fill="#475569">Future yield → 제어권 반환</text>
+  <text x="191" y="406" text-anchor="middle" font-size="10" fill="#64748b">(완료 시 StopIteration 발생)</text>
+
+  <!-- Ready Queue -> Task Step -->
+  <path d="M 191 262 L 191 296" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="217" y="283" font-size="10" font-weight="600" fill="#1d4ed8">popleft()</text>
+
+  <!-- 4. OS Selector -->
+  <rect x="354" y="300" width="230" height="114" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="354" y="300" width="230" height="28" rx="10" fill="#475569"/>
+  <rect x="354" y="316" width="230" height="12" fill="#475569"/>
+  <text x="469" y="319" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">4. OS Selector (I/O 멀티플렉싱)</text>
+  <text x="469" y="351" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">epoll (Linux) / kqueue (macOS)</text>
+  <text x="469" y="371" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">IOCP / select (Windows)</text>
+  <text x="469" y="396" text-anchor="middle" font-size="11" fill="#475569">selector.select(timeout)</text>
+
+  <!-- Task Step -> OS Selector (register fd / wait) -->
+  <path d="M 306 346 L 350 346" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <text x="328" y="338" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">대기 등록</text>
+
+  <!-- OS Selector -> Ready Queue (callback enqueue) -->
+  <path d="M 380 300 C 360 278, 300 278, 250 264" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-slate)"/>
+  <text x="328" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">완료 콜백 등록</text>
+
+  <!-- Loop Cycle Footer Note -->
+  <rect x="76" y="432" width="508" height="30" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="330" y="451" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">반복: Ready Queue 실행 → Timer 만료 확인 → Selector I/O 대기 → 완료 콜백 큐잉</text>
+
+  <!-- Right Side: OS Kernel & Non-blocking I/O -->
+  <rect x="668" y="106" width="262" height="372" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+  <text x="799" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">OS 커널 &amp; 논블로킹 I/O</text>
+
+  <!-- Sockets / Pipes -->
+  <rect x="692" y="158" width="214" height="72" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="799" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">TCP / HTTP 소켓</text>
+  <text x="799" y="202" text-anchor="middle" font-size="11" fill="#475569">non-blocking (O_NONBLOCK)</text>
+  <text x="799" y="218" text-anchor="middle" font-size="11" fill="#64748b">수천 개 연결 동시 감시</text>
+
+  <rect x="692" y="246" width="214" height="72" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="799" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">DB / Redis / 파이프</text>
+  <text x="799" y="290" text-anchor="middle" font-size="11" fill="#475569">asyncpg · redis.asyncio 등</text>
+  <text x="799" y="306" text-anchor="middle" font-size="11" fill="#64748b">읽기/쓰기 가능 이벤트 알림</text>
+
+  <rect x="692" y="334" width="214" height="72" rx="8" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="799" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">스레드/프로세스 풀</text>
+  <text x="799" y="378" text-anchor="middle" font-size="11" fill="#475569">asyncio.to_thread() · Executor</text>
+  <text x="799" y="394" text-anchor="middle" font-size="11" fill="#64748b">블로킹 파일 I/O · CPU 연산</text>
+
+  <rect x="692" y="422" width="214" height="38" rx="8" fill="#ccfbf1" stroke="#5eead4" stroke-width="1"/>
+  <text x="799" y="445" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a">이벤트 발생 → Future.set_result()</text>
+
+  <!-- Selector <-> OS Kernel Arrows -->
+  <path d="M 584 342 L 664 342" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <text x="626" y="333" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">fd 감시</text>
+
+  <path d="M 664 374 L 584 374" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <text x="626" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">준비 완료</text>
+
+  <!-- Legend / Bottom Caption -->
+  <text x="480" y="522" text-anchor="middle" font-size="12" fill="#64748b">주의: Task Step 내부에서 동기 블로킹 함수(time.sleep, requests.get 등)를 호출하면 전체 이벤트 루프가 멈춥니다.</text>
+</svg>
