@@ -149,6 +149,7 @@ nav:
       - "NumPy와 Pandas (Python)": MachineLearning/NumPyPandas기초/00-목차.md
       - "scikit-learn 심화 (Python)": MachineLearning/ScikitLearn심화/00-목차.md
       - "PyTorch 딥러닝 실전 (Python)": MachineLearning/PyTorch딥러닝/00-목차.md
+      - "LLM 앱 개발 & RAG (Python)": MachineLearning/LLM앱개발RAG/00-목차.md
   - 산업 자동화:
       - "장비 제어 소프트웨어 개발 (C#/.NET)": EquipmentControl/장비제어소프트웨어개발/00-목차.md
   - 그래픽스 프로그래밍:

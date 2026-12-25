@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">에이전트 도구 호출 루프 (Agent Tool-Calling Loop)</text>
+  <text x="540" y="66" text-anchor="middle" font-size="13" fill="#64748B">목표 달성까지 추론 → 도구 실행 → 관찰을 반복하며 가드레일과 최대 스텝으로 제어</text>
+
+  <!-- Outer Guardrail Container for the Loop -->
+  <rect x="245" y="96" width="600" height="390" rx="16" fill="#F8FAFC" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="8,5"/>
+  <rect x="270" y="83" width="335" height="26" rx="13" fill="#DC2626"/>
+  <text x="437" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">가드레일 &amp; 최대 스텝 제어 (Max Steps / Guardrails)</text>
+
+  <!-- User Goal Node (Left) -->
+  <g filter="url(#card-shadow)">
+    <rect x="35" y="165" width="165" height="92" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  </g>
+  <text x="117" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">사용자 목표</text>
+  <text x="117" y="220" text-anchor="middle" font-size="12" fill="#1D4ED8">User Goal</text>
+  <text x="117" y="240" text-anchor="middle" font-size="11" fill="#475569">질문 · 복합 작업 요청</text>
+
+  <!-- Arrow: User Goal -> LLM Planner -->
+  <line x1="200" y1="211" x2="279" y2="211" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+  <!-- LLM Planner / Router -->
+  <g filter="url(#card-shadow)">
+    <rect x="285" y="155" width="215" height="112" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.2"/>
+  </g>
+  <text x="392" y="191" text-anchor="middle" font-size="15" font-weight="700" fill="#312E81">LLM 플래너 / 라우터</text>
+  <text x="392" y="213" text-anchor="middle" font-size="12" fill="#4338CA">Planner / Router</text>
+  <text x="392" y="236" text-anchor="middle" font-size="11" fill="#475569">상태 판단 · 다음 행동 결정</text>
+  <text x="392" y="253" text-anchor="middle" font-size="10.5" fill="#64748B">(step &lt; max_steps 확인)</text>
+
+  <!-- Arrow: LLM Planner -> Final Answer (Right, bypassing loop) -->
+  <line x1="500" y1="186" x2="874" y2="186" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="615" y="160" width="160" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="695" y="175" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">충분한 근거 확보 / 완료</text>
+
+  <!-- Final Answer Node (Right) -->
+  <g filter="url(#card-shadow)">
+    <rect x="880" y="140" width="165" height="106" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  </g>
+  <text x="962" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#064E3B">최종 답변</text>
+  <text x="962" y="199" text-anchor="middle" font-size="12" fill="#047857">Final Answer</text>
+  <text x="962" y="220" text-anchor="middle" font-size="11" fill="#475569">출처·근거 포함 출력</text>
+
+  <!-- Arrow: Max Steps Exceeded -> Fallback / Escalation -->
+  <path d="M 845 268 L 874 268" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <g filter="url(#card-shadow)">
+    <rect x="880" y="268" width="165" height="72" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  </g>
+  <text x="962" y="295" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991B1B">안전 중단 / 폴백</text>
+  <text x="962" y="314" text-anchor="middle" font-size="10.5" fill="#B91C1C">Max Steps·비용 초과 시</text>
+  <text x="962" y="329" text-anchor="middle" font-size="10.5" fill="#7F1D1D">부분 요약 또는 사람 승인</text>
+  <line x1="845" y1="304" x2="874" y2="304" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <!-- Arrow: LLM Planner -> Tool Selection -->
+  <path d="M 465 267 L 465 292 L 580 292 L 580 250 L 602 250" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <rect x="498" y="280" width="95" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="545" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#3730A3">도구 호출 결정</text>
+
+  <!-- Tool Selection Node -->
+  <g filter="url(#card-shadow)">
+    <rect x="608" y="212" width="208" height="78" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+  </g>
+  <text x="712" y="241" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">도구 선택 (Tool Selection)</text>
+  <text x="712" y="261" text-anchor="middle" font-size="11" fill="#475569">JSON Schema / Pydantic 인자 검증</text>
+  <text x="712" y="278" text-anchor="middle" font-size="10.5" fill="#64748B">허용 목록(Allowlist) · 권한 확인</text>
+
+  <!-- Arrow: Tool Selection -> Tool Execution -->
+  <line x1="712" y1="290" x2="712" y2="334" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+
+  <!-- Tool Execution Node -->
+  <g filter="url(#card-shadow)">
+    <rect x="595" y="340" width="234" height="106" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  </g>
+  <text x="712" y="368" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350F">도구 실행 (Tool Execution)</text>
+  <text x="712" y="388" text-anchor="middle" font-size="11" fill="#92400E">타임아웃 · 재시도 · 샌드박스 격리</text>
+  <!-- 3 tiny tool badges -->
+  <rect x="611" y="402" width="62" height="28" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="642" y="420" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">검색/RAG</text>
+  <rect x="681" y="402" width="62" height="28" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="712" y="420" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">DB/API</text>
+  <rect x="751" y="402" width="62" height="28" rx="6" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="782" y="420" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">코드 실행</text>
+
+  <!-- Arrow: Tool Execution -> Observation -->
+  <line x1="595" y1="393" x2="508" y2="393" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- Observation Node -->
+  <g filter="url(#card-shadow)">
+    <rect x="285" y="346" width="215" height="94" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  </g>
+  <text x="392" y="378" text-anchor="middle" font-size="13.5" font-weight="700" fill="#134E4A">관찰 결과 (Observation)</text>
+  <text x="392" y="399" text-anchor="middle" font-size="11" fill="#475569">실행 결과·에러 메시지 구조화</text>
+  <text x="392" y="418" text-anchor="middle" font-size="10.5" fill="#64748B">컨텍스트 길이 제어 · 인젝션 점검</text>
+
+  <!-- Loop Back Arrow: Observation -> LLM Planner -->
+  <line x1="392" y1="346" x2="392" y2="273" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+  <rect x="317" y="298" width="150" height="22" rx="11" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="392" y="313" text-anchor="middle" font-size="11" font-weight="600" fill="#0F766E">상태 업데이트 후 재추론</text>
+
+  <!-- Footer Guardrails Summary Strip -->
+  <rect x="275" y="454" width="540" height="24" rx="6" fill="#FEF2F2"/>
+  <text x="545" y="470" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">제어 지표: max_steps · 토큰 예산 · 도구 실행 타임아웃 · 쓰기 작업 Human-in-the-Loop</text>
+
+  <!-- Bottom Caption -->
+  <text x="540" y="530" text-anchor="middle" font-size="11.5" fill="#64748B">※ 에이전트 루프는 유연하지만 비용·지연·실패 가능성이 누적되므로, 결정론적 워크플로로 해결 가능한 구간은 일반 코드로 분리합니다.</text>
+</svg>

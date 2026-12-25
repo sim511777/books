@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="560" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">RAG (Retrieval-Augmented Generation) 전체 파이프라인 아키텍처</text>
+  <text x="560" y="66" text-anchor="middle" font-size="13" fill="#64748B">오프라인 수집(Ingestion) 단계와 온라인 질의(Query) 단계의 결합 구조</text>
+
+  <!-- Swimlane 1: Ingestion Pipeline -->
+  <rect x="30" y="92" width="1060" height="175" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="50" y="106" width="290" height="28" rx="6" fill="#0284C7"/>
+  <text x="195" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1. 수집 파이프라인 (Ingestion · 오프라인)</text>
+  <text x="1070" y="125" text-anchor="end" font-size="12" fill="#0369A1">주기적 배치 또는 변경분(CDC) 증분 색인</text>
+
+  <!-- Ingestion Nodes -->
+  <!-- Node 1: Docs -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="154" width="165" height="84" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  </g>
+  <text x="137" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">원본 문서 (Docs)</text>
+  <text x="137" y="206" text-anchor="middle" font-size="11.5" fill="#475569">PDF · Markdown · HTML</text>
+  <text x="137" y="223" text-anchor="middle" font-size="11" fill="#64748B">사내 위키 / DB / API</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="220" y1="196" x2="262" y2="196" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 2: Loader -->
+  <g filter="url(#shadow)">
+    <rect x="268" y="154" width="165" height="84" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  </g>
+  <text x="350" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">문서 로더 (Loader)</text>
+  <text x="350" y="206" text-anchor="middle" font-size="11.5" fill="#475569">텍스트 추출 · 정규화</text>
+  <text x="350" y="223" text-anchor="middle" font-size="11" fill="#64748B">메타데이터(출처/날짜) 부여</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="433" y1="196" x2="475" y2="196" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 3: Chunker -->
+  <g filter="url(#shadow)">
+    <rect x="481" y="154" width="165" height="84" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  </g>
+  <text x="563" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">청커 (Chunker)</text>
+  <text x="563" y="206" text-anchor="middle" font-size="11.5" fill="#475569">문맥 단위 분할 + Overlap</text>
+  <text x="563" y="223" text-anchor="middle" font-size="11" fill="#64748B">헤더·표 구조 보존</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="646" y1="196" x2="688" y2="196" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 4: Embedding -->
+  <g filter="url(#shadow)">
+    <rect x="694" y="154" width="165" height="84" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  </g>
+  <text x="776" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">임베딩 (Embedding)</text>
+  <text x="776" y="206" text-anchor="middle" font-size="11.5" fill="#475569">Dense 벡터 변환</text>
+  <text x="776" y="223" text-anchor="middle" font-size="11" fill="#64748B">+ 키워드(BM25) 토큰화</text>
+
+  <!-- Arrow 4->5 -->
+  <line x1="859" y1="196" x2="901" y2="196" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node 5: Vector DB -->
+  <g filter="url(#shadow)">
+    <rect x="907" y="154" width="165" height="84" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.2"/>
+  </g>
+  <text x="989" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">벡터 DB (Vector DB)</text>
+  <text x="989" y="204" text-anchor="middle" font-size="11.5" fill="#1E40AF">HNSW 벡터 인덱스</text>
+  <text x="989" y="222" text-anchor="middle" font-size="11" fill="#3B82F6">+ BM25 역색인 · 메타데이터</text>
+
+  <!-- Dashed Connection from Vector DB to Hybrid Retriever -->
+  <path d="M 989 238 L 989 294 L 408 294 L 408 378" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrow-slate)"/>
+  <rect x="615" y="281" width="175" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="702" y="297" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">색인 조회 (Dense + Sparse)</text>
+
+  <!-- Swimlane 2: Query Pipeline -->
+  <rect x="30" y="320" width="1060" height="190" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="50" y="334" width="275" height="28" rx="6" fill="#059669"/>
+  <text x="187" y="353" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2. 질의 파이프라인 (Query · 온라인)</text>
+  <text x="1070" y="353" text-anchor="end" font-size="12" fill="#047857">실시간 사용자 요청 · 스트리밍 응답</text>
+
+  <!-- Query Nodes (7 compact boxes spanning 1020px) -->
+  <!-- Q1: User Query -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="384" width="122" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  </g>
+  <text x="111" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">사용자 질문</text>
+  <text x="111" y="440" text-anchor="middle" font-size="11" fill="#475569">User Query</text>
+  <text x="111" y="460" text-anchor="middle" font-size="10.5" fill="#64748B">질의 정제/재작성</text>
+
+  <line x1="172" y1="432" x2="195" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Q2: Embedding + BM25 -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="384" width="126" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  </g>
+  <text x="263" y="420" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">임베딩 + BM25</text>
+  <text x="263" y="440" text-anchor="middle" font-size="11" fill="#475569">의미 벡터 변환</text>
+  <text x="263" y="460" text-anchor="middle" font-size="10.5" fill="#64748B">+ 키워드 질의 생성</text>
+
+  <line x1="326" y1="432" x2="349" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Q3: Hybrid Retriever -->
+  <g filter="url(#shadow)">
+    <rect x="354" y="384" width="128" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  </g>
+  <text x="418" y="418" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">하이브리드 검색기</text>
+  <text x="418" y="438" text-anchor="middle" font-size="11" fill="#475569">Hybrid Retriever</text>
+  <text x="418" y="458" text-anchor="middle" font-size="10.5" fill="#64748B">RRF 결합 · Top-K</text>
+
+  <line x1="482" y1="432" x2="505" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Q4: Reranker -->
+  <g filter="url(#shadow)">
+    <rect x="510" y="384" width="122" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  </g>
+  <text x="571" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">리랭커</text>
+  <text x="571" y="438" text-anchor="middle" font-size="11" fill="#475569">Reranker</text>
+  <text x="571" y="458" text-anchor="middle" font-size="10.5" fill="#64748B">Cross-Encoder 재정렬</text>
+
+  <line x1="632" y1="432" x2="655" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Q5: Prompt Assembly -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="384" width="126" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  </g>
+  <text x="723" y="418" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">프롬프트 조립</text>
+  <text x="723" y="438" text-anchor="middle" font-size="11" fill="#475569">Prompt Assembly</text>
+  <text x="723" y="458" text-anchor="middle" font-size="10.5" fill="#64748B">컨텍스트 + 출처 ID</text>
+
+  <line x1="786" y1="432" x2="809" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Q6: LLM -->
+  <g filter="url(#shadow)">
+    <rect x="814" y="384" width="106" height="96" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2.2"/>
+  </g>
+  <text x="867" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#064E3B">LLM</text>
+  <text x="867" y="440" text-anchor="middle" font-size="11" fill="#047857">근거 기반 생성</text>
+  <text x="867" y="458" text-anchor="middle" font-size="10.5" fill="#059669">토큰 스트리밍</text>
+
+  <line x1="920" y1="432" x2="943" y2="432" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Q7: Grounded Answer -->
+  <g filter="url(#shadow)">
+    <rect x="948" y="384" width="124" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  </g>
+  <text x="1010" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350F">근거 기반 답변</text>
+  <text x="1010" y="436" text-anchor="middle" font-size="11" fill="#92400E">+ 출처 인용</text>
+  <text x="1010" y="456" text-anchor="middle" font-size="10.5" fill="#B45309">Citations 검증</text>
+
+  <!-- Footer Note -->
+  <text x="560" y="540" text-anchor="middle" font-size="11.5" fill="#64748B">※ 검색 정확도(Recall@K)와 생성 충실도(Faithfulness)를 분리하여 평가·관측해야 프로덕션 품질을 안정적으로 개선할 수 있습니다.</text>
+</svg>
