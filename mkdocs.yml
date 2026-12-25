@@ -171,3 +171,4 @@ nav:
       - "데미안 (헤르만 헤세)": Literature/Demian/00-목차.md
   - 컴퓨터 과학 및 엔지니어링:
       - "네트워크 프로그래밍 & HTTP/TCP·IP": ComputerScience/네트워크프로그래밍/00-목차.md
+      - "운영체제(OS) 기초와 시스템 프로그래밍": ComputerScience/운영체제기초/00-목차.md

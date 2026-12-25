@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="980" height="560" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="490" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">가상 메모리 페이징과 TLB 주소 변환 흐름</text>
+  <text x="490" y="58" text-anchor="middle" font-size="12.5" fill="#64748B">CPU(MMU)가 가상 주소(VPN + Offset)를 물리 주소(PFN + Offset)로 변환하고 페이지 폴트를 처리하는 과정</text>
+
+  <!-- MMU Boundary Box -->
+  <rect x="28" y="80" width="668" height="398" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="46" y="102" font-size="11.5" font-weight="700" fill="#475569">CPU / MMU 주소 변환 계층</text>
+
+  <!-- Virtual Address Box -->
+  <g filter="url(#card-shadow)">
+    <text x="195" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">가상 주소 (Virtual Address)</text>
+    <rect x="65" y="134" width="150" height="48" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="140" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">VPN</text>
+    <text x="140" y="172" text-anchor="middle" font-size="10.5" fill="#2563EB">가상 페이지 번호</text>
+
+    <rect x="215" y="134" width="110" height="48" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="270" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#3730A3">Offset</text>
+    <text x="270" y="172" text-anchor="middle" font-size="10.5" fill="#4F46E5">페이지 내 오프셋</text>
+  </g>
+
+  <!-- Arrow VPN -> TLB -->
+  <path d="M 140 182 L 140 218" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="148" y="205" font-size="10.5" font-weight="600" fill="#1D4ED8">1. VPN 조회</text>
+
+  <!-- TLB Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="52" y="222" width="196" height="106" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+    <rect x="52" y="222" width="196" height="28" rx="10" fill="#ECFDF5"/>
+    <rect x="52" y="238" width="196" height="12" fill="#ECFDF5"/>
+    <line x1="52" y1="250" x2="248" y2="250" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="150" y="241" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">TLB (고속 변환 캐시)</text>
+    <!-- Mini table -->
+    <text x="86" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">VPN</text>
+    <text x="148" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">PFN</text>
+    <text x="210" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Flags</text>
+    <line x1="64" y1="274" x2="236" y2="274" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="86" y="290" text-anchor="middle" font-size="10" fill="#334155">0x004</text>
+    <text x="148" y="290" text-anchor="middle" font-size="10" fill="#059669" font-weight="700">0x1A2</text>
+    <text x="210" y="290" text-anchor="middle" font-size="10" fill="#64748B">V R W</text>
+    <text x="86" y="308" text-anchor="middle" font-size="10" fill="#334155">0x007</text>
+    <text x="148" y="308" text-anchor="middle" font-size="10" fill="#059669" font-weight="700">0x0F9</text>
+    <text x="210" y="308" text-anchor="middle" font-size="10" fill="#64748B">V R -</text>
+    <text x="150" y="322" text-anchor="middle" font-size="9.5" fill="#94A3B8">...</text>
+  </g>
+
+  <!-- TLB Hit arrow -> Physical Address PFN -->
+  <path d="M 248 262 L 420 262 L 420 186" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="266" y="242" width="128" height="22" rx="11" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="330" y="257" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">TLB Hit (즉시 PFN 획득)</text>
+
+  <!-- Offset direct passthrough arrow -->
+  <path d="M 270 134 L 270 108 L 570 108 L 570 130" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-blue)"/>
+  <text x="420" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338CA">Offset은 변환 없이 그대로 유지</text>
+
+  <!-- TLB Miss arrow -> Page Table -->
+  <path d="M 150 328 L 150 368 L 288 368" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="160" y="346" width="108" height="22" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+  <text x="214" y="361" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">TLB Miss (캐시 미스)</text>
+
+  <!-- Page Table Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="292" y="302" width="234" height="148" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+    <rect x="292" y="302" width="234" height="30" rx="10" fill="#FFFBEB"/>
+    <rect x="292" y="320" width="234" height="12" fill="#FFFBEB"/>
+    <line x1="292" y1="332" x2="526" y2="332" stroke="#FDE68A" stroke-width="1"/>
+    <text x="409" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">페이지 테이블 (Page Table)</text>
+    <text x="409" y="349" text-anchor="middle" font-size="9.5" fill="#64748B">CR3 / PTBR 레지스터가 시작 주소 지정</text>
+    <!-- Columns -->
+    <text x="328" y="369" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">VPN</text>
+    <text x="388" y="369" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Valid</text>
+    <text x="444" y="369" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">PFN</text>
+    <text x="496" y="369" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Prot</text>
+    <line x1="304" y1="375" x2="514" y2="375" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="328" y="393" text-anchor="middle" font-size="10" fill="#334155">0x004</text>
+    <text x="388" y="393" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">1</text>
+    <text x="444" y="393" text-anchor="middle" font-size="10" fill="#334155">0x1A2</text>
+    <text x="496" y="393" text-anchor="middle" font-size="10" fill="#64748B">RW</text>
+
+    <rect x="304" y="401" width="210" height="22" rx="4" fill="#FEF2F2"/>
+    <text x="328" y="416" text-anchor="middle" font-size="10" fill="#991B1B" font-weight="700">0x009</text>
+    <text x="388" y="416" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">0</text>
+    <text x="444" y="416" text-anchor="middle" font-size="10" fill="#DC2626">-</text>
+    <text x="496" y="416" text-anchor="middle" font-size="10" fill="#DC2626">Swap</text>
+
+    <text x="409" y="440" text-anchor="middle" font-size="9.5" fill="#94A3B8">다단계(x86-64: 4/5레벨) 구조로 메모리 절약</text>
+  </g>
+
+  <!-- Page Table Valid=1 -> Physical Address PFN -->
+  <path d="M 466 302 L 466 186" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="474" y="252" font-size="10.5" font-weight="700" fill="#065F46">Valid = 1</text>
+  <text x="474" y="266" font-size="9.5" fill="#059669">PFN 반환 &amp; TLB 갱신</text>
+
+  <!-- Physical Address Box -->
+  <g filter="url(#card-shadow)">
+    <text x="515" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">물리 주소 (Physical Address)</text>
+    <rect x="385" y="134" width="130" height="48" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+    <text x="450" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">PFN</text>
+    <text x="450" y="172" text-anchor="middle" font-size="10.5" fill="#059669">물리 프레임 번호</text>
+
+    <rect x="515" y="134" width="110" height="48" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="570" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#3730A3">Offset</text>
+    <text x="570" y="172" text-anchor="middle" font-size="10.5" fill="#4F46E5">프레임 내 오프셋</text>
+  </g>
+
+  <!-- Physical Address -> RAM -->
+  <path d="M 625 158 L 728 158" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <text x="676" y="148" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">메모리 접근</text>
+
+  <!-- RAM Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="732" y="96" width="214" height="196" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+    <rect x="732" y="96" width="214" height="32" rx="12" fill="#F1F5F9"/>
+    <rect x="732" y="114" width="214" height="14" fill="#F1F5F9"/>
+    <line x1="732" y1="128" x2="946" y2="128" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="839" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">물리 메모리 (RAM)</text>
+
+    <rect x="750" y="142" width="178" height="28" rx="4" fill="#DCFCE7" stroke="#059669" stroke-width="1.2"/>
+    <text x="839" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">Frame 0x1A2 (데이터/코드)</text>
+
+    <rect x="750" y="178" width="178" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="839" y="195" text-anchor="middle" font-size="10" fill="#64748B">Frame 0x0F9 (읽기 전용)</text>
+
+    <rect x="750" y="212" width="178" height="26" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="839" y="229" text-anchor="middle" font-size="10" fill="#92400E">빈 프레임 (Free Frame)</text>
+
+    <rect x="750" y="246" width="178" height="28" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+    <text x="839" y="264" text-anchor="middle" font-size="10" fill="#475569">커널 영역 (페이지 테이블 포함)</text>
+  </g>
+
+  <!-- Page Fault Path: Page Table Valid=0 -> Disk/Swap -->
+  <path d="M 526 412 L 728 412" fill="none" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <rect x="546" y="388" width="160" height="22" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="626" y="403" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">Valid = 0 → 페이지 폴트 트랩</text>
+  <text x="626" y="428" text-anchor="middle" font-size="10" fill="#DC2626">OS 커널 핸들러가 디스크에서 로드</text>
+
+  <!-- Disk / Swap Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="732" y="352" width="214" height="122" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.2"/>
+    <rect x="732" y="352" width="214" height="32" rx="12" fill="#FEF2F2"/>
+    <rect x="732" y="370" width="214" height="14" fill="#FEF2F2"/>
+    <line x1="732" y1="384" x2="946" y2="384" stroke="#FECACA" stroke-width="1"/>
+    <text x="839" y="373" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">디스크 / 스왑 (Disk / Swap)</text>
+    <rect x="750" y="398" width="178" height="28" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+    <text x="839" y="416" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991B1B">스왑 아웃된 페이지 (0x009)</text>
+    <rect x="750" y="434" width="178" height="26" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="839" y="451" text-anchor="middle" font-size="10" fill="#64748B">파일 백업 / 실행 파일 이미지</text>
+  </g>
+
+  <!-- Swap In arrow: Disk -> RAM -->
+  <path d="M 839 352 L 839 296" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="760" y="311" width="158" height="22" rx="6" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="839" y="326" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">스왑 인 (Page-in → 빈 프레임)</text>
+
+  <!-- Footer Summary -->
+  <rect x="28" y="498" width="918" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="48" y="517" font-size="11" font-weight="700" fill="#1E293B">핵심 비용 비교:</text>
+  <text x="140" y="517" font-size="11" fill="#059669" font-weight="600">TLB Hit ≈ ~1 ns (수 사이클)</text>
+  <text x="330" y="517" font-size="11" fill="#94A3B8">|</text>
+  <text x="348" y="517" font-size="11" fill="#B45309" font-weight="600">TLB Miss (페이지 워크) ≈ 수십~수백 ns</text>
+  <text x="598" y="517" font-size="11" fill="#94A3B8">|</text>
+  <text x="616" y="517" font-size="11" fill="#DC2626" font-weight="600">Major Page Fault (SSD/HDD) ≈ 수십 μs ~ 수 ms</text>
+  <text x="48" y="534" font-size="10.5" fill="#64748B">※ 페이지 폴트 처리 후 OS는 페이지 테이블(Valid=1)과 TLB를 갱신하고, 실패했던 명령어를 다시 실행(restart)한다.</text>
+</svg>
