@@ -139,6 +139,7 @@ nav:
       - "동시성과 병렬 프로그래밍 (C#)": Concurrency/동시성과병렬프로그래밍/00-목차.md
       - "동시성과 병렬 프로그래밍 (C++)": Concurrency/Cpp동시성/00-목차.md
       - "동시성과 병렬 프로그래밍 (Rust)": Concurrency/Rust동시성/00-목차.md
+      - "동시성과 병렬 프로그래밍 (Go)": Concurrency/Go동시성/00-목차.md
   - 컴퓨터 비전:
       - "OpenCV (Python)": OpenCV/OpenCV로배우는컴퓨터비전/00-목차.md
       - "OpenCV (C++)": OpenCV/OpenCVCpp컴퓨터비전/00-목차.md

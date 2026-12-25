@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474f"/>
+    </marker>
+    <marker id="c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#212121">파이프라인: Fan-out / Fan-in 과 context 취소 전파</text>
+
+  <!-- context -->
+  <rect x="300" y="48" width="360" height="40" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="480" y="73" text-anchor="middle" font-size="14" font-weight="bold" fill="#b71c1c">context.WithCancel → ctx.Done() 닫힘</text>
+
+  <!-- Generator -->
+  <rect x="30" y="180" width="140" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="100" y="215" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">Generator</text>
+  <text x="100" y="236" text-anchor="middle" font-size="12" fill="#444">작업 생성</text>
+
+  <!-- Workers -->
+  <rect x="270" y="120" width="150" height="55" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="345" y="153" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b5e20">Worker 1</text>
+  <rect x="270" y="195" width="150" height="55" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="345" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b5e20">Worker 2</text>
+  <rect x="270" y="270" width="150" height="55" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="345" y="303" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b5e20">Worker 3</text>
+  <text x="345" y="355" text-anchor="middle" font-size="13" fill="#2e7d32" font-weight="bold">Fan-out (N개 고루틴)</text>
+
+  <!-- Merge -->
+  <rect x="540" y="180" width="140" height="80" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="610" y="215" text-anchor="middle" font-size="15" font-weight="bold" fill="#e65100">Fan-in Merge</text>
+  <text x="610" y="236" text-anchor="middle" font-size="12" fill="#444">결과 채널 병합</text>
+
+  <!-- Consumer -->
+  <rect x="790" y="180" width="140" height="80" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+  <text x="860" y="215" text-anchor="middle" font-size="15" font-weight="bold" fill="#4527a0">Consumer</text>
+  <text x="860" y="236" text-anchor="middle" font-size="12" fill="#444">결과 소비</text>
+
+  <!-- data arrows -->
+  <line x1="170" y1="215" x2="268" y2="150" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="170" y1="220" x2="268" y2="222" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="170" y1="225" x2="268" y2="295" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="420" y1="150" x2="538" y2="205" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="420" y1="222" x2="538" y2="220" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="420" y1="295" x2="538" y2="238" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="680" y1="220" x2="788" y2="220" stroke="#37474f" stroke-width="1.8" marker-end="url(#a)"/>
+  <text x="220" y="175" font-size="11" fill="#555">jobs chan</text>
+  <text x="725" y="210" text-anchor="middle" font-size="11" fill="#555">out chan</text>
+
+  <!-- cancel arrows -->
+  <path d="M 340 68 L 100 68 L 100 178" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#c)"/>
+  <line x1="400" y1="88" x2="345" y2="118" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#c)"/>
+  <path d="M 480 88 L 480 100 L 610 100 L 610 178" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#c)"/>
+  <path d="M 660 68 L 860 68 L 860 178" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#c)"/>
+  <text x="480" y="395" text-anchor="middle" font-size="12" fill="#555">실선 = 데이터 흐름(채널) · 점선 빨강 = 취소 신호 전파 (모든 단계가 select 로 ctx.Done() 을 감시하고 종료 시 자기 출력 채널을 close)</text>
+</svg>

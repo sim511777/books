@@ -112,6 +112,7 @@
 - **[C#으로 배우는 동시성과 병렬 프로그래밍](Concurrency/동시성과병렬프로그래밍/00-목차.md)** — 스레드와 동기화 프리미티브 같은 저수준 기초부터 Task/async-await, Parallel/PLINQ, 동시성 컬렉션, 비동기 스트림과 Channel까지, C#의 멀티스레딩·비동기·병렬 프로그래밍을 처음부터 끝까지 다룹니다.
 - **[C++ 동시성과 병렬 프로그래밍 실무](Concurrency/Cpp동시성/00-목차.md)** — C++20/23 기준 `std::thread`/`jthread`, `mutex`/`scoped_lock`, 조건 변수·래치·배리어·세마포어, `future`/`promise`/`async`, 메모리 모델과 `std::atomic`/Memory Order, 락프리 자료구조, 스레드 풀과 MPMC 큐, 병렬 알고리즘, C++20 코루틴·제너레이터, False Sharing 최적화, TSan 디버깅과 실전 작업 스케줄러 프로젝트까지 다룹니다.
 - **[Rust 동시성과 비동기 프로그래밍 실무](Concurrency/Rust동시성/00-목차.md)** — Rust 1.80+와 Tokio 1.x 기준으로 `Send`/`Sync`·소유권 모델, Scoped Threads, `mpsc`/`crossbeam-channel`, `Arc<Mutex<T>>`/`RwLock`, `Atomic*`/`Ordering`, `Condvar`/`Barrier`/`OnceLock`, Rayon 데이터 병렬성, `Future`/`Waker`·Tokio 런타임, 채널/`select!`, `Pin`/`Unpin`, `Stream`, 취소 안전성, Loom/Tracing 테스트와 실전 비동기 채팅·작업 큐 프로젝트까지 다룹니다.
+- **[Go 동시성 프로그래밍 실무](Concurrency/Go동시성/00-목차.md)** — Go 1.22+ 기준으로 CSP 모델, 고루틴과 GMP 스케줄러, 채널 방향성·`select`·타임아웃, `sync` 패키지(`Mutex`/`WaitGroup`/`Once`/`Pool`/`Map`/`Cond`)·`sync/atomic`, `context` 취소 전파, 파이프라인/Fan-out·Fan-in, 워커 풀·세마포어, `errgroup`, 고루틴 누수 방지, Pub/Sub·Rate Limiter, Go 메모리 모델, `net/http` 동시성 서버, `pprof`/`trace`/`-race` 분석과 실전 동시성 웹 크롤러·작업 큐 프로젝트까지 다룹니다.
 
 ## 컴퓨터 비전
 
