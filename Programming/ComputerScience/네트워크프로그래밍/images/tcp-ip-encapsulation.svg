@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580" font-family="'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 5 9 L 9 1 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 9 L 5 1 L 9 9 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowRight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#1e293b"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="980" height="580" fill="#ffffff"/>
+
+  <!-- 제목 -->
+  <text x="490" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">TCP/IP 캡슐화(Encapsulation)와 역캡슐화(Decapsulation)</text>
+  <text x="490" y="56" text-anchor="middle" font-size="12.5" fill="#64748b">데이터가 송신 측 각 계층을 통과하며 헤더가 추가되고, 수신 측에서는 역순으로 헤더가 제거된다.</text>
+
+  <!-- 컬럼 헤더 -->
+  <rect x="30" y="76" width="430" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="245" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">송신 측 — 캡슐화 (헤더 추가 ↓)</text>
+
+  <rect x="520" y="76" width="430" height="34" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="735" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">수신 측 — 역캡슐화 (헤더 제거 ↑)</text>
+
+  <!-- 중앙 계층 라벨 -->
+  <g font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">
+    <text x="490" y="148">L7</text>
+    <text x="490" y="162" font-weight="400" font-size="10.5" fill="#64748b">응용</text>
+
+    <text x="490" y="232">L4</text>
+    <text x="490" y="246" font-weight="400" font-size="10.5" fill="#64748b">전송</text>
+
+    <text x="490" y="316">L3</text>
+    <text x="490" y="330" font-weight="400" font-size="10.5" fill="#64748b">인터넷</text>
+
+    <text x="490" y="400">L2</text>
+    <text x="490" y="414" font-weight="400" font-size="10.5" fill="#64748b">링크</text>
+
+    <text x="490" y="484">L1</text>
+    <text x="490" y="498" font-weight="400" font-size="10.5" fill="#64748b">물리</text>
+  </g>
+
+  <!-- ==================== 송신 측 (좌측) ==================== -->
+  <!-- L7: 응용 계층 데이터 -->
+  <g filter="url(#shadow)">
+    <rect x="135" y="128" width="220" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="245" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">응용 데이터 (HTTP, DNS 등)</text>
+    <text x="245" y="164" text-anchor="middle" font-size="10.5" fill="#1d4ed8">PDU: Data / Message</text>
+  </g>
+  <line x1="245" y1="173" x2="245" y2="207" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowDown)"/>
+
+  <!-- L4: TCP/UDP 세그먼트 -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="212" width="76" height="44" rx="5" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="133" y="231" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">TCP/UDP</text>
+    <text x="133" y="246" text-anchor="middle" font-size="10" fill="#ccfbf1">헤더 (포트)</text>
+    <rect x="171" y="212" width="224" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="283" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e3a8a">응용 데이터 (Payload)</text>
+    <text x="283" y="248" text-anchor="middle" font-size="10.5" fill="#1d4ed8">PDU: Segment / Datagram</text>
+  </g>
+  <line x1="245" y1="257" x2="245" y2="291" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowDown)"/>
+
+  <!-- L3: IP 패킷 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="296" width="66" height="44" rx="5" fill="#d97706" stroke="#b45309" stroke-width="1.5"/>
+    <text x="98" y="315" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">IP 헤더</text>
+    <text x="98" y="330" text-anchor="middle" font-size="9.5" fill="#fef3c7">IP / TTL</text>
+    <rect x="131" y="296" width="70" height="44" rx="5" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="166" y="322" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">TCP/UDP</text>
+    <rect x="201" y="296" width="224" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="313" y="315" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e3a8a">응용 데이터</text>
+    <text x="313" y="332" text-anchor="middle" font-size="10.5" fill="#1d4ed8">PDU: Packet (패킷)</text>
+  </g>
+  <line x1="245" y1="341" x2="245" y2="375" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowDown)"/>
+
+  <!-- L2: 이더넷 프레임 -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="380" width="62" height="44" rx="5" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="61" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">이더넷</text>
+    <text x="61" y="414" text-anchor="middle" font-size="9.5" fill="#ede9fe">MAC</text>
+    <rect x="92" y="380" width="54" height="44" rx="5" fill="#d97706" stroke="#b45309" stroke-width="1.5"/>
+    <text x="119" y="406" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">IP</text>
+    <rect x="146" y="380" width="66" height="44" rx="5" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="179" y="406" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">TCP/UDP</text>
+    <rect x="212" y="380" width="194" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="309" y="399" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">응용 데이터</text>
+    <text x="309" y="416" text-anchor="middle" font-size="10" fill="#1d4ed8">PDU: Frame (프레임)</text>
+    <rect x="406" y="380" width="54" height="44" rx="5" fill="#64748b" stroke="#475569" stroke-width="1.5"/>
+    <text x="433" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">FCS</text>
+    <text x="433" y="414" text-anchor="middle" font-size="9" fill="#f1f5f9">오류 검출</text>
+  </g>
+  <line x1="245" y1="425" x2="245" y2="459" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowDown)"/>
+
+  <!-- L1: 비트 스트림 -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="464" width="430" height="42" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="245" y="483" text-anchor="middle" font-size="13" font-family="'Consolas', 'Courier New', monospace" font-weight="700" fill="#38bdf8">10110010 01101101 11001010 00110101 1010...</text>
+    <text x="245" y="499" text-anchor="middle" font-size="10" fill="#cbd5e1">PDU: Bits (전기 신호 · 광신호 · 전파)</text>
+  </g>
+
+  <!-- ==================== 수신 측 (우측) ==================== -->
+  <!-- L7: 응용 계층 데이터 -->
+  <g filter="url(#shadow)">
+    <rect x="625" y="128" width="220" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="735" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">응용 데이터 (HTTP, DNS 등)</text>
+    <text x="735" y="164" text-anchor="middle" font-size="10.5" fill="#1d4ed8">애플리케이션 소켓 버퍼 전달</text>
+  </g>
+  <line x1="735" y1="211" x2="735" y2="177" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowUp)"/>
+
+  <!-- L4: TCP/UDP 세그먼트 -->
+  <g filter="url(#shadow)">
+    <rect x="585" y="212" width="76" height="44" rx="5" fill="#f1f5f9" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="623" y="231" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">TCP/UDP</text>
+    <text x="623" y="246" text-anchor="middle" font-size="9.5" fill="#64748b">헤더 제거</text>
+    <rect x="661" y="212" width="224" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="773" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e3a8a">응용 데이터 (Payload)</text>
+    <text x="773" y="248" text-anchor="middle" font-size="10.5" fill="#1d4ed8">포트 번호로 프로세스 식별</text>
+  </g>
+  <line x1="735" y1="295" x2="735" y2="261" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowUp)"/>
+
+  <!-- L3: IP 패킷 -->
+  <g filter="url(#shadow)">
+    <rect x="555" y="296" width="66" height="44" rx="5" fill="#f1f5f9" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="588" y="315" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">IP 헤더</text>
+    <text x="588" y="330" text-anchor="middle" font-size="9.5" fill="#64748b">제거</text>
+    <rect x="621" y="296" width="70" height="44" rx="5" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="656" y="322" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">TCP/UDP</text>
+    <rect x="691" y="296" width="224" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="803" y="315" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e3a8a">응용 데이터</text>
+    <text x="803" y="332" text-anchor="middle" font-size="10.5" fill="#1d4ed8">목적지 IP 확인 · 프로토콜 역다중화</text>
+  </g>
+  <line x1="735" y1="379" x2="735" y2="345" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowUp)"/>
+
+  <!-- L2: 이더넷 프레임 -->
+  <g filter="url(#shadow)">
+    <rect x="520" y="380" width="62" height="44" rx="5" fill="#f1f5f9" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="551" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">이더넷</text>
+    <text x="551" y="414" text-anchor="middle" font-size="9.5" fill="#64748b">제거</text>
+    <rect x="582" y="380" width="54" height="44" rx="5" fill="#d97706" stroke="#b45309" stroke-width="1.5"/>
+    <text x="609" y="406" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">IP</text>
+    <rect x="636" y="380" width="66" height="44" rx="5" fill="#0d9488" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="669" y="406" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">TCP/UDP</text>
+    <rect x="702" y="380" width="194" height="44" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="799" y="399" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">응용 데이터</text>
+    <text x="799" y="416" text-anchor="middle" font-size="10" fill="#1d4ed8">MAC 확인 · CRC 검증 후 제거</text>
+    <rect x="896" y="380" width="54" height="44" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="923" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">FCS</text>
+    <text x="923" y="414" text-anchor="middle" font-size="9" fill="#64748b">제거</text>
+  </g>
+  <line x1="735" y1="463" x2="735" y2="429" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowUp)"/>
+
+  <!-- L1: 비트 스트림 -->
+  <g filter="url(#shadow)">
+    <rect x="520" y="464" width="430" height="42" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="735" y="483" text-anchor="middle" font-size="13" font-family="'Consolas', 'Courier New', monospace" font-weight="700" fill="#38bdf8">10110010 01101101 11001010 00110101 1010...</text>
+    <text x="735" y="499" text-anchor="middle" font-size="10" fill="#cbd5e1">NIC가 신호를 비트로 복원하여 프레임 조립</text>
+  </g>
+
+  <!-- 하단 전송 매체 -->
+  <path d="M 245 506 L 245 538 L 735 538 L 735 508" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrowRight)"/>
+  <rect x="360" y="523" width="260" height="30" rx="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="490" y="542" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">네트워크 전송 매체 (LAN · 광케이블 · 무선)</text>
+
+  <!-- 범례 -->
+  <text x="490" y="570" text-anchor="middle" font-size="11" fill="#64748b">※ MTU 1,500B 기준 일반 이더넷 프레임: 헤더(14B) + IP(20B) + TCP(20B) + 응용 페이로드(최대 1,460B) + FCS(4B) = 1,518B</text>
+</svg>

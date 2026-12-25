@@ -153,6 +153,10 @@
 - **[SwiftUI로 배우는 Apple 앱 개발](SwiftUI/SwiftUI기초/00-목차.md)** — Swift로 iOS·macOS 앱 UI를 선언적으로 구축하는 SwiftUI를 뷰/수정자, 스택·그리드 레이아웃, `@State`/`@Binding`/`@Observable`, `NavigationStack`, 애니메이션, 비동기 네트워킹, `SwiftData`, 실전 할 일 앱까지 다룹니다.
 - **[Jetpack Compose로 배우는 Android 앱 개발](JetpackCompose/JetpackCompose기초/00-목차.md)** — Kotlin으로 선언적 Android UI를 구축하는 Jetpack Compose를 `@Composable`/리컴포지션, `Modifier`, 상태 호이스팅과 UDF, `LazyColumn`, Navigation Compose, Material 3, `ViewModel`+`StateFlow`, Room/Retrofit, 테스트, 실전 할 일 앱까지 다룹니다.
 
+## 컴퓨터 과학 및 엔지니어링
+
+- **[네트워크 프로그래밍 & HTTP/TCP·IP 실무](ComputerScience/네트워크프로그래밍/00-목차.md)** — 계층 모델과 패킷 여정, 이더넷/ARP/IP/서브네팅/NAT, UDP/TCP 헤더·3-Way Handshake·흐름/혼잡 제어, POSIX/Python 소켓 프로그래밍, I/O 멀티플렉싱(`epoll`/`kqueue`), DNS, HTTP/1.1, TLS 1.3/HTTPS, HTTP/2·HTTP/3(QUIC), WebSocket/SSE, gRPC/Protobuf, 프록시/로드밸런서, `tcpdump`/Wireshark 분석과 실전 비동기 HTTP 프록시·채팅 서버까지 다룹니다.
+
 ## 문학
 
 - **[데미안 (헤르만 헤세)](Literature/Demian/00-목차.md)** — 에밀 싱클레어의 청춘 이야기를 담은 헤르만 헤세의 대표작 *Demian* (Project Gutenberg eBook #74222, 1923 영문 퍼블릭 도메인 판본)을 프롤로그부터 8장까지 한국어로 완역했습니다.
