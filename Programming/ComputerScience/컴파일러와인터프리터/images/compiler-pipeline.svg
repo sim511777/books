@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="컴파일러 및 인터프리터 파이프라인 다이어그램">
+  <defs>
+    <style>
+      .title { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 12px; fill: #475569; }
+      .zone-label { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
+      .box-title { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .box-sub { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 11px; fill: #334155; }
+      .artifact { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 10.5px; font-weight: 600; fill: #475569; }
+      .bar-title { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 12.5px; font-weight: 700; fill: #1e293b; }
+      .bar-sub { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 11px; fill: #475569; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="420" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" class="title">LoxMini 컴파일러 &amp; 인터프리터 파이프라인</text>
+  <text x="560" y="54" text-anchor="middle" class="subtitle">소스 코드가 토큰, AST, 의미 검증, IR 및 최적화를 거쳐 바이트코드 VM 또는 기계어로 실행되는 전체 흐름</text>
+
+  <!-- Phase Zones -->
+  <!-- Frontend -->
+  <rect x="192" y="76" width="440" height="206" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="412" y="96" text-anchor="middle" class="zone-label" fill="#1d4ed8">프런트엔드 (Front-end)</text>
+
+  <!-- Middle-end -->
+  <rect x="646" y="76" width="148" height="206" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="720" y="96" text-anchor="middle" class="zone-label" fill="#047857">미들엔드 (Middle-end)</text>
+
+  <!-- Backend -->
+  <rect x="808" y="76" width="286" height="206" rx="12" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="951" y="96" text-anchor="middle" class="zone-label" fill="#6d28d9">백엔드 (Back-end)</text>
+
+  <!-- Stage 0: Source Code -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="136" width="128" height="92" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="88" y="166" text-anchor="middle" class="box-title">소스 코드</text>
+    <text x="88" y="185" text-anchor="middle" class="box-sub">Source Code</text>
+    <text x="88" y="206" text-anchor="middle" class="artifact">.lox 텍스트 파일</text>
+  </g>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="152" y1="182" x2="202" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="177" y="172" text-anchor="middle" class="artifact">문자열</text>
+
+  <!-- Stage 1: Lexer -->
+  <g filter="url(#shadow)">
+    <rect x="206" y="136" width="120" height="92" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="206" y="136" width="120" height="8" rx="4" fill="#3b82f6"/>
+    <text x="266" y="166" text-anchor="middle" class="box-title">렉서</text>
+    <text x="266" y="185" text-anchor="middle" class="box-sub">Lexer / Scanner</text>
+    <text x="266" y="206" text-anchor="middle" class="artifact">어휘 분석 (ch03)</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="326" y1="182" x2="352" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="339" y="126" text-anchor="middle" class="artifact">Tokens</text>
+  <line x1="339" y1="132" x2="339" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Stage 2: Parser -->
+  <g filter="url(#shadow)">
+    <rect x="356" y="136" width="120" height="92" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <rect x="356" y="136" width="120" height="8" rx="4" fill="#2563eb"/>
+    <text x="416" y="166" text-anchor="middle" class="box-title">파서</text>
+    <text x="416" y="185" text-anchor="middle" class="box-sub">Parser</text>
+    <text x="416" y="206" text-anchor="middle" class="artifact">구문 분석 (ch05~06)</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="476" y1="182" x2="500" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="488" y="126" text-anchor="middle" class="artifact">AST</text>
+  <line x1="488" y1="132" x2="488" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Stage 3: Semantic Analysis / Type Checker -->
+  <g filter="url(#shadow)">
+    <rect x="504" y="136" width="118" height="92" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect x="504" y="136" width="118" height="8" rx="4" fill="#1d4ed8"/>
+    <text x="563" y="166" text-anchor="middle" class="box-title">의미 분석</text>
+    <text x="563" y="185" text-anchor="middle" class="box-sub">Type Checker</text>
+    <text x="563" y="206" text-anchor="middle" class="artifact">타입/스코프 (ch10)</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="622" y1="182" x2="656" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="639" y="126" text-anchor="middle" class="artifact">검증 AST</text>
+  <line x1="639" y1="132" x2="639" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Stage 4: IR & Optimization -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="136" width="120" height="92" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="660" y="136" width="120" height="8" rx="4" fill="#059669"/>
+    <text x="720" y="166" text-anchor="middle" class="box-title">IR &amp; 최적화</text>
+    <text x="720" y="185" text-anchor="middle" class="box-sub">Optimization</text>
+    <text x="720" y="206" text-anchor="middle" class="artifact">상수 폴딩 (ch11)</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="780" y1="182" x2="818" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="799" y="126" text-anchor="middle" class="artifact">최적 IR</text>
+  <line x1="799" y1="132" x2="799" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Stage 5: Bytecode Compiler -->
+  <g filter="url(#shadow)">
+    <rect x="822" y="136" width="120" height="92" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="822" y="136" width="120" height="8" rx="4" fill="#7c3aed"/>
+    <text x="882" y="166" text-anchor="middle" class="box-title">바이트코드 컴파일러</text>
+    <text x="882" y="185" text-anchor="middle" class="box-sub">Bytecode Gen</text>
+    <text x="882" y="206" text-anchor="middle" class="artifact">Chunk 생성 (ch13)</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="942" y1="182" x2="964" y2="182" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="953" y="126" text-anchor="middle" class="artifact">바이트코드</text>
+  <line x1="953" y1="132" x2="953" y2="176" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Stage 6: VM / Machine Code -->
+  <g filter="url(#shadow)">
+    <rect x="968" y="136" width="114" height="92" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+    <rect x="968" y="136" width="114" height="8" rx="4" fill="#9333ea"/>
+    <text x="1025" y="166" text-anchor="middle" class="box-title">VM / 기계어</text>
+    <text x="1025" y="185" text-anchor="middle" class="box-sub">Exec / JIT</text>
+    <text x="1025" y="206" text-anchor="middle" class="artifact">실행 (ch12, ch17)</text>
+  </g>
+
+  <!-- Tree-walk shortcut dashed arc -->
+  <path d="M 416 228 L 416 258 L 1025 258 L 1025 232" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <rect x="615" y="247" width="212" height="22" rx="6" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="721" y="262" text-anchor="middle" class="artifact" fill="#0369a1">트리 워크 인터프리터 직접 실행 (ch07~09)</text>
+
+  <!-- Cross-cutting bars -->
+  <g filter="url(#shadow)">
+    <rect x="192" y="308" width="430" height="58" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="407" y="333" text-anchor="middle" class="bar-title">에러 보고 및 복구 (Error Reporter &amp; Diagnostics)</text>
+    <text x="407" y="352" text-anchor="middle" class="bar-sub">줄/열 번호 추적 · 동기화 복구 · 런타임 스택 트레이스 (ch16)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="646" y="308" width="448" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="870" y="333" text-anchor="middle" class="bar-title">심볼 테이블 &amp; 런타임 메타데이터 (Symbol Table &amp; GC)</text>
+    <text x="870" y="352" text-anchor="middle" class="bar-sub">스코프/환경 체인 · 상수 풀 · Mark-and-Sweep 힙 관리 (ch08, ch15)</text>
+  </g>
+
+  <!-- Vertical connectors to cross-cutting bars -->
+  <line x1="266" y1="282" x2="266" y2="306" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+  <line x1="416" y1="282" x2="416" y2="306" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+  <line x1="563" y1="282" x2="563" y2="306" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+  <line x1="720" y1="282" x2="720" y2="306" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+  <line x1="882" y1="282" x2="882" y2="306" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+  <line x1="1025" y1="282" x2="1025" y2="306" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrow-muted)"/>
+
+  <!-- Footer caption -->
+  <text x="560" y="398" text-anchor="middle" class="subtitle">실선: 바이트코드 컴파일러 + 스택 기반 VM 경로  |  점선(파란색): 학습용 트리 워크 인터프리터 경로</text>
+</svg>

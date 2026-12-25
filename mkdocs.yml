@@ -173,3 +173,4 @@ nav:
       - "네트워크 프로그래밍 & HTTP/TCP·IP": ComputerScience/네트워크프로그래밍/00-목차.md
       - "운영체제(OS) 기초와 시스템 프로그래밍": ComputerScience/운영체제기초/00-목차.md
       - "컴퓨터 구조와 어셈블리 기초": ComputerScience/컴퓨터구조기초/00-목차.md
+      - "컴파일러 / 인터프리터 직접 만들기": ComputerScience/컴파일러와인터프리터/00-목차.md

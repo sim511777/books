@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490" role="img" aria-label="스택 기반 바이트코드 가상 머신 아키텍처 다이어그램">
+  <defs>
+    <style>
+      .title { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 12px; fill: #475569; }
+      .panel-title { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .panel-sub { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 11px; fill: #475569; }
+      .cell-label { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; font-weight: 600; fill: #1e293b; }
+      .cell-note { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 10.5px; fill: #475569; }
+      .step-title { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .step-sub { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 10.5px; fill: #e2e8f0; }
+      .badge { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- White Background -->
+  <rect x="0" y="0" width="1120" height="490" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" class="title">스택 기반 바이트코드 가상 머신 (VM) 아키텍처</text>
+  <text x="560" y="54" text-anchor="middle" class="subtitle">Chunk(바이트코드 + 상수 풀)에서 명령어를 읽어 실행 루프, 스택/프레임, 힙 GC와 상호작용하는 구조</text>
+
+  <!-- 1. Chunk Panel -->
+  <g filter="url(#card-shadow)">
+    <rect x="28" y="82" width="268" height="316" rx="12" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="28" y="82" width="268" height="36" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="162" y="105" text-anchor="middle" class="panel-title">Chunk (컴파일된 코드 단위)</text>
+  </g>
+
+  <!-- Bytecode array -->
+  <text x="46" y="139" class="cell-note" font-weight="700">바이트코드 배열 (code[])</text>
+  <rect x="46" y="147" width="232" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="165" class="cell-label">00: OP_CONST  0</text>
+  <text x="268" y="165" text-anchor="end" class="cell-note">10</text>
+
+  <rect x="46" y="177" width="232" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="54" y="195" class="cell-label">02: OP_CONST  1</text>
+  <text x="268" y="195" text-anchor="end" class="cell-note" fill="#1d4ed8">20</text>
+
+  <rect x="46" y="207" width="232" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="225" class="cell-label">04: OP_ADD</text>
+
+  <rect x="46" y="237" width="232" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="255" class="cell-label">05: OP_RETURN</text>
+
+  <!-- Constant Pool -->
+  <text x="46" y="289" class="cell-note" font-weight="700">상수 풀 (constants[])</text>
+  <rect x="46" y="297" width="110" height="30" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="101" y="316" text-anchor="middle" class="cell-label">[0] 10</text>
+  <rect x="168" y="297" width="110" height="30" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="223" y="316" text-anchor="middle" class="cell-label">[1] 20</text>
+
+  <!-- Line info -->
+  <text x="46" y="350" class="cell-note" font-weight="700">줄 번호 테이블 (lines[])</text>
+  <rect x="46" y="358" width="232" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="162" y="374" text-anchor="middle" class="cell-label">[1, 1, 1, 1, 1, 1]</text>
+
+  <!-- IP Badge -->
+  <g filter="url(#card-shadow)">
+    <rect x="334" y="168" width="128" height="48" rx="8" fill="#1d4ed8"/>
+    <text x="398" y="189" text-anchor="middle" class="step-title">IP (명령어 포인터)</text>
+    <text x="398" y="206" text-anchor="middle" class="step-sub">현재 오프셋: 02</text>
+  </g>
+  <line x1="334" y1="191" x2="282" y2="191" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- 2. Execution Loop Panel -->
+  <g filter="url(#card-shadow)">
+    <rect x="334" y="246" width="238" height="152" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="1.8"/>
+    <rect x="334" y="246" width="238" height="36" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+    <text x="453" y="269" text-anchor="middle" class="panel-title">실행 루프 (VM Loop)</text>
+  </g>
+
+  <rect x="352" y="294" width="202" height="26" rx="6" fill="#059669"/>
+  <text x="453" y="311" text-anchor="middle" class="step-title">1. Fetch (명령어 읽기)</text>
+  <rect x="352" y="328" width="202" height="26" rx="6" fill="#047857"/>
+  <text x="453" y="345" text-anchor="middle" class="step-title">2. Decode (오피코드 해석)</text>
+  <rect x="352" y="362" width="202" height="26" rx="6" fill="#065f46"/>
+  <text x="453" y="379" text-anchor="middle" class="step-title">3. Dispatch (연산 수행)</text>
+
+  <!-- Arrow IP -> Loop -->
+  <line x1="398" y1="216" x2="398" y2="244" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="410" y="234" class="cell-note" fill="#047857">다음 바이트</text>
+
+  <!-- 3. Operand Stack & Call Frames -->
+  <g filter="url(#card-shadow)">
+    <rect x="612" y="82" width="238" height="316" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="612" y="82" width="238" height="36" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="731" y="105" text-anchor="middle" class="panel-title">스택 &amp; 호출 프레임</text>
+  </g>
+
+  <text x="630" y="139" class="cell-note" font-weight="700">피연산자 스택 (Operand Stack)</text>
+  <rect x="630" y="147" width="202" height="26" rx="4" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="731" y="164" text-anchor="middle" class="cell-label">[top]  20</text>
+  <rect x="630" y="176" width="202" height="26" rx="4" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="731" y="193" text-anchor="middle" class="cell-label">       10</text>
+  <rect x="630" y="205" width="202" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="731" y="222" text-anchor="middle" class="cell-label">로컬 슬롯 [0] (함수/인자)</text>
+
+  <text x="630" y="261" class="cell-note" font-weight="700">호출 프레임 스택 (Call Frames)</text>
+  <rect x="630" y="269" width="202" height="52" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="642" y="290" class="cell-label">Frame 1: add()</text>
+  <text x="642" y="309" class="cell-note">ip: 02  |  slot_base: 2</text>
+
+  <rect x="630" y="330" width="202" height="52" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="642" y="351" class="cell-label">Frame 0: &lt;script&gt;</text>
+  <text x="642" y="370" class="cell-note">ip: 14  |  slot_base: 0</text>
+
+  <!-- Arrow Loop <-> Stack -->
+  <line x1="572" y1="318" x2="610" y2="318" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <line x1="610" y1="190" x2="574" y2="275" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+  <text x="580" y="242" class="cell-note" fill="#6d28d9">push / pop</text>
+
+  <!-- 4. Heap Objects & GC -->
+  <g filter="url(#card-shadow)">
+    <rect x="888" y="82" width="204" height="316" rx="12" fill="#f8fafc" stroke="#d97706" stroke-width="1.8"/>
+    <rect x="888" y="82" width="204" height="36" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+    <text x="990" y="105" text-anchor="middle" class="panel-title">힙 객체 &amp; GC</text>
+  </g>
+
+  <text x="906" y="139" class="cell-note" font-weight="700">동적 할당 객체 (Heap Objects)</text>
+  <rect x="906" y="149" width="168" height="44" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="990" y="168" text-anchor="middle" class="cell-label">ObjString "hello"</text>
+  <text x="990" y="185" text-anchor="middle" class="cell-note" fill="#047857">marked = true (도달 가능)</text>
+
+  <rect x="906" y="203" width="168" height="44" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="990" y="222" text-anchor="middle" class="cell-label">ObjClosure &lt;fn add&gt;</text>
+  <text x="990" y="239" text-anchor="middle" class="cell-note" fill="#047857">marked = true (도달 가능)</text>
+
+  <rect x="906" y="257" width="168" height="44" rx="6" fill="#fee2e2" stroke="#f87171" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="990" y="276" text-anchor="middle" class="cell-label">ObjString "temp"</text>
+  <text x="990" y="293" text-anchor="middle" class="cell-note" fill="#b91c1c">marked = false (회수 대상)</text>
+
+  <rect x="906" y="319" width="168" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="990" y="342" text-anchor="middle" class="badge" fill="#92400e">Mark &amp; Sweep GC</text>
+  <text x="990" y="360" text-anchor="middle" class="cell-note">1. 루트(스택/전역) 표시</text>
+  <text x="990" y="374" text-anchor="middle" class="cell-note">2. 미표시 객체 해제 (ch15)</text>
+
+  <!-- Arrow Stack -> Heap -->
+  <line x1="850" y1="186" x2="886" y2="186" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="850" y1="295" x2="886" y2="232" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Footer bar -->
+  <rect x="28" y="422" width="1064" height="46" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="560" y="449" text-anchor="middle" class="panel-sub">핵심 요약: 모든 계산은 피연산자 스택 위에서 일어나며, 지역 변수는 프레임의 slot_base 오프셋으로 O(1) 접근하고, 수명이 끝난 힙 객체는 GC가 자동으로 회수합니다.</text>
+</svg>
