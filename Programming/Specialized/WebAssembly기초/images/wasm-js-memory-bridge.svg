@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="430" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="560" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">JavaScript 힙과 WebAssembly 선형 메모리 브리지</text>
+  <text x="560" y="60" text-anchor="middle" font-size="13" fill="#64748b">문자열·객체 복사 경로(Copy)와 TypedArray 뷰를 통한 무복사 공유 경로(Zero-Copy View) 비교</text>
+
+  <!-- Left: JS Heap -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="96" width="300" height="255" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+    <rect x="36" y="96" width="300" height="38" rx="10" fill="#d97706"/>
+    <rect x="36" y="120" width="300" height="14" fill="#d97706"/>
+    <text x="186" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">JavaScript 힙 (GC 관리 영역)</text>
+
+    <rect x="56" y="154" width="260" height="48" rx="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.2"/>
+    <text x="186" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">문자열 (UTF-16)</text>
+    <text x="186" y="193" text-anchor="middle" font-size="11" fill="#64748b">"안녕하세요, WASM!" (가변 길이 코드 유닛)</text>
+
+    <rect x="56" y="214" width="260" height="48" rx="7" fill="#ffffff" stroke="#fde68a" stroke-width="1.2"/>
+    <text x="186" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">JS 객체 / 배열 / DOM 참조</text>
+    <text x="186" y="253" text-anchor="middle" font-size="11" fill="#64748b">{ width: 1920, height: 1080 } (참조 기반)</text>
+
+    <rect x="56" y="274" width="260" height="58" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="186" y="295" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">TypedArray 뷰</text>
+    <text x="186" y="313" text-anchor="middle" font-size="11" fill="#047857">Uint8Array / Float32Array / Uint8ClampedArray</text>
+    <text x="186" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">wasm.memory.buffer의 특정 오프셋·길이 참조</text>
+  </g>
+
+  <!-- Center: Binding Layer -->
+  <g filter="url(#shadow)">
+    <rect x="410" y="96" width="300" height="255" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+    <rect x="410" y="96" width="300" height="38" rx="10" fill="#334155"/>
+    <rect x="410" y="120" width="300" height="14" fill="#334155"/>
+    <text x="560" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">바인딩 계층 (Glue Layer)</text>
+
+    <rect x="430" y="154" width="260" height="90" rx="7" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+    <text x="560" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">복사 및 변환 경로 (Copy)</text>
+    <text x="560" y="196" text-anchor="middle" font-size="11" fill="#334155">wasm-bindgen / Embind / Serde</text>
+    <text x="560" y="214" text-anchor="middle" font-size="11" fill="#64748b">TextEncoder (UTF-16 → UTF-8)</text>
+    <text x="560" y="231" text-anchor="middle" font-size="11" fill="#64748b">TextDecoder (UTF-8 → UTF-16)</text>
+
+    <rect x="430" y="262" width="260" height="70" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4"/>
+    <text x="560" y="285" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">직접 뷰 경로 (Zero-Copy View)</text>
+    <text x="560" y="305" text-anchor="middle" font-size="11" fill="#065f46">포인터(ptr) + 길이(len)만 전달</text>
+    <text x="560" y="322" text-anchor="middle" font-size="10.5" fill="#64748b">주의: memory.grow() 호출 시 뷰 무효화(Detached)</text>
+  </g>
+
+  <!-- Right: WASM Linear Memory -->
+  <g filter="url(#shadow)">
+    <rect x="784" y="96" width="300" height="255" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.6"/>
+    <rect x="784" y="96" width="300" height="38" rx="10" fill="#654ff0"/>
+    <rect x="784" y="120" width="300" height="14" fill="#654ff0"/>
+    <text x="934" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">WASM 선형 메모리 (ArrayBuffer)</text>
+
+    <!-- Memory layout bar -->
+    <text x="934" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95">연속된 바이트 배열 (1페이지 = 64 KiB)</text>
+
+    <rect x="804" y="168" width="260" height="44" rx="5" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="934" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">UTF-8 문자열 바이트 버퍼</text>
+    <text x="934" y="203" text-anchor="middle" font-size="10.5" fill="#6d28d9">addr: 0x0010_0000 | alloc/free 관리</text>
+
+    <rect x="804" y="220" width="260" height="44" rx="5" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
+    <text x="934" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">정적 데이터 / 스택 (Data &amp; Stack)</text>
+    <text x="934" y="255" text-anchor="middle" font-size="10.5" fill="#4338ca">컴파일 시 배치된 상수 및 지역 프레임</text>
+
+    <rect x="804" y="272" width="260" height="60" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+    <text x="934" y="293" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">픽셀 / 오디오 / 텐서 버퍼</text>
+    <text x="934" y="310" text-anchor="middle" font-size="10.5" fill="#047857">[R, G, B, A, R, G, B, A, ...]</text>
+    <text x="934" y="324" text-anchor="middle" font-size="10.5" fill="#64748b">대용량 바이너리 고속 인플레이스 연산</text>
+  </g>
+
+  <!-- Bidirectional Arrows: Copy path (top) -->
+  <line x1="336" y1="196" x2="408" y2="196" stroke="#d97706" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <line x1="710" y1="196" x2="782" y2="196" stroke="#d97706" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <text x="372" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">복사</text>
+  <text x="746" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">복사</text>
+
+  <!-- Bidirectional Arrows: Zero-copy path (bottom) -->
+  <line x1="336" y1="302" x2="408" y2="302" stroke="#059669" stroke-width="2.6" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <line x1="710" y1="302" x2="782" y2="302" stroke="#059669" stroke-width="2.6" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <text x="372" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">뷰 공유</text>
+  <text x="746" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">ptr + len</text>
+
+  <!-- Bottom Summary -->
+  <rect x="36" y="370" width="1048" height="42" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="560" y="395" text-anchor="middle" font-size="12" fill="#334155">실무 원칙:  작은 문자열·설정은 <tspan font-weight="700" fill="#b45309">wasm-bindgen/Embind 복사</tspan>로 안전하게 주고받고, 대용량 이미지·오디오·버퍼는 <tspan font-weight="700" fill="#047857">TypedArray 뷰</tspan>로 왕복 비용을 최소화합니다.</text>
+</svg>

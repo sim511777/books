@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" width="1120" height="390" font-family="'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#654ff0"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="390" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="560" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">WebAssembly 컴파일 및 실행 아키텍처</text>
+  <text x="560" y="60" text-anchor="middle" font-size="13" fill="#64748b">네이티브 언어 소스 코드에서 브라우저·엣지 샌드박스 런타임 실행까지의 전체 파이프라인</text>
+
+  <!-- Step 1: Source Code -->
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="100" width="165" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="30" y="100" width="165" height="36" rx="10" fill="#1e293b"/>
+    <rect x="30" y="122" width="165" height="14" fill="#1e293b"/>
+    <text x="112" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. 소스 코드</text>
+
+    <rect x="46" y="152" width="133" height="34" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <text x="112" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Rust (.rs)</text>
+
+    <rect x="46" y="196" width="133" height="34" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="112" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">C / C++ (.c, .cpp)</text>
+
+    <rect x="46" y="240" width="133" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="112" y="262" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">WAT / Go / AssemblyScript</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="195" y1="195" x2="232" y2="195" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 2: Compiler -->
+  <g filter="url(#card-shadow)">
+    <rect x="238" y="100" width="180" height="190" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="238" y="100" width="180" height="36" rx="10" fill="#2563eb"/>
+    <rect x="238" y="122" width="180" height="14" fill="#2563eb"/>
+    <text x="328" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. 컴파일러 툴체인</text>
+
+    <rect x="254" y="152" width="148" height="46" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="328" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">LLVM 백엔드</text>
+    <text x="328" y="189" text-anchor="middle" font-size="11" fill="#64748b">wasm32 타깃 최적화</text>
+
+    <rect x="254" y="208" width="148" height="32" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="328" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">wasm-pack / wasm-bindgen</text>
+
+    <rect x="254" y="246" width="148" height="32" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="328" y="266" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">Emscripten (emcc) / Binaryen</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="418" y1="195" x2="455" y2="195" stroke="#654ff0" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+
+  <!-- Step 3: .wasm Binary -->
+  <g filter="url(#card-shadow)">
+    <rect x="461" y="100" width="160" height="190" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="461" y="100" width="160" height="36" rx="10" fill="#654ff0"/>
+    <rect x="461" y="122" width="160" height="14" fill="#654ff0"/>
+    <text x="541" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. .wasm 바이너리</text>
+
+    <text x="541" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">포터블 모듈 형식</text>
+    <rect x="476" y="176" width="130" height="26" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="541" y="193" text-anchor="middle" font-size="11" fill="#5b21b6">Type / Function / Code</text>
+    <rect x="476" y="208" width="130" height="26" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="541" y="225" text-anchor="middle" font-size="11" fill="#5b21b6">Memory / Table / Global</text>
+    <rect x="476" y="240" width="130" height="26" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="541" y="257" text-anchor="middle" font-size="11" fill="#5b21b6">Import / Export / Data</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="621" y1="195" x2="658" y2="195" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Step 4: Sandbox Runtime -->
+  <g filter="url(#card-shadow)">
+    <rect x="664" y="100" width="225" height="190" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+    <rect x="664" y="100" width="225" height="36" rx="10" fill="#0d9488"/>
+    <rect x="664" y="122" width="225" height="14" fill="#0d9488"/>
+    <text x="776" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4. 샌드박스 런타임</text>
+
+    <rect x="680" y="148" width="193" height="58" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="776" y="169" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">브라우저 엔진</text>
+    <text x="776" y="186" text-anchor="middle" font-size="11" fill="#475569">V8 (Chrome/Node) · SpiderMonkey</text>
+    <text x="776" y="200" text-anchor="middle" font-size="10.5" fill="#64748b">JavaScriptCore (Safari)</text>
+
+    <rect x="680" y="216" width="193" height="58" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+    <text x="776" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">서버·엣지 런타임 (WASI)</text>
+    <text x="776" y="254" text-anchor="middle" font-size="11" fill="#475569">Wasmtime · Wasmer · WasmEdge</text>
+    <text x="776" y="268" text-anchor="middle" font-size="10.5" fill="#64748b">격리된 선형 메모리 + 경계 검사</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="889" y1="195" x2="924" y2="195" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Step 5: Host APIs -->
+  <g filter="url(#card-shadow)">
+    <rect x="930" y="100" width="160" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="930" y="100" width="160" height="36" rx="10" fill="#334155"/>
+    <rect x="930" y="122" width="160" height="14" fill="#334155"/>
+    <text x="1010" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5. 호스트 API</text>
+
+    <rect x="945" y="150" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="1010" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">웹 플랫폼 API</text>
+    <text x="1010" y="182" text-anchor="middle" font-size="10.5" fill="#64748b">DOM · Canvas · WebGL</text>
+
+    <rect x="945" y="196" width="130" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="1010" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">브라우저 비동기</text>
+    <text x="1010" y="228" text-anchor="middle" font-size="10.5" fill="#64748b">Fetch · Web Audio · Worker</text>
+
+    <rect x="945" y="242" width="130" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="1010" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">WASI 시스템 API</text>
+    <text x="1010" y="272" text-anchor="middle" font-size="10.5" fill="#64748b">파일·소켓·클럭 (권한 기반)</text>
+  </g>
+
+  <!-- Bottom note strip -->
+  <rect x="30" y="316" width="1060" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="560" y="337" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">핵심 특성:  스트리밍 컴파일 (네트워크 다운로드 중 JIT 변환)   |   결정론적 스택 머신   |   Capability 기반 보안 샌드박스</text>
+  <text x="560" y="354" text-anchor="middle" font-size="11" fill="#64748b">호스트가 명시적으로 Import로 주입한 기능 외에는 파일 시스템, 네트워크, DOM에 직접 접근할 수 없습니다.</text>
+</svg>
