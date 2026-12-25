@@ -159,6 +159,7 @@
 - **[운영체제(OS) 기초와 시스템 프로그래밍](ComputerScience/운영체제기초/00-목차.md)** — 커널 아키텍처·시스템 콜·인터럽트, 프로세스/PCB/`fork`/`exec`/`wait`, CPU 스케줄링(MLFQ/CFS/EEVDF), 스레드·동기화·교착 상태, IPC, 가상 메모리·다단계 페이징·TLB, `mmap`/COW·메모리 할당기, VFS/`inode`·페이지 캐시·`fsync`/저널링, 시그널, 컨테이너 원리(namespace/cgroup)와 실전 미니 셸·자유 리스트 할당기 프로젝트까지 다룹니다.
 - **[컴퓨터 구조와 어셈블리 기초 (x86-64 / ARM64)](ComputerScience/컴퓨터구조기초/00-목차.md)** — 이진수/IEEE 754·논리게이트·ALU, ISA(RISC-V/x86-64/ARM64), 레지스터·어셈블리 기초, 호출 규약·스택 프레임·디스어셈블리, 5단계 파이프라인·해저드, 분기 예측·비순차 실행, 캐시 계층·SIMD(AVX2/NEON), MMU/TLB, 인터럽트/DMA, MESI 캐시 일관성·메모리 배리어, `perf` 분석과 실전 미니 CPU 시뮬레이터·행렬 곱셈 최적화 프로젝트까지 다룹니다.
 - **[컴파일러 / 인터프리터 직접 만들기](ComputerScience/컴파일러와인터프리터/00-목차.md)** — Python 3.12+ 기반으로 LoxMini 언어 명세, 렉서, EBNF·재귀 하강/Pratt 파서, AST·트리워크 인터프리터, 스코프·클로저·함수 호출, 정적 타입 체커, TAC IR·상수 폴딩, 스택 기반 바이트코드 VM·컴파일러·점프 패칭, Mark-and-Sweep GC, 에러 보고/복구, JIT/LLVM 개요와 완성 언어 벤치마크 프로젝트까지 다룹니다.
+- **[소프트웨어 아키텍처 실무 — 클린 아키텍처 · DDD · MSA](ComputerScience/소프트웨어아키텍처/00-목차.md)** — 품질 속성과 ADR, 응집도/결합도·SOLID, 계층형 → 클린/헥사고날 아키텍처, DDD 전략적/전술적 설계(Bounded Context/ACL/Entity/VO/Aggregate/도메인 이벤트), CQRS·이벤트 소싱, 모듈러 모놀리스·점진적 분리, MSA·동기/비동기 통신, Saga·Transactional Outbox, 회복탄력성(서킷 브레이커/멱등성), 아키텍처 테스트·거버넌스와 실전 커머스 플랫폼 설계까지 다룹니다.
 
 ## 문학
 

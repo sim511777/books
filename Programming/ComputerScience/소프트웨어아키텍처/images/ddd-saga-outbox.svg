@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-comp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- White background -->
+  <rect width="960" height="520" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="480" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">트랜잭셔널 Outbox + Saga 보상 흐름</text>
+  <text x="480" y="60" text-anchor="middle" font-size="13" fill="#475569">로컬 DB 트랜잭션의 원자성과 비동기 이벤트 기반 분산 일관성 확보</text>
+
+  <!-- Order Service Box -->
+  <rect x="30" y="102" width="245" height="252" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" filter="url(#card-shadow)"/>
+  <text x="152" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#15803D">주문 서비스 (Order Service)</text>
+  <text x="152" y="149" text-anchor="middle" font-size="11.5" fill="#166534">POST /orders 요청 처리</text>
+
+  <!-- Local DB Transaction Boundary -->
+  <rect x="46" y="168" width="213" height="168" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="152" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">단일 로컬 DB 트랜잭션 (BEGIN...COMMIT)</text>
+
+  <!-- Orders Table -->
+  <rect x="62" y="202" width="181" height="52" rx="6" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.2"/>
+  <text x="152" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532D">orders 테이블</text>
+  <text x="152" y="242" text-anchor="middle" font-size="11" fill="#166534">상태: PENDING → CONFIRMED / CANCELLED</text>
+
+  <!-- Outbox Table -->
+  <rect x="62" y="268" width="181" height="52" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="152" y="290" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">outbox 테이블</text>
+  <text x="152" y="308" text-anchor="middle" font-size="11" fill="#78350F">event_type: OrderCreated (미발행)</text>
+
+  <!-- Step badge 1 -->
+  <circle cx="44" cy="108" r="13" fill="#1E293B"/>
+  <text x="44" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+
+  <!-- Message Relay / CDC -->
+  <rect x="330" y="184" width="150" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" filter="url(#card-shadow)"/>
+  <text x="405" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">메시지 릴레이</text>
+  <text x="405" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">/ CDC</text>
+  <text x="405" y="257" text-anchor="middle" font-size="11" fill="#92400E">Debezium / 폴링 워커</text>
+  <text x="405" y="273" text-anchor="middle" font-size="10.5" fill="#92400E">WAL 로그·미발행 건 발행</text>
+  <circle cx="342" cy="190" r="13" fill="#1E293B"/>
+  <text x="342" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+
+  <!-- Arrow: Outbox -> Relay/CDC -->
+  <line x1="275" y1="294" x2="328" y2="246" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-main)"/>
+
+  <!-- Message Broker -->
+  <rect x="530" y="170" width="156" height="132" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#card-shadow)"/>
+  <text x="608" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">메시지 브로커</text>
+  <text x="608" y="226" text-anchor="middle" font-size="12" fill="#1E40AF">Kafka / RabbitMQ</text>
+  <line x1="550" y1="240" x2="666" y2="240" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="608" y="260" text-anchor="middle" font-size="11" fill="#1E3A8A">order.events</text>
+  <text x="608" y="277" text-anchor="middle" font-size="11" fill="#1E3A8A">payment.events</text>
+  <text x="608" y="294" text-anchor="middle" font-size="11" fill="#1E3A8A">inventory.events</text>
+  <circle cx="542" cy="176" r="13" fill="#1E293B"/>
+  <text x="542" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+
+  <!-- Arrow: Relay -> Broker -->
+  <line x1="480" y1="236" x2="528" y2="236" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-main)"/>
+
+  <!-- Payment Service -->
+  <rect x="742" y="102" width="188" height="112" rx="10" fill="#F8FAFC" stroke="#0284C7" stroke-width="2" filter="url(#card-shadow)"/>
+  <text x="836" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#0369A1">결제 서비스</text>
+  <text x="836" y="150" text-anchor="middle" font-size="11.5" fill="#075985">(Payment Service)</text>
+  <text x="836" y="175" text-anchor="middle" font-size="11" fill="#334155">승인 처리 / 멱등성 키 검증</text>
+  <text x="836" y="194" text-anchor="middle" font-size="10.5" fill="#64748B">성공: PaymentSucceeded</text>
+  <circle cx="754" cy="108" r="13" fill="#1E293B"/>
+  <text x="754" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+
+  <!-- Inventory Service -->
+  <rect x="742" y="242" width="188" height="112" rx="10" fill="#F8FAFC" stroke="#7C3AED" stroke-width="2" filter="url(#card-shadow)"/>
+  <text x="836" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#6D28D9">재고 서비스</text>
+  <text x="836" y="290" text-anchor="middle" font-size="11.5" fill="#5B21B6">(Inventory Service)</text>
+  <text x="836" y="315" text-anchor="middle" font-size="11" fill="#334155">재고 예약 / 차감 처리</text>
+  <text x="836" y="334" text-anchor="middle" font-size="10.5" fill="#DC2626">실패 예: InventoryOutOfStock</text>
+  <circle cx="754" cy="248" r="13" fill="#1E293B"/>
+  <text x="754" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+
+  <!-- Arrows: Broker -> Payment & Inventory -->
+  <path d="M 686 212 L 714 212 L 714 158 L 740 158" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-main)"/>
+  <path d="M 686 260 L 714 260 L 714 298 L 740 298" fill="none" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-main)"/>
+
+  <!-- Saga Compensation Arrow (dashed red) -->
+  <path d="M 836 354 L 836 418 L 152 418 L 152 356" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8,5" marker-end="url(#arrow-comp)"/>
+  <rect x="296" y="398" width="380" height="36" rx="18" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="486" y="421" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">Saga 보상 트랜잭션: 결제 환불 · 재고 복구 · 주문 취소 이벤트 발행</text>
+
+  <!-- Legend -->
+  <rect x="30" y="458" width="900" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <g font-size="12" fill="#334155">
+    <line x1="56" y1="480" x2="96" y2="480" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-main)"/>
+    <text x="106" y="484">정상 정방향 흐름 (At-Least-Once 전달)</text>
+
+    <line x1="366" y1="480" x2="406" y2="480" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="8,5" marker-end="url(#arrow-comp)"/>
+    <text x="416" y="484">보상 트랜잭션 흐름 (실패 시 최종적 일관성 복구)</text>
+
+    <rect x="720" y="472" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="744" y="484">단일 로컬 ACID 경계</text>
+  </g>
+</svg>
