@@ -157,6 +157,7 @@
 
 - **[네트워크 프로그래밍 & HTTP/TCP·IP 실무](ComputerScience/네트워크프로그래밍/00-목차.md)** — 계층 모델과 패킷 여정, 이더넷/ARP/IP/서브네팅/NAT, UDP/TCP 헤더·3-Way Handshake·흐름/혼잡 제어, POSIX/Python 소켓 프로그래밍, I/O 멀티플렉싱(`epoll`/`kqueue`), DNS, HTTP/1.1, TLS 1.3/HTTPS, HTTP/2·HTTP/3(QUIC), WebSocket/SSE, gRPC/Protobuf, 프록시/로드밸런서, `tcpdump`/Wireshark 분석과 실전 비동기 HTTP 프록시·채팅 서버까지 다룹니다.
 - **[운영체제(OS) 기초와 시스템 프로그래밍](ComputerScience/운영체제기초/00-목차.md)** — 커널 아키텍처·시스템 콜·인터럽트, 프로세스/PCB/`fork`/`exec`/`wait`, CPU 스케줄링(MLFQ/CFS/EEVDF), 스레드·동기화·교착 상태, IPC, 가상 메모리·다단계 페이징·TLB, `mmap`/COW·메모리 할당기, VFS/`inode`·페이지 캐시·`fsync`/저널링, 시그널, 컨테이너 원리(namespace/cgroup)와 실전 미니 셸·자유 리스트 할당기 프로젝트까지 다룹니다.
+- **[컴퓨터 구조와 어셈블리 기초 (x86-64 / ARM64)](ComputerScience/컴퓨터구조기초/00-목차.md)** — 이진수/IEEE 754·논리게이트·ALU, ISA(RISC-V/x86-64/ARM64), 레지스터·어셈블리 기초, 호출 규약·스택 프레임·디스어셈블리, 5단계 파이프라인·해저드, 분기 예측·비순차 실행, 캐시 계층·SIMD(AVX2/NEON), MMU/TLB, 인터럽트/DMA, MESI 캐시 일관성·메모리 배리어, `perf` 분석과 실전 미니 CPU 시뮬레이터·행렬 곱셈 최적화 프로젝트까지 다룹니다.
 
 ## 문학
 

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 10 L 5 0 L 9 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 0 L 5 10 L 9 0 z" fill="#1d4ed8"/>
+    </marker>
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- White Background -->
+  <rect width="980" height="540" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="978" height="538" fill="none" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+
+  <!-- Title -->
+  <text x="490" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">메모리 계층 구조 (Memory Hierarchy)</text>
+  <text x="490" y="60" text-anchor="middle" font-size="12.5" fill="#64748b">속도 · 용량 · 비트당 비용의 트레이드오프와 지역성(Locality) 기반 계층 설계</text>
+
+  <!-- Left Axis: Speed & Cost UP -->
+  <line x1="68" y1="455" x2="68" y2="108" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-up)"/>
+  <text x="52" y="282" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 52 282)">속도 ↑ · 비트당 비용 ↑</text>
+
+  <!-- Column Header for Right Details -->
+  <text x="595" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">접근 지연 시간</text>
+  <text x="735" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">일반적 용량</text>
+  <text x="868" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">기술 / 비용</text>
+  <line x1="530" y1="104" x2="932" y2="104" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Pyramid Tiers (centered at x = 310) -->
+  <!-- Level 1: Registers -->
+  <g filter="url(#card-shadow)">
+    <polygon points="310,112 248,168 372,168" fill="#1e3a8a" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <text x="310" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">레지스터</text>
+  <line x1="376" y1="140" x2="528" y2="140" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <rect x="530" y="118" width="402" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="595" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">&lt; 1 ns (1 사이클)</text>
+  <text x="735" y="144" text-anchor="middle" font-size="11.5" fill="#1e293b">수백 B ~ 수 KB</text>
+  <text x="868" y="144" text-anchor="middle" font-size="11.5" fill="#1e293b">CPU 코어 내부 · 최고가</text>
+
+  <!-- Level 2: L1/L2/L3 Cache -->
+  <g filter="url(#card-shadow)">
+    <polygon points="244,174 376,174 414,242 206,242" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <text x="310" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">L1 / L2 / L3 캐시</text>
+  <text x="310" y="222" text-anchor="middle" font-size="10.5" fill="#e0f2fe">SRAM (코어 전용 / 공유)</text>
+  <line x1="418" y1="208" x2="528" y2="208" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <rect x="530" y="182" width="402" height="52" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+  <text x="595" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1 ~ 15 ns</text>
+  <text x="595" y="221" text-anchor="middle" font-size="9.8" fill="#475569">L1 ~1ns · L2 ~4ns · L3 ~12ns</text>
+  <text x="735" y="212" text-anchor="middle" font-size="11.5" fill="#1e293b">32 KB ~ 64 MB</text>
+  <text x="868" y="212" text-anchor="middle" font-size="11.5" fill="#1e293b">SRAM · 매우 높음</text>
+
+  <!-- Level 3: Main Memory (DRAM) -->
+  <g filter="url(#card-shadow)">
+    <polygon points="202,248 418,248 456,316 164,316" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <text x="310" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">주 메모리 (Main Memory)</text>
+  <text x="310" y="297" text-anchor="middle" font-size="10.5" fill="#ccfbf1">DRAM (휘발성)</text>
+  <line x1="460" y1="282" x2="528" y2="282" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <rect x="530" y="256" width="402" height="52" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="595" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">~50 ~ 100 ns</text>
+  <text x="735" y="286" text-anchor="middle" font-size="11.5" fill="#1e293b">8 GB ~ 수 TB</text>
+  <text x="868" y="286" text-anchor="middle" font-size="11.5" fill="#1e293b">DDR5 DRAM · 보통</text>
+
+  <!-- Level 4: NVMe SSD -->
+  <g filter="url(#card-shadow)">
+    <polygon points="160,322 460,322 496,390 124,390" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <text x="310" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">NVMe SSD</text>
+  <text x="310" y="371" text-anchor="middle" font-size="10.5" fill="#fef3c7">NAND 플래시 (비휘발성)</text>
+  <line x1="500" y1="356" x2="528" y2="356" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <rect x="530" y="330" width="402" height="52" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="595" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">~10 ~ 100 μs</text>
+  <text x="735" y="360" text-anchor="middle" font-size="11.5" fill="#1e293b">512 GB ~ 16 TB</text>
+  <text x="868" y="360" text-anchor="middle" font-size="11.5" fill="#1e293b">PCIe / NAND · 낮음</text>
+
+  <!-- Level 5: HDD / Network -->
+  <g filter="url(#card-shadow)">
+    <polygon points="120,396 500,396 534,464 86,464" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <text x="310" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">HDD / 네트워크 스토리지</text>
+  <text x="310" y="445" text-anchor="middle" font-size="10.5" fill="#e2e8f0">자기 디스크 · 원격 클라우드 (비휘발성)</text>
+  <rect x="530" y="404" width="402" height="52" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="595" y="434" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">5 ~ 100+ ms</text>
+  <text x="735" y="434" text-anchor="middle" font-size="11.5" fill="#1e293b">TB ~ PB 이상</text>
+  <text x="868" y="434" text-anchor="middle" font-size="11.5" fill="#1e293b">HDD / 원격 · 최저가</text>
+
+  <!-- Right Axis: Capacity & Latency UP -->
+  <line x1="950" y1="115" x2="950" y2="455" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow-down)"/>
+  <text x="965" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8" transform="rotate(90 965 285)">용량 ↑ · 접근 지연 ↑</text>
+
+  <!-- Bottom Note Bar -->
+  <rect x="86" y="486" width="846" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="509" y="507" text-anchor="middle" font-size="11.8" fill="#334155">
+    핵심 원리: 프로그램은 시간적 지역성(최근 접근 데이터 재사용)과 공간적 지역성(인접 주소 연속 접근) 덕분에 상위 계층에서 대부분의 데이터를 찾습니다.
+  </text>
+</svg>
