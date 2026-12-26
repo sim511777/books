@@ -1,0 +1,38 @@
+/* Full HD 및 넓은 화면에서 상단 카테고리 탭이 잘리지 않도록 폭 확장 및 줄바꿈 허용 */
+
+@media screen and (min-width: 76.25em) {
+  .md-grid {
+    max-width: min(88rem, 96vw);
+  }
+
+  .md-tabs {
+    height: auto;
+    overflow: visible;
+  }
+
+  .md-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    overflow: visible;
+    white-space: normal;
+    contain: none;
+    row-gap: 0.15rem;
+    column-gap: 0.2rem;
+    padding: 0.35rem 0;
+  }
+
+  .md-tabs__item {
+    height: auto;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .md-tabs__link {
+    margin-top: 0;
+    padding: 0.3rem 0.1rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    font-size: 0.68rem;
+  }
+}
